@@ -55,3 +55,8 @@ tool access, door sweep, equipment extraction, fan/filter fit and load paths.
 Before release: rebuild 12U and trial 15U (+133.35 mm usable height), restore 12U,
 check interference and reference closure, then perform a clean-clone opening test.
 80 kg internal / 50 kg top are unvalidated targets, never ratings.
+
+## Modular front
+
+[ADR 0002](decisions/0002-modular-front.md) fixes the core size across front
+options. Reserve intake space ahead of the core. The depth split remains open.
