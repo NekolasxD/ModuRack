@@ -13,7 +13,7 @@ fasteners, keep-out/service envelopes, load limits, revision and verification ev
 | IF-05 | Intake / cold plenum | Opening, seals and bypass closure |
 | IF-06 | Equipment region / exhaust | Hot-plenum boundary, rear cables, device airflow |
 | IF-07 | Exhaust / outlet adapter | Flange, duct or grille, service access |
-| IF-08 | Core / top | Beam-supported loads, printer footprint, stability |
+| IF-08 | Core / top | Mounting datums, supported area, load paths, permissible loads and stability |
 | IF-09 | Control / low-voltage modules | Electrical definition reserved |
 | IF-10 | Control / fans and sensors | Signals and fault handling reserved |
 | IF-11 | Core / accessories | Slot mounting, PDU, feet, cable paths |

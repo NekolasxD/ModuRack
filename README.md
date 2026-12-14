@@ -29,7 +29,7 @@ The project covers the rack structure, mounting system, enclosure, ventilation, 
 | Enclosure | Removable side, rear and top panels |
 | Intake | Independent front and bottom air intakes, interchangeable fan carriers and filters |
 | Exhaust | Rear hot-air plenum, top outlet and optional window duct adapter |
-| Top | Standard cover or optional printer platform |
+| Top | Standard cover or optional equipment platform |
 | Control | Optional independent fan controller and sensors |
 | Accessories | PDU mounting, cable management, feet and other community modules |
 
@@ -49,7 +49,7 @@ The project covers the rack structure, mounting system, enclosure, ventilation, 
 | Intake | Front and underside, independent parallel air paths |
 | Fan carriers | 80, 120 or 140 mm, interchangeable |
 | Exhaust | Rear plenum to top outlet; optional 160–200 mm window duct |
-| Optional top equipment | Voron 2.4 350 |
+| Personal top equipment option | Voron 2.4 350 |
 
 These are provisional reference targets, not platform-wide requirements or certified ratings. No parts from the existing IBM rack are required.
 
@@ -60,7 +60,7 @@ These are provisional reference targets, not platform-wide requirements or certi
 - [ ] Model and validate structural frame and rack rail mounts
 - [ ] Develop enclosure and modular intake
 - [ ] Develop exhaust and optional window adapter
-- [ ] Develop optional printer platform
+- [ ] Define the optional top equipment interface
 - [ ] Prototype and test load, stability, vibration and airflow
 - [ ] Publish CAD, drawings, BOM and assembly guide
 - [ ] Establish community contribution and release process

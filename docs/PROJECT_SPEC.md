@@ -10,7 +10,7 @@ The structural core is independent of the facade and accessories. Start with ava
 
 ## Reference installation
 
-580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
+580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. No fixed height limit is specified for this installation. Derive rack height from rail capacity, frame, feet and clearances. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
 
 Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate 3–4U gaming PC. Total 9–10U. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
 
@@ -22,9 +22,9 @@ Two independent intake surfaces at 90 degrees: front fans draw room air horizont
 
 Thermal target 700–800 W rack heat, 200–300 m³/h initial operating flow target, not a measured result. Provide interchangeable room exhaust grille and window exhaust shroud, preliminary 160–200 mm duct; optional pressure-capable inline fan. Allow safe alternate exhaust if duct blocked, adequate room makeup air, weather/backflow protection and assessment of combustion appliance interactions. Do not restrict essential cooling for heat recovery. Optional separate filament preheating experiment only, not a proven dryer.
 
-## Optional printer platform
+## Personal build option - printer platform
 
-Voron 2.4 350 on top, actual footprint and mass to be measured. Transfer foot loads into structural beams rather than thin panels. Prevent sliding and tipping, evaluate vibration and stiffness under printing and equipment extraction. Keep printer electronics intake separate from rack exhaust. Provide accessible cable paths and rear exhaust space. Target internal payload 80 kg plus top payload 50 kg; neither rating is validated. Evaluate rack self-weight, joint slip, deflection, stability, dynamic loads and worst-case extended equipment.
+The Voron 2.4 350 is a personal use case only. Its dimensions do not drive core height or the shared IF-08 mounting geometry. Measure footprint and mass before designing the adapter. Transfer foot loads into structural beams rather than thin panels. Prevent sliding and tipping, evaluate vibration and stiffness under printing and equipment extraction. Keep printer electronics intake separate from rack exhaust. Provide accessible cable paths and rear exhaust space. Target internal payload 80 kg plus top payload 50 kg; neither rating is validated. Evaluate rack self-weight, joint slip, deflection, stability, dynamic loads and worst-case extended equipment.
 
 ## Interfaces to define before release
 
