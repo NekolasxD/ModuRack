@@ -37,7 +37,7 @@ depth separately against 800 mm including cables and clearance.
 Other builds may specify core depth directly. A 750 mm bare core with an
 added front grows beyond 750 mm. Changing modules on a built frame never
 resizes it. Use one driving dimension per sizing mode to avoid a circular
-equation. The current master still drives only the outer envelope.
+equation. The master derives overall depth from the core and both projections.
 
 Proposed capacity check: Usable_U = Rack_U - Blocked_Lower_U. Count whole
 positions lost to the measured keep-out and service envelope. Check rail

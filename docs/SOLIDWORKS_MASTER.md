@@ -1,6 +1,6 @@
 # Master modelling tutorial
 
-SolidWorks 2026 SP0.0. The native master contains the rack datums and 15 internal global variables and eight driven offsets.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and ten driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
 then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
@@ -19,7 +19,7 @@ then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagati
 
 ## Lesson 2: initial parameters
 
-Use the 15 global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
+Use the 18 global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
 create global variables with explicit length units and integer inputs Required_Usable_U and Blocked_Lower_U.
 Define Rack_Height from Rack_U * U_Pitch, rather than copying the calculated height.
 The native master is the active source of truth. Export its equations alongside it as
@@ -112,3 +112,25 @@ SolidWorks reported fully constrained sketches at the reference size, after
 changing width to 600 mm, depth to 760 mm and required usable capacity to 13U
 (885.65 mm high), and after restoring the reference. All 20 segments remained
 construction geometry. The master was saved at 580 by 750 by 841.2 mm.
+
+## Depth study
+
+Edit Core_Depth, Front_Projection and Rear_Projection. Overall_Depth is their sum.
+PL_CORE_REAR offsets PL_FRONT by Front_Projection + Core_Depth. PL_CORE_FRONT
+offsets PL_CORE_REAR back by Core_Depth. This keeps both driving distances positive
+even when the bare core and outer boundaries coincide.
+
+Measured Y coordinates in mm after rebuild. All three sketches remained fully defined.
+
+| Front / core / rear | PL_CORE_FRONT | PL_CORE_REAR | PL_REAR |
+| --- | ---: | ---: | ---: |
+| 100 / 580 / 70 | 100 | 680 | 750 |
+| 120 / 580 / 70 | 120 | 700 | 770 |
+| 0 / 580 / 0 | 0 | 580 | 580 |
+| 0 / 750 / 0 | 0 | 750 | 750 |
+| 100 / 750 / 70 | 100 | 850 | 920 |
+| 100 / 580 / 70 restored | 100 | 680 | 750 |
+
+The 920 mm case tests modularity outside the reference installation.
+Projections describe exterior limits. Verify clear openings, rail locations,
+device extraction, cable bends and wall clearance independently.

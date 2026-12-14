@@ -1,7 +1,7 @@
 "Rack_U" = "Required_Usable_U" + "Blocked_Lower_U"
 "U_Pitch"= 44.45mm
 "Overall_Width"= 580mm
-"Overall_Depth"= 750mm
+"Overall_Depth" = "Front_Projection" + "Core_Depth" + "Rear_Projection"
 "Rack_Height"= "Rack_U" * "U_Pitch"
 "D1@PL_LEFT" = "Overall_Width" / 2
 "D1@PL_RIGHT" = "Overall_Width" / 2
@@ -21,3 +21,8 @@
 "D1@PL_USABLE_BOTTOM" = "Usable_Bottom_Z"
 "D1@PL_U_TOP" = "Rack_Top_Z"
 "D1@PL_CORE_TOP" = "Overall_Height"
+"Core_Depth" = 580mm
+"Front_Projection" = 100mm
+"Rear_Projection" = 70mm
+"D1@PL_CORE_REAR" = "Front_Projection" + "Core_Depth"
+"D1@PL_CORE_FRONT" = "Core_Depth"
