@@ -3,7 +3,7 @@
 SolidWorks 2026 SP0.0. The native master contains the rack datums and five internal global variables.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
-then 533.40 mm (12U restored). No envelope geometry or assembly propagation tested yet.
+then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
 Units: millimetres, kilograms, seconds. No manufacturing release or validated load rating.
 
 | Directory | Responsibility |
