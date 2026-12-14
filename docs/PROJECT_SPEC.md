@@ -10,7 +10,7 @@ The structural core is independent of the facade and accessories. Start with ava
 
 ## Reference installation
 
-580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. 12U preferred, 15U optional. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets.
+580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets.
 
 Use generic equipment envelopes. Reserve rear space for power distribution and cabling.
 

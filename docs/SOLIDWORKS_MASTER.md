@@ -1,6 +1,6 @@
 # Master modelling tutorial
 
-SolidWorks 2026 SP0.0. The native master contains the rack datums and five internal global variables.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and seven internal global variables.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
 then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
@@ -9,7 +9,7 @@ then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagati
 
 1. Create a Part; choose MMGS document units. Save directly as
    cad/00_master/MR-0000-MASTER.SLDPRT, never in a desktop working folder.
-2. Name the initial configuration REF-12U. Add custom property DesignStatus=CONCEPT.
+2. Name the initial configuration REF-12U-USABLE. Add custom property DesignStatus=CONCEPT.
 3. Inspect the native axis triad. Identify planes by normal, not translated display name:
    X-normal -> PL_CENTRE_X, Y-normal -> PL_FRONT, Z-normal -> PL_FLOOR.
    This preserves the agreed coordinates regardless of the initial camera orientation.
@@ -19,7 +19,7 @@ then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagati
 
 ## Lesson 2: initial parameters
 
-Use the five global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
+Use the seven global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
 create global variables with explicit length units and a unitless integer Rack_U.
 Define Rack_Height from Rack_U * U_Pitch, rather than copying the calculated height.
 The native master is the active source of truth. Export its equations alongside it as
@@ -64,3 +64,12 @@ Measured plane origins after rebuild (mm):
 | 580 / 750 restored | -290 | 290 | 750 |
 
 The trial checks parameter propagation only. Installed clearances and height remain open.
+
+## Usable capacity requirement
+
+The master evaluates the required 12U span at 533.40 mm. Rack_U remains a
+nominal test input. The identical numbers do not demonstrate usable capacity.
+Overlay the intake and service envelope on the rail grid from the first U
+boundary. Count obstructed positions and verify access to the first free device.
+Three blocked positions require at least 15U nominal, four require 16U.
+Size the core once for the reference front and retain it across front options.

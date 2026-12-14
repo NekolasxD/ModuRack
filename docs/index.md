@@ -14,6 +14,6 @@ ModuRack combines a structural extrusion core with replaceable enclosure, ventil
 
 ## Reference build
 
-12U · 580 mm wide · 750 mm target depth · 4040 structural frame · 2020 facade · modular front and bottom intake · optional window exhaust and printer platform.
+12U usable minimum with intake · 580 mm wide · 750 mm target depth · 4040 structural frame · 2020 facade · modular front and bottom intake · optional window exhaust and printer platform.
 
 All dimensions and loads are preliminary. Independent PC and NAS chassis are outside the project scope.

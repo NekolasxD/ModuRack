@@ -37,7 +37,7 @@ The project covers the rack structure, mounting system, enclosure, ventilation, 
 
 | Parameter | Preliminary target |
 | --- | --- |
-| Capacity | 12U nominal; 15U optional. Front modules may block lower positions |
+| Capacity | At least 12U usable with all front modules installed |
 | Width | 580 mm |
 | Total depth | 750 mm target with all front modules installed; 800 mm maximum for this study |
 | Height | Derived from nominal rail capacity, frame, clearances and feet |
