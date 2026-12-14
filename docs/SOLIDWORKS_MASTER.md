@@ -89,3 +89,26 @@ Measured offsets from PL_FLOOR in mm after rebuild:
 | PL_USABLE_BOTTOM | 267.8 | 267.8 | 267.8 |
 | PL_U_TOP | 801.2 | 845.65 | 801.2 |
 | PL_CORE_TOP | 841.2 | 885.65 | 841.2 |
+
+## Envelope construction sketches
+
+The master contains three fully defined 2D construction sketches. Each endpoint
+has coincident relations to two datum planes. For example, the upper left point
+in SK_FRONT uses PL_LEFT and PL_CORE_TOP. Edit the global inputs to resize the
+layout. Sketch coordinates may differ from project XYZ because the sketch basis
+depends on its support plane.
+
+| Sketch | Support | Construction lines | Project dimensions (mm) |
+| --- | --- | ---: | --- |
+| SK_FRONT | PL_FRONT | 8 | X by Z, 580 by 841.2 |
+| SK_SIDE | PL_CENTRE_X | 8 | Y by Z, 750 by 841.2 |
+| SK_PLAN | PL_FLOOR | 4 | X by Y, 580 by 750 |
+
+Front and side include the core bottom, nominal U start, assumed usable U start
+and nominal U end. Lines show envelope limits only. Posts, rails and plenums
+still require a verified depth allocation.
+
+SolidWorks reported fully constrained sketches at the reference size, after
+changing width to 600 mm, depth to 760 mm and required usable capacity to 13U
+(885.65 mm high), and after restoring the reference. All 20 segments remained
+construction geometry. The master was saved at 580 by 750 by 841.2 mm.
