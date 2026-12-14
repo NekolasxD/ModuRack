@@ -1,0 +1,51 @@
+# ModuRack — engineering baseline
+
+Revision 0.1 / concept phase. This document distinguishes platform requirements from the initial personal reference build.
+
+## Platform requirements
+
+19-inch mounting, 44.45 mm per U, nominal 465.1 mm horizontal mounting-hole spacing and 482.6 mm faceplate width. Use four depth-adjustable metal rails, rated front/rear equipment support, metal structural joints, removable enclosure panels and documented module interfaces. Printed parts are primarily non-load-bearing. Provide grounding/bonding as appropriate, safe mains distribution, stability and service access.
+
+The structural core is independent of the facade and accessories. Start with available 4040 profiles with one central slot per face and a separate slim 2020 facade. Verify actual slot geometry, connectors and section properties. Alternatives using 2040 or coupled 2020 are separate configurations requiring validation. Do not assume full composite action for coupled profiles.
+
+## Reference installation
+
+580 mm width and 750 mm total depth are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. 12U preferred, 15U optional. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
+
+Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate 3–4U gaming PC. Total 9–10U. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
+
+## Enclosure and airflow
+
+Voron-inspired visible black 2020 profiles, matte panels, tinted acrylic front door above a fixed/removable intake module. Front rails set back to form a cold-air plenum. Rear hot-air plenum exhausts upward behind optional printer. Seal bypass gaps with blanking panels and suitable seals; verify each device's airflow direction. Preliminary front/rear plenum depth 100 mm each, adjustable; intake envelope about 160 mm high and 180 mm deep, subject to packaging checks. Intake sits outside usable rack U count.
+
+Two independent intake surfaces at 90 degrees: front fans draw room air horizontally; bottom fans draw room air directly from below. Both supply the same cold plenum in parallel, not series. Interchangeable carriers for 6x80, 4x120 or 3x140 mm per surface, or mixed carriers. Around 12 existing 80 mm Noctua fans are available; actual models unknown. Provide removable filters, initial 50 mm floor clearance, independent control and finger protection. Validate mounting clearance and pressure drop.
+
+Thermal target 700–800 W rack heat, 200–300 m³/h initial operating flow target, not a measured result. Provide interchangeable room exhaust grille and window exhaust shroud, preliminary 160–200 mm duct; optional pressure-capable inline fan. Allow safe alternate exhaust if duct blocked, adequate room makeup air, weather/backflow protection and assessment of combustion appliance interactions. Do not restrict essential cooling for heat recovery. Optional separate filament preheating experiment only, not a proven dryer.
+
+## Optional printer platform
+
+Voron 2.4 350 on top, actual footprint and mass to be measured. Transfer foot loads into structural beams rather than thin panels. Prevent sliding and tipping, evaluate vibration and stiffness under printing and equipment extraction. Keep printer electronics intake separate from rack exhaust. Provide accessible cable paths and rear exhaust space. Target internal payload 80 kg plus top payload 50 kg; neither rating is validated. Evaluate rack self-weight, joint slip, deflection, stability, dynamic loads and worst-case extended equipment.
+
+## Interfaces to define before release
+
+- IF-01 core mounting datums, coordinate system and fasteners
+- IF-02 rail mounting and depth adjustment
+- IF-03 facade and enclosure mounting
+- IF-04 interchangeable intake carriers and filters
+- IF-05 cold-plenum opening and sealing
+- IF-06 hot-plenum opening and sealing
+- IF-07 exhaust adapter flange
+- IF-08 top platform and permissible loads
+- IF-09 optional low-voltage power, connectors and protection
+- IF-10 optional fan control, sensors and communications
+- IF-11 accessory mounting
+
+Publish dimensions, tolerance, keep-out envelopes, load limits and revision for each interface. These interfaces are proposals, not frozen standards.
+
+## CAD workflow
+
+SolidWorks is the primary authoring tool and part of the learning objective. Use a master layout with global variables, reference planes and independent module assemblies; avoid circular references. Start with the one reference configuration, then add validated alternatives. Use profile libraries, weldments, cut lists, configurations, sheet metal, interference checks and drawings. Export STEP for other CAD systems. Verify load paths, joints and stability with engineering calculations and physical tests; simulation is supplementary.
+
+## Open decisions
+
+Profile inventory and exact section properties; final installed dimensions and rail setback; connector and bracing design; fan carrier geometry and airflow; panel materials; exhaust routing; top platform measurements; electrical architecture; actual CAD version; license. Budget is flexible, minimize cost through available materials. No manufacturing release until validation.
