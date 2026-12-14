@@ -14,7 +14,15 @@ The structural core is independent of the facade and accessories. Start with ava
 
 Use generic equipment envelopes. Reserve rear space for power distribution and cabling.
 
+### Equipment envelope
+
+Screen removable rack equipment separately from chassis design. Check connectors, service access and intake clearance.
+
 ## Enclosure and airflow
+
+For this design study, prioritize 120 or 80 mm bottom fans. Retain 140 mm
+as a platform option subject to available depth. Check the unobstructed
+underside opening across the core/front boundary before sizing the extension.
 
 Voron-inspired visible black 2020 profiles, matte panels, tinted acrylic front door above a fixed/removable intake module. Front rails set back to form a cold-air plenum. Rear hot-air plenum exhausts upward behind optional printer. Seal bypass gaps with blanking panels and suitable seals; verify each device's airflow direction. Preliminary front/rear plenum depth 100 mm each, adjustable; intake envelope about 160 mm high and 180 mm deep, subject to packaging checks. The front intake may block lower rack positions. Record usable capacity separately from nominal rail capacity and check the 9-10U equipment list.
 
