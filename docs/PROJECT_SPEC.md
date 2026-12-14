@@ -49,3 +49,9 @@ SolidWorks is the primary authoring tool and part of the learning objective. Use
 ## Open decisions
 
 Profile inventory and exact section properties; final installed dimensions and rail setback; connector and bracing design; fan carrier geometry and airflow; panel materials; exhaust routing; top platform measurements; electrical architecture; actual CAD version; license. Prefer standard materials. No manufacturing release until validation.
+
+## Front architecture clarification
+
+The [optional front intake](decisions/0002-modular-front.md) mounts ahead of
+the common core. The same core also accepts a direct door without the intake.
+The preliminary intake height does not add to the core height.
