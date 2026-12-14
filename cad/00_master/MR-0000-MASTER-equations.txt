@@ -3,3 +3,6 @@
 "Overall_Width" = 580mm
 "Overall_Depth" = 750mm
 "Rack_Height" = "Rack_U" * "U_Pitch"
+"D1@PL_LEFT" = "Overall_Width" / 2
+"D1@PL_RIGHT" = "Overall_Width" / 2
+"D1@PL_REAR" = "Overall_Depth"

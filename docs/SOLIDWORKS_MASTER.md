@@ -3,7 +3,7 @@
 SolidWorks 2026 SP0.0. The native master contains the rack datums and five internal global variables.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
-then 533.40 mm (12U restored). No envelope geometry or assembly propagation tested yet.
+then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
 
 ## Lesson 1: document and datums
 
@@ -19,7 +19,7 @@ then 533.40 mm (12U restored). No envelope geometry or assembly propagation test
 
 ## Lesson 2: initial parameters
 
-Use the five entries in the equation snapshot as the initial parameter set. In Tools > Equations,
+Use the five global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
 create global variables with explicit length units and a unitless integer Rack_U.
 Define Rack_Height from Rack_U * U_Pitch, rather than copying the calculated height.
 The native master is the active source of truth. Export its equations alongside it as
@@ -47,3 +47,20 @@ Reference material (2026 documentation; verify UI and behaviour in the installed
 - [External references](https://help.solidworks.com/2026/english/SolidWorks/sldworks/c_External_References.htm)
 - [Equation sharing](https://help.solidworks.com/2026/English/SolidWorks/sldworks/c_sharing_equations_among_models.htm)
 - [Profile directories](https://help.solidworks.com/2026/english/solidworks/sldworks/c_weldments_file_location_custom_profiles.htm)
+
+## Plan envelope verification
+
+The master plane normals were checked against native XYZ and the base names corrected.
+PL_LEFT and PL_RIGHT offset PL_CENTRE_X in opposite directions. Reverse the left offset.
+PL_REAR offsets PL_FRONT along positive Y. Assign the three D1 equations in Tools > Equations
+after naming the planes. The snapshot includes these equations and requires those features.
+
+Measured plane origins after rebuild (mm):
+
+| Width / depth | Left X | Right X | Rear Y |
+| --- | --- | --- | --- |
+| 580 / 750 | -290 | 290 | 750 |
+| 600 / 760 trial | -300 | 300 | 760 |
+| 580 / 750 restored | -290 | 290 | 750 |
+
+The trial checks parameter propagation only. Installed clearances and height remain open.
