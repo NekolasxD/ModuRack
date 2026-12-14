@@ -12,7 +12,7 @@ The structural core is independent of the facade and accessories. Start with ava
 
 580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. No fixed height limit is specified for this installation. Derive rack height from rail capacity, frame, feet and clearances. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
 
-Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate gaming PC (height pending fit check). Allow 6U plus the gaming PC. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
+Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate gaming PC (4U maximum, fit pending). Allow 6U plus the gaming PC. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
 
 ### Reference equipment envelope
 
@@ -22,7 +22,14 @@ Check an ATX motherboard, ATX PSU, air-cooled RTX 4080 SUPER and internal
 with a 396 x 120 x 30 mm radiator, fans, XD5 pump/reservoir and hard tubing.
 Allow for a possible future GPU water block. Verify the actual card and power
 connector, PSU length and cables, pump orientation, fittings and extraction path.
-Compare 4U and 5U before selecting a chassis. A 550 mm core is only a study
+Limit the chassis to 4U (177.8 mm nominal pitch). Use the SilverStone RM4A
+and RM49 as layout references. Reserve an optional second internal 360 mm
+radiator for future GPU cooling. Check both fan stacks, ports and service space.
+Study envelopes in mm: ATX board 305 x 244, GPU 322 x 136 x 62, PSU 160 x 150 x 86
+before cables. Verify connector clearance and pump fit before fixing rack depth.
+The [XD5 RGB Elite manual](https://www.corsair.com/us/en/explorer/diy-builder/custom-cooling/icue-link-XD5-rgb-elite-pump-reservoir/)
+requires upright installation. The reported 221.4 mm height exceeds 4U.
+Verify the actual unit and evaluate a compact internal pump/reservoir. A 550 mm core is only a study
 option. Measure chassis depth from its mounting face and budget rear connectors
 and front projections separately. A device may extend beyond the rear rails.
 
