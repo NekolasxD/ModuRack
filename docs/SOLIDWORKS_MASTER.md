@@ -1,6 +1,6 @@
 # Master modelling tutorial
 
-SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and ten driven offsets.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and 18 driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
 then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
@@ -134,3 +134,5 @@ Measured Y coordinates in mm after rebuild. All three sketches remained fully de
 The 920 mm case tests modularity outside the reference installation.
 Projections describe exterior limits. Verify clear openings, rail locations,
 device extraction, cable bends and wall clearance independently.
+
+See the [core frame study](../cad/01_core/README.md).

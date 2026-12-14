@@ -1,6 +1,6 @@
 # CAD workspace
 
-SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and ten driven offsets.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and 18 driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
 then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
@@ -47,3 +47,5 @@ Configure the local weldment search folder after cloning; never commit a drive-l
 
 See [architecture](../docs/ARCHITECTURE.md), [interfaces](../docs/INTERFACES.md),
 [master tutorial](../docs/SOLIDWORKS_MASTER.md) and [CAD workflow](../docs/CAD_WORKFLOW.md).
+
+See the [core frame study](01_core/README.md).
