@@ -30,7 +30,7 @@ PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not
 | Rack_U | 16 | 12 required + 4 reserved in the sizing study |
 | U_Pitch | 44.45 mm | From specification; verify rack standard |
 | Overall_Width | 580 mm | Packaging target |
-| Overall_Depth | 750 mm | Packaging target; installation maximum 800 mm |
+| Overall_Depth | 750 mm | Derived from front + core + rear. Installation maximum 800 mm |
 | Core_Profile | 40 mm | Nominal envelope; actual profile unmeasured |
 | Facade_Profile | 20 mm | Nominal envelope; actual profile unmeasured |
 | Rail_Hole_Span | 465.1 mm | Specification nominal; selected rails unverified |
@@ -61,4 +61,4 @@ check interference and reference closure, then perform a clean-clone opening tes
 ## Modular front
 
 [ADR 0002](decisions/0002-modular-front.md) fixes the core size across front
-options. Reserve intake space ahead of the core. The 750 mm reference includes the complete closed front. The split between core and projections remains open.
+options. Reserve intake space ahead of the core. The 750 mm reference includes the complete closed front. The provisional depth split is 100 mm front, 580 mm core and 70 mm rear.

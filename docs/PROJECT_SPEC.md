@@ -29,8 +29,7 @@ Study envelopes in mm: ATX board 305 x 244, GPU 322 x 136 x 62, PSU 160 x 150 x 
 before cables. Verify connector clearance and pump fit before fixing rack depth.
 The [XD5 RGB Elite manual](https://www.corsair.com/us/en/explorer/diy-builder/custom-cooling/icue-link-XD5-rgb-elite-pump-reservoir/)
 requires upright installation. The reported 221.4 mm height exceeds 4U.
-Verify the actual unit and evaluate a compact internal pump/reservoir. A 550 mm core is only a study
-option. Measure chassis depth from its mounting face and budget rear connectors
+Verify the actual unit and evaluate a compact internal pump/reservoir. The study allocates 580 mm to the core, 100 mm to the front and 70 mm to the rear. Measure chassis depth from its mounting face and budget rear connectors
 and front projections separately. A device may extend beyond the rear rails.
 
 ## Enclosure and airflow
