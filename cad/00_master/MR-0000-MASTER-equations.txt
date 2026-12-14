@@ -1,0 +1,5 @@
+"Rack_U" = 12
+"U_Pitch" = 44.45mm
+"Overall_Width" = 580mm
+"Overall_Depth" = 750mm
+"Rack_Height" = "Rack_U" * "U_Pitch"
