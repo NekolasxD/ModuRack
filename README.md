@@ -60,7 +60,7 @@ These are provisional reference targets, not platform-wide requirements or certi
 - [ ] Model and validate structural frame and rack rail mounts
 - [ ] Develop enclosure and modular intake
 - [ ] Develop exhaust and optional window adapter
-- [ ] Develop optional equipment platform
+- [ ] Define the optional top equipment interface
 - [ ] Prototype and test load, stability, vibration and airflow
 - [ ] Publish CAD, drawings, BOM and assembly guide
 - [ ] Establish community contribution and release process
