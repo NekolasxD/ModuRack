@@ -53,3 +53,36 @@ them into three cut-list items of four. A 600 mm width trial changed only the
 four transverse lengths. Restoring 580 mm restored all sizes. The frame
 occupies X -290 to 290, Y 100 to 680 and Z 50 to 841.2 mm. Relocation to a
 clean clone remains untested.
+
+## Full core assembly - CAD fit study
+
+![Core with eight connections](core-study.png)
+
+Open MR-1000-CORE.SLDASM. MR-1001 is the fixed weldment. Four instances each
+of MR-1110 and MR-1111 carry only the handed hardware. Their internal parts
+are fixed for this study. Each pack uses a rotation-locked concentric mate
+and an end-plane mate. MR-1100 remains the separate mating tutorial.
+The packs are independent of changes to the tutorial.
+
+| Hardware | Count |
+| --- | ---: |
+| M8x60 and round washer | 8 sets |
+| Angle | 16 |
+| M8x18, plate washer and slot nut | 32 sets |
+
+The four end-face sketches follow the post bores. The 9 mm clearance cuts
+and 8 mm thread envelopes are fit geometry only. Do not drill from this model.
+A master width trial moved all eight pack origins from X +/-270 to +/-280 mm
+at 600 mm width and back to +/-270 at 580 mm. All packs stayed fully
+constrained. No volumetric interferences were reported after restoration.
+
+### Interface checks still open
+
+- Axial heads and washers reach Z 40 and 851.2 mm. Keep feet and top panels
+  clear at X +/-270, Y 120 and 660. Reserve axial driver access from outside.
+- On the inner depth-facing post surfaces, reserve the first and last 40 mm
+  of the nominal U span for angles (Z 90-130 and 761.2-801.2). Check the
+  actual rail brackets and driver sweep in CAD before selecting rail offsets.
+- The clear 500 mm span leaves 8.7 mm per side around a centered 482.6 mm
+  faceplate before allowances. Validate extraction, actual connector geometry,
+  stiffness, rail supports and clone portability separately.

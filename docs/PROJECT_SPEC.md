@@ -63,3 +63,9 @@ Profile inventory and exact section properties; final installed dimensions and r
 The [optional front intake](decisions/0002-modular-front.md) mounts ahead of
 the common core. The same core also accepts a direct door without the intake.
 The preliminary intake height does not add to the core height.
+
+## Development sequence
+
+Complete the CAD layout, interfaces, interference and access reviews before
+physical assembly. Keep hardware choices provisional through the CAD phase.
+Physical verification of fit and loads remains a later release gate.
