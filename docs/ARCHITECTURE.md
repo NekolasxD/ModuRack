@@ -12,7 +12,7 @@ See [decision record](decisions/0001-cad-foundation.md).
 
 Master -> module parts -> module assemblies -> overall assembly.
 The master contains reference geometry only, with no manufactured solids.
-It owns the overall envelope, usable U volume and published interface datums.
+It owns the overall envelope, nominal rail volume and usable equipment space and published interface datums.
 Modules own local manufacturing detail. Purchased and standard parts remain independent.
 Assembly mates place components; they must not drive upstream master dimensions.
 No sibling-module references, assembly-context dependencies in the master, or loops.
@@ -40,7 +40,7 @@ PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not
 | Front_Rail_Y / Rear_Rail_Y | TBD | Verify mounting faces, hardware and cable space |
 | Installed_Depth | TBD | Include protrusions and necessary service clearance |
 
-Proposed derived equation: Rack_Height = Rack_U * U_Pitch (12U -> 533.4 mm).
+Proposed derived equation: Rack_Height = Rack_U * U_Pitch (12U -> 533.4 mm of nominal rail span).
 Candidate Clear_Width = Overall_Width - 2 * Core_Profile gives 500 mm only if
 the structural posts define the full outer width. The resulting 17.4 mm beyond
 the nominal faceplate is total clearance, before brackets and tolerances.
@@ -59,4 +59,4 @@ check interference and reference closure, then perform a clean-clone opening tes
 ## Modular front
 
 [ADR 0002](decisions/0002-modular-front.md) fixes the core size across front
-options. Reserve intake space ahead of the core. The depth split remains open.
+options. Reserve intake space ahead of the core. The 750 mm reference includes the complete closed front. The split between core and projections remains open.
