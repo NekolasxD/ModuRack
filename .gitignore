@@ -1,0 +1,10 @@
+# SolidWorks transient files; native CAD, parameters and published exports are tracked.
+~$*
+*.[sS][wW][bB][aA][kK]
+*.[sS][wW][aA][uU][tT][oO][rR][eE][cC][oO][vV][eE][rR]
+# Configure backup/recovery locations here rather than ignoring arbitrary CAD directories.
+/cad/_local/
+/cad/_scratch/
+Thumbs.db
+Desktop.ini
+.DS_Store

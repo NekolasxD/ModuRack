@@ -74,3 +74,5 @@ Native SolidWorks files are planned alongside STEP, STL/3MF, DXF and PDF exports
 ## License
 
 Open-hardware licensing is intended but not finalized. CERN-OHL-S-2.0 is a candidate for hardware. Firmware and documentation licenses remain open. No open-source license grant is implied until a license is adopted.
+
+CAD implementation: [directory structure](cad/README.md), [parametric architecture](docs/ARCHITECTURE.md), [interface register](docs/INTERFACES.md), [SolidWorks master build](docs/SOLIDWORKS_MASTER.md).
