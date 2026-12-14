@@ -12,9 +12,25 @@ The structural core is independent of the facade and accessories. Start with ava
 
 580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. No fixed height limit is specified for this installation. Derive rack height from rail capacity, frame, feet and clearances. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
 
-Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate 3–4U gaming PC. Total 9–10U. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
+Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate gaming PC (height pending fit check). Allow 6U plus the gaming PC. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
+
+### Reference equipment envelope
+
+Size the removable equipment space around the largest device, the gaming PC.
+Check an ATX motherboard, ATX PSU, air-cooled RTX 4080 SUPER and internal
+[Corsair XH405i RGB](https://www.corsair.com/eu/en/p/custom-liquid-cooling/cx-9070016-ww/hydro-x-series-icue-link-xh405i-rgb-custom-cooling-kit-stealth-gray-cx-9070016-ww)
+with a 396 x 120 x 30 mm radiator, fans, XD5 pump/reservoir and hard tubing.
+Allow for a possible future GPU water block. Verify the actual card and power
+connector, PSU length and cables, pump orientation, fittings and extraction path.
+Compare 4U and 5U before selecting a chassis. A 550 mm core is only a study
+option. Measure chassis depth from its mounting face and budget rear connectors
+and front projections separately. A device may extend beyond the rear rails.
 
 ## Enclosure and airflow
+
+For the personal build, prioritize 120 or 80 mm bottom fans. Retain 140 mm
+as a platform option subject to available depth. Check the unobstructed
+underside opening across the core/front boundary before sizing the extension.
 
 Voron-inspired visible black 2020 profiles, matte panels, tinted acrylic front door above a fixed/removable intake module. Front rails set back to form a cold-air plenum. Rear hot-air plenum exhausts upward behind optional printer. Seal bypass gaps with blanking panels and suitable seals; verify each device's airflow direction. Preliminary front/rear plenum depth 100 mm each, adjustable; intake envelope about 160 mm high and 180 mm deep, subject to packaging checks. The front intake may block lower rack positions. Record usable capacity separately from nominal rail capacity and check the 9-10U equipment list.
 
