@@ -27,7 +27,7 @@ PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not
 | --- | --- | --- |
 | Required_Usable_U | 12 | Minimum accessible capacity with the complete front installed |
 | Required_Usable_Height | 533.4 mm | Required_Usable_U * U_Pitch |
-| Rack_U | 12 | Nominal test value only. Final rail count pending layout verification |
+| Rack_U | 16 | 12 required + 4 reserved in the sizing study |
 | U_Pitch | 44.45 mm | From specification; verify rack standard |
 | Overall_Width | 580 mm | Packaging target |
 | Overall_Depth | 750 mm | Packaging target; installation maximum 800 mm |
@@ -38,11 +38,11 @@ PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not
 | Floor_Clearance | 50 mm | Preliminary specification target |
 | Intake_Height / Intake_Depth | 160 / 180 mm | Preliminary packaging targets |
 | Front_Plenum / Rear_Plenum | 100 / 100 mm | Preliminary; datum definition still required |
-| Rack_Bottom_Z / Overall_Height | TBD | Must follow agreed vertical stack |
+| Rack_Bottom_Z / Overall_Height | 90 / 841.2 mm | Study only, excluding mounting allowances |
 | Front_Rail_Y / Rear_Rail_Y | TBD | Verify mounting faces, hardware and cable space |
 | Installed_Depth | TBD | Include protrusions and necessary service clearance |
 
-Proposed derived equation: Rack_Height = Rack_U * U_Pitch (12U -> 533.4 mm of nominal rail span).
+Proposed derived equation: Rack_Height = Rack_U * U_Pitch (16U -> 711.2 mm of nominal rail span).
 Candidate Clear_Width = Overall_Width - 2 * Core_Profile gives 500 mm only if
 the structural posts define the full outer width. The resulting 17.4 mm beyond
 the nominal faceplate is total clearance, before brackets and tolerances.

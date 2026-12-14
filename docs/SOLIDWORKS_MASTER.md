@@ -1,6 +1,6 @@
 # Master modelling tutorial
 
-SolidWorks 2026 SP0.0. The native master contains the rack datums and seven internal global variables.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and 15 internal global variables and eight driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
 then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
@@ -19,8 +19,8 @@ then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagati
 
 ## Lesson 2: initial parameters
 
-Use the seven global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
-create global variables with explicit length units and a unitless integer Rack_U.
+Use the 15 global variables in the equation snapshot as the initial parameter set. In Tools > Equations,
+create global variables with explicit length units and integer inputs Required_Usable_U and Blocked_Lower_U.
 Define Rack_Height from Rack_U * U_Pitch, rather than copying the calculated height.
 The native master is the active source of truth. Export its equations alongside it as
 MR-0000-MASTER-equations.txt for readable review; do not enable a permanent text-file link
@@ -29,8 +29,8 @@ Never edit a text snapshot and assume the model updated automatically.
 
 ## Lesson 3: envelope (pending stack and packaging review)
 
-Once their offsets are approved, create PL_U_BOTTOM, PL_U_TOP, PL_RAIL_FRONT,
-PL_RAIL_REAR and PL_CORE_TOP from the base planes. Bind each offset dimension
+The vertical planes exist. Once offsets are approved, create PL_RAIL_FRONT
+and PL_RAIL_REAR from the base planes. Bind each offset dimension
 to a global variable/equation. Keep unknown offsets unresolved rather than inventing values.
 Create fully constrained construction sketches SK_PLAN, SK_FRONT and SK_SIDE.
 Show the outer envelope, post envelopes, U volume, intake and separate plenums.
@@ -67,9 +67,25 @@ The trial checks parameter propagation only. Installed clearances and height rem
 
 ## Usable capacity requirement
 
-The master evaluates the required 12U span at 533.40 mm. Rack_U remains a
-nominal test input. The identical numbers do not demonstrate usable capacity.
+The master evaluates the required 12U span at 533.40 mm. Rack_U is derived for initial sizing. Physical access remains unverified.
 Overlay the intake and service envelope on the rail grid from the first U
 boundary. Count obstructed positions and verify access to the first free device.
 Three blocked positions require at least 15U nominal, four require 16U.
 Size the core once for the reference front and retain it across front options.
+
+## Vertical study - 16U nominal
+
+Size the core with 12 usable U plus four reserved positions. Keep Blocked_Lower_U
+fixed when removing the intake. Changing this input designs a different frame.
+Check real losses per assembly. Assume 40 mm beams and 50 mm floor clearance.
+Rail end allowances, panels and joint clearances remain open.
+
+Measured offsets from PL_FLOOR in mm after rebuild:
+
+| Plane | 12 usable | 13 usable trial | 12 restored |
+| --- | ---: | ---: | ---: |
+| PL_CORE_BOTTOM | 50 | 50 | 50 |
+| PL_U_BOTTOM | 90 | 90 | 90 |
+| PL_USABLE_BOTTOM | 267.8 | 267.8 | 267.8 |
+| PL_U_TOP | 801.2 | 845.65 | 801.2 |
+| PL_CORE_TOP | 841.2 | 885.65 | 841.2 |
