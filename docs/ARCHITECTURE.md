@@ -25,7 +25,9 @@ PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not
 
 | Parameter | Candidate | Status / verification |
 | --- | --- | --- |
-| Rack_U | 12 | Reference target; 15U later |
+| Required_Usable_U | 12 | Minimum accessible capacity with the complete front installed |
+| Required_Usable_Height | 533.4 mm | Required_Usable_U * U_Pitch |
+| Rack_U | 12 | Nominal test value only. Final rail count pending layout verification |
 | U_Pitch | 44.45 mm | From specification; verify rack standard |
 | Overall_Width | 580 mm | Packaging target |
 | Overall_Depth | 750 mm | Packaging target; installation maximum 800 mm |
@@ -52,7 +54,7 @@ Do not substitute zero for unknown cable/service allowances.
 Before native layout: approve the parameter seed and vertical/depth stack.
 Before interface freeze: verify supplier drawings, measurements, tolerances,
 tool access, door sweep, equipment extraction, fan/filter fit and load paths.
-Before release: rebuild 12U and trial 15U (+133.35 mm usable height), restore 12U,
+Before release, verify Rack_U - Blocked_Lower_U >= Required_Usable_U with the intake installed,
 check interference and reference closure, then perform a clean-clone opening test.
 80 kg internal / 50 kg top are unvalidated targets, never ratings.
 

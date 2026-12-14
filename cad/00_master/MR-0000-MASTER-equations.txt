@@ -6,3 +6,5 @@
 "D1@PL_LEFT" = "Overall_Width" / 2
 "D1@PL_RIGHT" = "Overall_Width" / 2
 "D1@PL_REAR" = "Overall_Depth"
+"Required_Usable_U" = 12
+"Required_Usable_Height" = "Required_Usable_U" * "U_Pitch"

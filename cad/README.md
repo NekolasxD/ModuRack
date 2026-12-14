@@ -1,6 +1,6 @@
 # CAD workspace
 
-SolidWorks 2026 SP0.0. The native master contains the rack datums and five internal global variables.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and seven internal global variables.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
 then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
@@ -33,7 +33,7 @@ MR-1000-CORE.SLDASM, MR-2000-MOUNTING.SLDASM through MR-9000-ACCESSORIES.SLDASM.
 Reserve each module's thousand-number range for its parts; reserve MR-0100..MR-0999
 for shared library items. A drawing shares its subject's basename.
 Do not encode revisions or adjustable dimensions in native filenames.
-Use REF-12U as the initial configuration and DesignStatus=CONCEPT as a custom property.
+Use REF-12U-USABLE as the initial configuration and DesignStatus=CONCEPT as a custom property.
 Record allocated part IDs before use; never reuse an ID for a different part.
 
 ## Libraries

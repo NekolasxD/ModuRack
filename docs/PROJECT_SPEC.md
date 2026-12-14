@@ -10,7 +10,7 @@ The structural core is independent of the facade and accessories. Start with ava
 
 ## Reference installation
 
-580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. 12U preferred, 15U optional. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
+580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets. The IBM NetBAY S2 is to be sold intact; do not reuse its parts.
 
 Installed equipment: 1U Keystone patch panel, 1U Zyxel XGS1930-28HP, 1U Sophos SG330, separate 3U NAS and separate 3–4U gaming PC. Total 9–10U. Rear PDU without consuming front U space. PC and NAS chassis are explicitly outside ModuRack scope. The gaming PC must remain removable and operate independently with its internal hardline cooling loop. Design for cable clearances and equipment depth rather than assuming a specific chassis.
 
