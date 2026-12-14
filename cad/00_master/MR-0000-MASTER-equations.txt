@@ -26,3 +26,11 @@
 "Rear_Projection" = 70mm
 "D1@PL_CORE_REAR" = "Front_Projection" + "Core_Depth"
 "D1@PL_CORE_FRONT" = "Core_Depth"
+"D1@PL_PATH_L" = "Core_Profile" / 2
+"D1@PL_PATH_R" = "Core_Profile" / 2
+"D1@PL_PATH_F" = "Core_Profile" / 2
+"D1@PL_PATH_B" = "Core_Profile" / 2
+"D1@PL_PATH_LOW" = "Core_Profile" / 2
+"D1@PL_PATH_HIGH" = "Core_Profile" / 2
+"D1@PL_PATH_START" = "Core_Profile"
+"D1@PL_PATH_END" = "Core_Profile"
