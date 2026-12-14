@@ -37,10 +37,10 @@ The project covers the rack structure, mounting system, enclosure, ventilation, 
 
 | Parameter | Preliminary target |
 | --- | --- |
-| Capacity | 12U; 15U optional |
+| Capacity | 12U nominal; 15U optional. Front modules may block lower positions |
 | Width | 580 mm |
-| Total depth | 750 mm target; 800 mm maximum for this study |
-| Height | Derived from usable U count, frame, intake and feet |
+| Total depth | 750 mm target with all front modules installed; 800 mm maximum for this study |
+| Height | Derived from nominal rail capacity, frame, clearances and feet |
 | Structural frame | 4040 single-slot-per-face aluminum extrusions |
 | Visible modular frame | 2020 aluminum extrusions |
 | Internal payload | 80 kg design target |

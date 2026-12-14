@@ -10,13 +10,13 @@ The structural core is independent of the facade and accessories. Start with ava
 
 ## Reference installation
 
-580 mm width and 750 mm total depth are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. 12U preferred, 15U optional. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets.
+580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. 12U preferred, 15U optional. Height is unresolved. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets.
 
 Use generic equipment envelopes. Reserve rear space for power distribution and cabling.
 
 ## Enclosure and airflow
 
-Voron-inspired visible black 2020 profiles, matte panels, tinted acrylic front door above a fixed/removable intake module. Front rails set back to form a cold-air plenum. Rear hot-air plenum exhausts upward behind optional printer. Seal bypass gaps with blanking panels and suitable seals; verify each device's airflow direction. Preliminary front/rear plenum depth 100 mm each, adjustable; intake envelope about 160 mm high and 180 mm deep, subject to packaging checks. Intake sits outside usable rack U count.
+Voron-inspired visible black 2020 profiles, matte panels, tinted acrylic front door above a fixed/removable intake module. Front rails set back to form a cold-air plenum. Rear hot-air plenum exhausts upward behind optional printer. Seal bypass gaps with blanking panels and suitable seals; verify each device's airflow direction. Preliminary front/rear plenum depth 100 mm each, adjustable; intake envelope about 160 mm high and 180 mm deep, subject to packaging checks. The front intake may block lower rack positions. Record usable capacity separately from nominal rail capacity and check the 9-10U equipment list.
 
 Two independent intake surfaces at 90 degrees: front fans draw room air horizontally; bottom fans draw room air directly from below. Both supply the same cold plenum in parallel, not series. Interchangeable carriers for 6x80, 4x120 or 3x140 mm per surface, or mixed carriers. Around 12 existing 80 mm Noctua fans are available; actual models unknown. Provide removable filters, initial 50 mm floor clearance, independent control and finger protection. Validate mounting clearance and pressure drop.
 
