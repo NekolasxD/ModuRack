@@ -1,8 +1,9 @@
 # Master modelling tutorial
 
-Status: planned; no native master exists after the requested reset.
-Owner reports SolidWorks 2026; service pack must be read from Help > About SolidWorks.
-The previous claim of verified 2026 SP0.0 operation is superseded.
+SolidWorks 2026 SP0.0. The native master contains the rack datums and five internal global variables.
+The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
+The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
+then 533.40 mm (12U restored). No envelope geometry or assembly propagation tested yet.
 
 ## Lesson 1: document and datums
 
@@ -16,9 +17,9 @@ The previous claim of verified 2026 SP0.0 operation is superseded.
    Check positive X right, Y rear and Z up in an appropriate view.
 5. Save and inspect the feature tree. This milestone needs no unapproved dimensions.
 
-## Lesson 2: parameters (pending dimensional review)
+## Lesson 2: initial parameters
 
-Approve a minimal parameter seed using ARCHITECTURE.md. In Tools > Equations,
+Use the five entries in the equation snapshot as the initial parameter set. In Tools > Equations,
 create global variables with explicit length units and a unitless integer Rack_U.
 Define Rack_Height from Rack_U * U_Pitch, rather than copying the calculated height.
 The native master is the active source of truth. Export its equations alongside it as
