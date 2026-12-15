@@ -2,8 +2,8 @@
 
 SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and 18 driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
-The equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
-then 533.40 mm (12U restored). Plan envelope planes verified. Assembly propagation remains untested.
+In an early trial the equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
+then 533.40 mm (12U restored). Plan envelope planes verified. The [core width trial](../cad/01_core/README.md) later confirmed propagation to eight packs. Clone portability remains open.
 
 ## Lesson 1: document and datums
 
@@ -32,13 +32,13 @@ Never edit a text snapshot and assume the model updated automatically.
 The vertical planes exist. Once offsets are approved, create PL_RAIL_FRONT
 and PL_RAIL_REAR from the base planes. Bind each offset dimension
 to a global variable/equation. Keep unknown offsets unresolved rather than inventing values.
-Create fully constrained construction sketches SK_PLAN, SK_FRONT and SK_SIDE.
-Show the outer envelope, post envelopes, U volume, intake and separate plenums.
+The following construction sketches now exist: SK_PLAN, SK_FRONT and SK_SIDE.
+Extend the envelope study with verified posts, intake and separate plenums.
 Avoid guessed slot geometry or rail holes. Check every sketch's constraint status.
 
 ## Lesson 4: controlled propagation
 
-Create one test consumer of the published master datums and verify rebuild propagation.
+For a new module, create one test consumer of the published master datums and verify rebuild propagation.
 Only then expand to core and mounting modules. Insert the master at the assembly origin,
 fix its placement and exclude it from the BOM. Audit External References for each consumer.
 Record observed rebuild and relocation results; planned checks are not completed checks.
@@ -131,7 +131,7 @@ Measured Y coordinates in mm after rebuild. All three sketches remained fully de
 | 100 / 750 / 70 | 100 | 850 | 920 |
 | 100 / 580 / 70 restored | 100 | 680 | 750 |
 
-The 920 mm case tests modularity outside the reference installation.
+The 920 mm case tests modularity beyond the reference depth.
 Projections describe exterior limits. Verify clear openings, rail locations,
 device extraction, cable bends and wall clearance independently.
 

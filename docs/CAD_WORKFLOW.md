@@ -1,6 +1,6 @@
 # CAD change and portability workflow
 
-1. Start from a synchronized main and create codex/<topic> (or a contributor topic branch).
+1. Start from a synchronized main and create a topic branch such as `cad/rail-study`.
 2. Coordinate one editor per native file. Git LFS stores binaries; it does not merge CAD geometry.
 3. Change the smallest coherent model set. Save all affected documents, force rebuild,
    inspect external references and close SolidWorks before reviewing repository changes.
@@ -26,3 +26,14 @@
 Portability is NOT YET TESTED. Git LFS alone does not make CAD references portable.
 Store local recovery/backup paths under cad/_local; do not commit workstation settings.
 Export manifests must state source commit, configuration, units and validation status.
+
+## Milestone exports
+
+At reviewed milestones, open the exact source commit in the recorded SolidWorks version, activate the named configuration, resolve references and force a rebuild. Review errors, units, cut lists and BOM quantities first.
+
+1. Use Save As for STEP solids and assemblies for other CAD systems. Export selected printable parts or previews as STL or 3MF with recorded mesh settings.
+2. Export applicable flat patterns or manufacturing profiles as DXF at checked scale. Save reviewed drawings as PDF and export the configuration BOM as CSV.
+3. Store files under the matching cad/exports format directory and the BOM beside the milestone manifest. Record source path and commit, configuration ID, revision, date, tool version, units, settings, validation scope and result for each file.
+4. Reopen independently. Compare dimensions, orientation, component counts, drawing revision and BOM. Check printable meshes for closure. Withhold failed outputs.
+
+Before publication inspect custom properties, author fields, linked paths and previews in native and exported files. Remove private metadata in an authorized CAD revision and repeat reference checks. Editing the current tree leaves earlier commits and historical LFS objects intact.

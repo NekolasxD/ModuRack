@@ -1,3 +1,9 @@
 # Contributing to ModuRack
 
-This project is in concept development. Propose interface changes before designing dependent modules. Include source CAD, STEP exports, BOM, installation instructions, compatibility, revision and verification evidence. Clearly label untested designs. Do not claim load ratings or thermal performance without supporting tests. Keep PC/NAS chassis projects separate from the rack platform. Licensing is pending; discuss contributions before submitting material intended for redistribution.
+Start with an [open engineering issue](docs/ENGINEERING_ISSUES.md). Discuss interface changes and redistribution rights before submitting dependent designs. Licensing remains pending.
+
+Branch from current main using `feature/<topic>`, `cad/<topic>`, `docs/<topic>` or `fix/<topic>`. Keep English commits focused and submit a draft pull request for review before merging. Include scope, affected interfaces, revision, evidence and untested assumptions.
+
+Develop modules independently against published master datums. Coordinate one active editor per binary file. Track native sources through Git LFS, preserve portable dependencies and follow the [rebuild, clean-clone and export workflow](docs/CAD_WORKFLOW.md). Record the SolidWorks version and service pack used and any compatibility limits. Current studies document 2026 SP0.0.
+
+Include module compatibility, BOM, installation instructions and milestone exports when applicable. Distinguish tested results from targets. Keep PC and NAS chassis outside project scope.
