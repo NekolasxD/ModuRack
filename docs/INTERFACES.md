@@ -1,6 +1,6 @@
 # Mechanical interface register
 
-All interfaces are PROPOSED. Only the global coordinate convention is accepted.
+All interfaces are PROPOSED. Accepted architecture decisions do not freeze interface dimensions.
 Every release needs an owner, coordinate datums, drawing, dimensions, tolerances,
 fasteners, keep-out/service envelopes, load limits, revision and verification evidence.
 
@@ -21,3 +21,7 @@ fasteners, keep-out/service envelopes, load limits, revision and verification ev
 Publish agreed datums in the master. Interface ownership describes design responsibility;
 it does not authorize CAD references between sibling modules.
 Any shared-datum change requires review and rebuild of all consumers.
+
+## Extrusion boundaries
+
+Apply [ADR 0003](decisions/0003-extrusions.md) to IF-01, IF-02, IF-03, IF-08 and IF-11. Publish datum-relative attachment patterns, loads and tool envelopes independently of supplier part numbers. Record slot contour, nut and connector details in a per-profile compatibility table. Use adapters only where common hardware cannot meet the contract. No cross-profile pairing has passed verification.
