@@ -22,4 +22,6 @@ approved mechanical-interface release.
 
 Actual profiles and rails; vertical/depth stack; installed envelope; joint topology;
 interface dimensions/tolerances; load verification; exact CAD version/service pack.
-PROJECT_SPEC.md targets remain provisional. No manufacturing dimensions are frozen here.
+Reference dimensions remain provisional. No manufacturing dimensions are frozen here.
+
+Subsequent evidence records SolidWorks 2026 SP0.0 in the [master log](../SOLIDWORKS_MASTER.md).
