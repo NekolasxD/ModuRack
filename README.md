@@ -6,8 +6,8 @@
 
 RATRACK is a modular 19-inch equipment rack. A common extrusion frame supports adjustable rails, interchangeable front panels, independent front and bottom air intakes, and an optional equipment platform. The design aims to keep sourcing independent of any one extrusion supplier.
 
-> [!IMPORTANT]
-> **CAD study in progress.** The MR-0006 static check found no volumetric overlaps across 309 component instances. Load capacity, cooling performance and physical fit remain unverified. Manufacturing release is pending.
+> [!NOTE]
+> **Work in Progress** — RATRACK is currently under active development. Designs may change.
 
 ## Explore the design
 
