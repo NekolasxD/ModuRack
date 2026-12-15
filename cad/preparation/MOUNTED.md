@@ -1,6 +1,6 @@
 # MR-0006 | Support and rear mounting study
 
-Compare the [64-instance support fixture](../exports/step/MR-0005-SUPPORTS.step) and [309-instance full rack](../exports/step/MR-0006-MOUNTED.step). SolidWorks 2026 rebuilt both with zero missing components, zero paths outside the checkout and zero reported volumetric intersections. Contact is allowed. All sixteen core screws reported constrained. Other new placements are fixed at the reference size. The full rack takes the closed front and intake from MR-0003 FULL-STUDY. It does not include the local Voron door trial or its magnets.
+Compare the [64-instance support fixture](../exports/step/RATRACK-MR-0005-SUPPORTS.step) and [309-instance full rack](../exports/step/RATRACK-MR-0006-MOUNTED.step). SolidWorks 2026 rebuilt both with zero missing components, zero paths outside the checkout and zero reported volumetric intersections. Contact is allowed. All sixteen core screws reported constrained. Other new placements are fixed at the reference size. The full rack takes the closed front and intake from MR-0003 FULL-STUDY. It does not include the local Voron door trial or its magnets.
 
 ## Changes to the [base BOM](braced-bom.csv)
 
@@ -11,7 +11,7 @@ Remove four MR-9001, one MR-7001, one MR-4002 and one MR-4003. Keep the two gene
 | 9101 | 4 | Metal foot plate 84 × 38 × 5, two 9 clearance holes on 60 pitch |
 | 9102 | 4 | Metal threaded boss OD 24 × 10, M10 envelope |
 | 9103 | 4 | Leveler, 40 × 12 pad and M10 × 37 stem |
-| 9104 | 4 | Optional [loose skirt](../exports/stl/MR-9104-SKIRT.STL), 46 OD, 41 ID, 12 high |
+| 9104 | 4 | Optional [loose skirt](../exports/stl/RATRACK-MR-9104-SKIRT.STL), 46 OD, 41 ID, 12 high |
 | 0126 / 0127 | 8 / 12 | M8 × 14 lower screws and T8 nuts for both tiers |
 | 4103 | 1 | Roof 580 × 656 × 3 with four 24 openings |
 | 7101 / 7102 | 1 / 4 | Removable metal table 580 × 580 × 6 and 20 OD × 9 ID × 5 collars |

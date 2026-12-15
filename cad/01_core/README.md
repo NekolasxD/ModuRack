@@ -7,7 +7,7 @@ then rebuild the frame. Never drive the master from this part.
 
 ## Active profile family - 2026-12-15
 
-Use ModuRack / I-Type under cad/library/profiles. The frame uses MR-4040-I8
+Use RATRACK / I-Type under cad/library/profiles. The frame uses MR-4040-I8
 on the existing center paths. MR-2020-I5 remains an alternative study under [ADR 0003](../../docs/decisions/0003-extrusions.md).
 Both are simplified, symmetric SolidWorks sketches based on item nominal
 dimensions. The four slots include approximate internal arcs and transitions.
@@ -25,7 +25,7 @@ The stock variant remains unknown. Verify hardware against dimensioned contours 
 
 ## Retained square envelopes
 
-Use cad/library/profiles as the weldment profile search root. Select ModuRack,
+Use cad/library/profiles as the weldment profile search root. Select RATRACK,
 Envelope, then MR-4040-ENVELOPE or MR-2020-ENVELOPE. Both original square
 profiles have fixed sides, a central origin and four corner vertices for
 Locate Profile. Test extrusions along a 100 mm path gave +/-20 and +/-10 mm.

@@ -6,7 +6,7 @@ The [mounted rack study](../cad/preparation/MOUNTED.md) records the static check
 
 ## MR-0003 braced reference
 
-Open the [STEP assembly](../cad/exports/step/MR-0003-BRACED-RACK.step), [linked core test record](../cad/01_core/LINKED-CORE.md) and [braced BOM](../cad/preparation/braced-bom.csv). The native master drives the weldment, tool passages and sixteen screw locations. The two adjustable rail banks and remaining modules still use the reference size.
+Open the [STEP assembly](../cad/exports/step/RATRACK-MR-0003-BRACED-RACK.step), [linked core test record](../cad/01_core/LINKED-CORE.md) and [braced BOM](../cad/preparation/braced-bom.csv). The native master drives the weldment, tool passages and sixteen screw locations. The two adjustable rail banks and remaining modules still use the reference size.
 
 At local commit 163c7dd a fresh SolidWorks process loaded the master first in a separate LFS clone and rebuilt all configurations. Each active component path resolved inside the clone. The source checkout was accessible. Full isolation remains untested. This clone trial preceded correction of tool passage depth.
 
@@ -26,13 +26,13 @@ Local 7e6ab73 repeated all seven source-assembly checks after the tool correctio
 
 ## Door service and reuse
 
-[MR-0004](../cad/exports/step/MR-0004-SERVICE.step) combines the original 267 mm leaves with the extraction volume. The two provisional pivots are at X ±269, Y 0. Reopened pose selections use distinct suppressed pairs to preserve transforms. Each configuration showed 243 active components. OPEN-45 had two collisions with the 482.6 mm faceplate path. OPEN-90 and OPEN-105 had none. At 90° the inner opening measures 530 mm with 23.7 mm per side and the doors project 268 mm forward. At 105° the outer tips reach X ±338.36. These results exclude hinges, handles and slides. Prefer 90° for the next service comparison. This result cannot be transferred to the wider alternate leaves.
+[MR-0004](../cad/exports/step/RATRACK-MR-0004-SERVICE.step) combines the original 267 mm leaves with the extraction volume. The two provisional pivots are at X ±269, Y 0. Reopened pose selections use distinct suppressed pairs to preserve transforms. Each configuration showed 243 active components. OPEN-45 had two collisions with the 482.6 mm faceplate path. OPEN-90 and OPEN-105 had none. At 90° the inner opening measures 530 mm with 23.7 mm per side and the doors project 268 mm forward. At 105° the outer tips reach X ±338.36. These results exclude hinges, handles and slides. Prefer 90° for the next service comparison. This result cannot be transferred to the wider alternate leaves.
 
 The [separate local reuse study](../cad/library/third_party/README.md) checked a moving original Voron hinge and an integrated closed six-hinge front with a community cable channel. The six-hinge fixture clears the same sweep at 85°, 90° and 105° but intersects at 45° and 80°. Next operation: evaluate the upper and lower latch stacks separately before adding handle clearances. Keep the 580 mm structural width provisional. Complete post fastener insertion, roof load bypass, configuration-specific service access, fan/filter retention and thermal separation before freezing any interface.
 
 ## Original MR-0001 comparison
 
-Start e9bd98d. Native study snapshot 7a588cb is local pending metadata review. The [STEP assembly](../cad/exports/step/MR-0001-RACK-STUDY.step) is the neutral review copy of FULL-STUDY. It includes reference volumes. Do not fabricate, retrieve stock or order from this study.
+Start e9bd98d. Native study snapshot 7a588cb is local pending metadata review. The [STEP assembly](../cad/exports/step/RATRACK-MR-0001-RACK-STUDY.step) is the neutral review copy of FULL-STUDY. It includes reference volumes. Do not fabricate, retrieve stock or order from this study.
 
 ## Current package status
 

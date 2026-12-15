@@ -1,6 +1,6 @@
 # Platform requirements
 
-ModuRack defines a family of configurable racks. The [engineering reference](reference-build.md) exercises one combination. Each build declares its own usable capacity, equipment envelopes, loads and service clearances. Private configurations stay outside this repository.
+RATRACK defines a family of configurable racks. The [engineering reference](reference-build.md) exercises one combination. Each build declares its own usable capacity, equipment envelopes, loads and service clearances. Private configurations stay outside this repository.
 
 ## Core and equipment
 

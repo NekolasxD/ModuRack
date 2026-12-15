@@ -266,7 +266,7 @@ partial class Rack
         Audit(a);
     }
 
-    const string rack2 = "assemblies/MR-0002-LINKED-RACK.SLDASM";
+    const string rack2 = "assemblies/RATRACK-MR-0002-LINKED-RACK.SLDASM";
     const string clamp = "02_mounting/MR-2201-CLAMP.SLDASM";
     const string web = "02_mounting/MR-2003-WEB.SLDPRT", strip = "02_mounting/MR-2001-STRIP.SLDPRT", leg = "02_mounting/MR-2002-RETURN.SLDPRT";
     static double[] X(double x, double y, double z, int sign = 1)
@@ -382,7 +382,7 @@ partial class Rack
     }
 
     const string plate = "01_core/MR-1311-GUSSET.SLDPRT", fix = "01_core/MR-1312-SLOT-SET.SLDASM", reinforce = "01_core/MR-1310-BRACING.SLDASM";
-    const string rack3 = "assemblies/MR-0003-BRACED-RACK.SLDASM";
+    const string rack3 = "assemblies/RATRACK-MR-0003-BRACED-RACK.SLDASM";
     static void CornerHoles()
     {
         foreach (int i in new[]
@@ -402,7 +402,7 @@ partial class Rack
                 O(i * 102, j * 102, 4.5);
     }
 
-    const string swing = "03_front/MR-3010-SWING.SLDASM", rack4 = "assemblies/MR-0004-SERVICE.SLDASM";
+    const string swing = "03_front/MR-3010-SWING.SLDASM", rack4 = "assemblies/RATRACK-MR-0004-SERVICE.SLDASM";
     static void ExecuteLinked(string mode)
     {
         Console.WriteLine(sw.GetProcessID() + " " + sw.GetDocumentCount());
@@ -431,7 +431,7 @@ partial class Rack
             var data = (StructuralMemberFeatureData)f.GetDefinition();
             if (!data.AccessSelections(d, null))
                 throw new Exception("weldment");
-            data.WeldmentProfilePath = Path.GetFullPath(root + "library/profiles/ModuRack/Study/MR-4040-T8-FIT.SLDLFP");
+            data.WeldmentProfilePath = Path.GetFullPath(root + "library/profiles/RATRACK/Study/MR-4040-T8-FIT.SLDLFP");
             if (!f.ModifyDefinition(data, d, null) || !d.ForceRebuild3(false))
                 throw new Exception("section");
             Cut(d, 2, 1, .05, "ACCESS_BOTTOM");
@@ -541,7 +541,7 @@ partial class Rack
         if (mode == "rack")
         {
             var path = Path.GetFullPath(root + rack2);
-            File.Copy(root + "assemblies/MR-0001-RACK-STUDY.SLDASM", path);
+            File.Copy(root + "assemblies/RATRACK-MR-0001-RACK-STUDY.SLDASM", path);
             var deps = (string[])sw.GetDocumentDependencies2(path, false, false, false);
             string prev = deps.First(s => s.EndsWith("MR-1200-BLIND-STUDY.SLDASM", StringComparison.OrdinalIgnoreCase));
             Console.WriteLine(sw.ReplaceReferencedDocument(path, prev, Path.GetFullPath(root + core)));
@@ -1326,7 +1326,7 @@ partial class Rack
 
             d.ShowNamedView2("", 7);
             Save(rack4);
-            Save("exports/step/MR-0004-SERVICE.step");
+            Save("exports/step/RATRACK-MR-0004-SERVICE.step");
         }
     }
 }

@@ -303,7 +303,7 @@ partial class Rack
         {
             {
                 Section(true);
-                End("library/profiles/ModuRack/Study/MR-4040-T8-FIT", 0);
+                End("library/profiles/RATRACK/Study/MR-4040-T8-FIT", 0);
                 Section(true);
                 End(C + "MR-1201-BEAM", w);
                 Section(true);
@@ -579,7 +579,7 @@ partial class Rack
             Finish(E + "MR-4000-PANELS");
         }
 
-        string rack = "assemblies/MR-0001-RACK-STUDY";
+        string rack = "assemblies/RATRACK-MR-0001-RACK-STUDY";
         if (mode == "rack")
         {
             New(true);
@@ -771,7 +771,7 @@ partial class Rack
         {
             d = Open(rack + ".SLDASM");
             d.ShowConfiguration2("FULL-STUDY");
-            Save("exports/step/MR-0001-RACK-STUDY.step");
+            Save("exports/step/RATRACK-MR-0001-RACK-STUDY.step");
             sw.CloseDoc(d.GetTitle());
         }
     }

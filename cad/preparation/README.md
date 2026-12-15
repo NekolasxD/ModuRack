@@ -6,14 +6,14 @@ For the mounted rack, apply the [MR-0006 additions and removals](MOUNTED.md) to 
 
 ## Braced rack study — revision B
 
-Use the [MR-0003 material list](braced-bom.csv) for the [braced assembly](../exports/step/MR-0003-BRACED-RACK.step). Counts describe modeled parts only. The optional duct rows have zero base quantity. Add the common housing once and choose one lid and outlet. See the [linked core](../01_core/LINKED-CORE.md) for assembly sequence, tool access and provisional machining. The [local reuse option](../library/third_party/README.md) is separate.
+Use the [MR-0003 material list](braced-bom.csv) for the [braced assembly](../exports/step/RATRACK-MR-0003-BRACED-RACK.step). Counts describe modeled parts only. The optional duct rows have zero base quantity. Add the common housing once and choose one lid and outlet. See the [linked core](../01_core/LINKED-CORE.md) for assembly sequence, tool access and provisional machining. The [local reuse option](../library/third_party/README.md) is separate.
 
 ### Neutral files and limits
 
-SolidWorks 2026 SP0.0, millimetres, 2026-12-15. All files are engineering studies. No physical validation. Source filenames share the export basename and use SLDPRT for parts or SLDASM for assemblies.
+SolidWorks 2026 SP0.0, millimetres, 2026-12-15. All files are engineering studies. No physical validation. Source filenames share the MR identifier with each RATRACK export and use SLDPRT for parts or SLDASM for assemblies.
 
 - Local 7e6ab73. STEP MR-0003 FULL-STUDY, MR-1300 and MR-2202 Standard and MR-1302 weldment. The expanded STEP trees contain 251, 17 and 58 instances respectively. The STEP assembly includes reference equipment. Configuration logic stays in SolidWorks.
-- Local 1fd46af. [MR-0004 service STEP](../exports/step/MR-0004-SERVICE.step) is OPEN-90 with 243 instances and a reference extraction volume. The working checkout had separate local changes to MR-2100 through MR-2107. Verify those dependencies before claiming exact reproduction.
+- Local 1fd46af. [MR-0004 service STEP](../exports/step/RATRACK-MR-0004-SERVICE.step) is OPEN-90 with 243 instances and a reference extraction volume. The working checkout had separate local changes to MR-2100 through MR-2107. Verify those dependencies before claiming exact reproduction.
 - Local clone 163c7dd. DXF selected planar faces for MR-1311, 2003, 3003, 3005, 4001–4004, 6001 and 7001. Header extents match the material list and direct leaf dimensions. The gusset has four circles and three edges, web six circles and 36 edges, grille 188 edges. A metadata field was normalized with ENTITIES unchanged. No kerf, tolerance or production release implied.
 - Local 163c7dd. Thirteen additional binary STL files for MR-5301–5304, 5380, 5420, 6101, 6103, 6104, 6260–6261 and 6300–6301. Each mesh edge occurs twice. Print broad faces flat, collars on their circular ends and spacers upright. Start with ASA or ABS. Qualify 4.5 mm holes, wall adhesion, retention, sealing, temperature and guard spacing. The 8 mm outside diameter spacer and 220 mm duct chamber require process checks. No slicing or material mass estimates are available.
 
@@ -32,12 +32,12 @@ All four corner plates and both perforated webs are proposed metal parts. No pri
 
 ## Export manifest
 
-2026-12-15 · native snapshot 7a588cb · SolidWorks 2026 SP0.0 · millimetres · physical validation pending. Each basename maps to the native file of the same name. Generated with Save As, no upstream geometry included.
+2026-12-15 · native snapshot 7a588cb · SolidWorks 2026 SP0.0 · millimetres · physical validation pending. Match exports to native files by MR identifier. Generated with Save As, no upstream geometry included.
 
 | Source under cad | Configuration | Outputs under exports | Check |
 | --- | --- | --- | --- |
-| assemblies/MR-0001-RACK-STUDY.SLDASM | FULL-STUDY | step/MR-0001-RACK-STUDY.step | AP203, 118 component usages including reference geometry. No mates or other configurations |
-| 02_mounting/MR-2001-STRIP.SLDPRT and MR-2003-WEB.SLDPRT | Standard | step/*.step by basename | Imported sizes 2 × 24.9 × 714.4 and 3 × 580 × 711.2 |
-| 05_intake/MR-5181-CARRIER.SLDPRT and MR-5221-CARRIER.SLDPRT | Standard | step/*.step and stl/*.STL by basename | Reimported 4 × 80 × 80 and 4 × 120 × 120. Binary STL 896 and 904 triangles, each edge shared twice |
+| assemblies/RATRACK-MR-0001-RACK-STUDY.SLDASM | FULL-STUDY | step/RATRACK-MR-0001-RACK-STUDY.step | AP203, 118 component usages including reference geometry. No mates or other configurations |
+| 02_mounting/MR-2001-STRIP.SLDPRT and MR-2003-WEB.SLDPRT | Standard | step/*.step by MR identifier | Imported sizes 2 × 24.9 × 714.4 and 3 × 580 × 711.2 |
+| 05_intake/MR-5181-CARRIER.SLDPRT and MR-5221-CARRIER.SLDPRT | Standard | step/*.step and stl/*.STL by MR identifier | Reimported 4 × 80 × 80 and 4 × 120 × 120. Binary STL 896 and 904 triangles, each edge shared twice |
 
 Manufacturing drawings, approved machining, final print quantities and release DXFs are pending.

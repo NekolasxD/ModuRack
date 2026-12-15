@@ -72,7 +72,7 @@ partial class Rack
 
     const string rear5=E+"MR-4102-REAR", pdu5=B+"MR-8101-PDU", ctrl5=B+"MR-8102-CONTROL";
     const string sleeve5=B+"MR-8103-SLEEVE", rearBolt=S+"MR-0131-M4X18";
-    const string supports5="assemblies/MR-0005-SUPPORTS.SLDASM", rack6="assemblies/MR-0006-MOUNTED.SLDASM";
+    const string supports5="assemblies/MR-0005-SUPPORTS.SLDASM", rack6="assemblies/RATRACK-MR-0006-MOUNTED.SLDASM";
     static void RearParts()
     {
         Begin();

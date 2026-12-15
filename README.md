@@ -1,10 +1,10 @@
-# ModuRack
+# RATRACK
 
-![ModuRack MR-0006 schematic with a removable top platform, twin doors and front intake](docs/modurack.svg)
+![RATRACK MR-0006 schematic with a removable top platform, twin doors and front intake](docs/ratrack.svg)
 
-[**Full rack · STEP**](cad/exports/step/MR-0006-MOUNTED.step) · [Parts list](cad/preparation/MOUNTED.md) · [CAD files](cad/exports/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md)
+[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [Parts list](cad/preparation/MOUNTED.md) · [CAD files](cad/exports/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md)
 
-ModuRack is a modular 19-inch equipment rack. A common extrusion frame supports adjustable rails, interchangeable front panels, independent front and bottom air intakes, and an optional equipment platform. The design aims to keep sourcing independent of any one extrusion supplier.
+RATRACK is a modular 19-inch equipment rack. A common extrusion frame supports adjustable rails, interchangeable front panels, independent front and bottom air intakes, and an optional equipment platform. The design aims to keep sourcing independent of any one extrusion supplier.
 
 > [!IMPORTANT]
 > **CAD study in progress.** The MR-0006 static check found no volumetric overlaps across 309 component instances. Load capacity, cooling performance and physical fit remain unverified. Manufacturing release is pending.
@@ -13,17 +13,17 @@ ModuRack is a modular 19-inch equipment rack. A common extrusion frame supports 
 
 | Interest | Start here |
 | --- | --- |
-| Frame and concealed joints | [Linked core and tool clearance](cad/01_core/LINKED-CORE.md) · [Core STEP](cad/exports/step/MR-1300-LINKED-CORE.step) |
-| Equipment fit and access | [Rail dimensions](docs/rail-packaging.md) · [Door service study](cad/exports/step/MR-0004-SERVICE.step) |
-| Feet, top platform and rear mounts | [Support assembly](cad/exports/step/MR-0005-SUPPORTS.step) · [Mounting details](cad/preparation/MOUNTED.md) |
+| Frame and concealed joints | [Linked core and tool clearance](cad/01_core/LINKED-CORE.md) · [Core STEP](cad/exports/step/RATRACK-MR-1300-LINKED-CORE.step) |
+| Equipment fit and access | [Rail dimensions](docs/rail-packaging.md) · [Door service study](cad/exports/step/RATRACK-MR-0004-SERVICE.step) |
+| Feet, top platform and rear mounts | [Support assembly](cad/exports/step/RATRACK-MR-0005-SUPPORTS.step) · [Mounting details](cad/preparation/MOUNTED.md) |
 | Airflow and enclosure | [System architecture](docs/ARCHITECTURE.md) · [Configuration checks](docs/CAD_EXECUTION.md) |
 
 ## Work with the model
 
-Open the [mounted rack STEP](cad/exports/step/MR-0006-MOUNTED.step) in a compatible CAD viewer to inspect the assembly. For parametric work, use Git LFS for the native files and follow the [SolidWorks 2026 workflow](cad/tools/README.md). The [reference dimensions](docs/reference-build.md) describe one configuration. Some modules still use fixed dimensions.
+Open the [mounted rack STEP](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) in a compatible CAD viewer to inspect the assembly. For parametric work, use Git LFS for the native files and follow the [SolidWorks 2026 workflow](cad/tools/README.md). The [reference dimensions](docs/reference-build.md) describe one configuration. Some modules still use fixed dimensions.
 
 Review the [open engineering questions](docs/ENGINEERING_ISSUES.md) before changing a shared [interface](docs/INTERFACES.md).
 
 ## Attribution and licensing
 
-ModuRack is independent of Voron Design. The [component register](cad/library/third_party/README.md) records upstream sources and reuse trials. Project licensing is pending. No open-source license has been granted.
+RATRACK is independent of Voron Design. The [component register](cad/library/third_party/README.md) records upstream sources and reuse trials. Project licensing is pending. No open-source license has been granted.

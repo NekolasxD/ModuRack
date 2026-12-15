@@ -36,7 +36,9 @@ Units: millimetres, kilograms, seconds. No manufacturing release or validated lo
 
 ## Naming
 
-Use unique English names: MR-0000-MASTER.SLDPRT, MR-0001-RACK.SLDASM,
+RATRACK exports and top-level rack assemblies carry the project prefix. Match files by their stable MR identifier. Referenced components, including the MR-0005 support subassembly, retain their original names. For weldments, select the RATRACK standard under `cad/library/profiles` after updating the checkout.
+
+Use unique English names: MR-0000-MASTER.SLDPRT, RATRACK-MR-0001-RACK.SLDASM,
 MR-1000-CORE.SLDASM, MR-2000-MOUNTING.SLDASM through MR-9000-ACCESSORIES.SLDASM.
 Reserve each module's thousand-number range for its parts; reserve MR-0100..MR-0999
 for shared library items. A drawing shares its subject's basename.
