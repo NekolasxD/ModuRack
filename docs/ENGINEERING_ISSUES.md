@@ -10,6 +10,8 @@ Eight corner packs have fit evidence only. Compare diagonal metal braces, struct
 
 ## ENG-02 — Rail support · OPEN
 
+The [rail packaging study](rail-packaging.md) identifies a possible end-clearance conflict and defines the comparison for ENG-03.
+
 Core and mounting · IF-01, IF-02 · depends on ENG-03/04/06.
 
 No rail carrier is modeled. Unsupported or misaligned planes could compromise extraction. Compare intermediate posts, crossmembers and adjustable brackets. Reserve connector volume, including the first and last 40 mm angle zones on inner post faces. Accept a reviewed load path from both rails to the core with tolerance, adjustment, driver access and extraction checks across the proposed range.
