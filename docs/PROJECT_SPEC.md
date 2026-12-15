@@ -1,71 +1,23 @@
-# ModuRack — engineering baseline
+# Platform requirements
 
-Revision 0.1 / concept phase. This document distinguishes platform requirements from the initial reference configuration.
+ModuRack defines a family of configurable racks. The [engineering reference](reference-build.md) exercises one combination. Each build declares its own usable capacity, equipment envelopes, loads and service clearances. Private configurations stay outside this repository.
 
-## Platform requirements
+## Core and equipment
 
-19-inch mounting, 44.45 mm per U, nominal 465.1 mm horizontal mounting-hole spacing and 482.6 mm faceplate width. Use four depth-adjustable metal rails, rated front/rear equipment support, metal structural joints, removable enclosure panels and documented module interfaces. Printed parts are primarily non-load-bearing. Provide grounding/bonding as appropriate, safe mains distribution, stability and service access.
+- Parameterize width, core depth, projections, rail capacity and floor clearance. Keep the [accepted coordinate system and dependency direction](ARCHITECTURE.md). Size a given core once across [front variants](decisions/0002-modular-front.md).
+- Support removable 19-inch equipment on four depth-adjustable metal rails. Nominals are 44.45 mm/U, 465.1 mm horizontal hole spacing and 482.6 mm faceplate width. Check the applicable standard, actual rails, hole phase and tolerances before release.
+- Support different equipment depths with rated front and rear supports. Verify the complete load path through metal joints and bracing to the floor, including slip, torsion, tip resistance and extended equipment. Keep printed parts out of primary load paths unless independently qualified.
+- Specify modules through [published interfaces](INTERFACES.md). Prefer widely sourced extrusions and standard hardware under [ADR 0003](decisions/0003-extrusions.md). Allow independent replacement of panels, transparent doors, cable guides and rear power distribution without disturbing structural support.
+- Optional equipment and 3D-printer platforms transfer loads to beams. Verify restraint, vibration, cable routing and stability separately. Equipment footprints do not set core dimensions or IF-08. PC and NAS chassis development is outside scope.
 
-The structural core is independent of the facade and accessories. Start with available 4040 profiles with one central slot per face and a separate slim 2020 facade. Verify actual slot geometry, connectors and section properties. Alternatives using 2040 or coupled 2020 are separate configurations requiring validation. Do not assume full composite action for coupled profiles.
+## Airflow and electrical integration
 
-## Reference installation
+Allow a direct door or a removable intake ahead of the core. Front and underside fans draw independently in parallel into a common cold plenum. Provide interchangeable carriers, removable filters, guards and independent control. Check device airflow direction, seal bypasses with blanks and seals, and separate the rear hot plenum from equipment intakes above it.
 
-580 mm width and 750 mm closed depth with all front modules installed are starting targets; maximum installed depth is 800 mm. Account for panels, facade, cables and any wall clearance. At least 12U must remain usable with the complete front installed. Nominal capacity depends on verified obstruction. No fixed height limit is specified for this installation. Derive rack height from rail capacity, frame, feet and clearances. A 4040 frame at 580 mm nominal width provides 500 mm between posts before brackets.
+Support a room grille or external exhaust duct adapter. Check restriction, alternate exhaust under blockage, makeup air, weather, backflow and combustion appliance interactions before use. Optional heat recovery experiments must preserve essential cooling. Filament preheating has no demonstrated drying performance.
 
-Use generic equipment envelopes. Reserve rear space for power distribution and cabling.
+Separate mains distribution from optional low-voltage controls. Document bonding, protection, strain relief, connector ratings, pinouts, fault handling and safe isolation. Verify maintenance, cable bend space, door sweep and extraction with adjacent modules installed.
 
-### Equipment envelope
+## Release evidence
 
-Screen removable rack equipment separately from chassis design. Check connectors, service access and intake clearance.
-
-## Enclosure and airflow
-
-For this design study, prioritize 120 or 80 mm bottom fans. Retain 140 mm
-as a platform option subject to available depth. Check the unobstructed
-underside opening across the core/front boundary before sizing the extension.
-
-Voron-inspired visible black 2020 profiles, matte panels, tinted acrylic front door above a fixed/removable intake module. Front rails set back to form a cold-air plenum. Rear hot-air plenum exhausts upward behind optional printer. Seal bypass gaps with blanking panels and suitable seals; verify each device's airflow direction. Preliminary front/rear plenum depth 100 mm each, adjustable; intake envelope about 160 mm high and 180 mm deep, subject to packaging checks. The front intake may block lower rack positions. Record usable capacity separately from nominal rail capacity and check the 9-10U equipment list.
-
-Two independent intake surfaces at 90 degrees: front fans draw room air horizontally; bottom fans draw room air directly from below. Both supply the same cold plenum in parallel, not series. Interchangeable carriers for 6x80, 4x120 or 3x140 mm per surface, or mixed carriers. Around 12 existing 80 mm Noctua fans are available; actual models unknown. Provide removable filters, initial 50 mm floor clearance, independent control and finger protection. Validate mounting clearance and pressure drop.
-
-Thermal target 700–800 W rack heat, 200–300 m³/h initial operating flow target, not a measured result. Provide interchangeable room exhaust grille and window exhaust shroud, preliminary 160–200 mm duct; optional pressure-capable inline fan. Allow safe alternate exhaust if duct blocked, adequate room makeup air, weather/backflow protection and assessment of combustion appliance interactions. Do not restrict essential cooling for heat recovery. Optional separate filament preheating experiment only, not a proven dryer.
-
-## Optional equipment platform
-
-Support optional equipment on the structural beams. Verify restraint, clearance and vibration independently.
-
-## Interfaces to define before release
-
-- IF-01 core mounting datums, coordinate system and fasteners
-- IF-02 rail mounting and depth adjustment
-- IF-03 facade and enclosure mounting
-- IF-04 interchangeable intake carriers and filters
-- IF-05 cold-plenum opening and sealing
-- IF-06 hot-plenum opening and sealing
-- IF-07 exhaust adapter flange
-- IF-08 top platform and permissible loads
-- IF-09 optional low-voltage power, connectors and protection
-- IF-10 optional fan control, sensors and communications
-- IF-11 accessory mounting
-
-Publish dimensions, tolerance, keep-out envelopes, load limits and revision for each interface. These interfaces are proposals, not frozen standards.
-
-## CAD workflow
-
-SolidWorks is the primary authoring tool and part of the learning objective. Use a master layout with global variables, reference planes and independent module assemblies; avoid circular references. Start with the one reference configuration, then add validated alternatives. Use profile libraries, weldments, cut lists, configurations, sheet metal, interference checks and drawings. Export STEP for other CAD systems. Verify load paths, joints and stability with engineering calculations and physical tests; simulation is supplementary.
-
-## Open decisions
-
-Profile inventory and exact section properties; final installed dimensions and rail setback; connector and bracing design; fan carrier geometry and airflow; panel materials; exhaust routing; top platform measurements; electrical architecture; actual CAD version; license. Prefer standard materials. No manufacturing release until validation.
-
-## Front architecture clarification
-
-The [optional front intake](decisions/0002-modular-front.md) mounts ahead of
-the common core. The same core also accepts a direct door without the intake.
-The preliminary intake height does not add to the core height.
-
-## Development sequence
-
-Complete the CAD layout, interfaces, interference and access reviews before
-physical assembly. Keep hardware choices provisional through the CAD phase.
-Physical verification of fit and loads remains a later release gate.
+Publish versioned native sources, parameters, toleranced interfaces, sourcing alternatives, BOM, manufacturing drawings, assembly sequence and service instructions. Record compatible CAD versions and [rebuild and export checks](CAD_WORKFLOW.md). Require reproducible manufacture, documented hazard review, calculations and physical fit, structural and thermal tests for each claimed configuration. Simulation supplements testing. Resolve licensing and redistribution rights before release.

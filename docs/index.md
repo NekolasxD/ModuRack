@@ -4,16 +4,26 @@ title: ModuRack
 
 # ModuRack
 
-An open-source modular 19-inch rack platform inspired by the Voron approach to reproducible hardware.
+Start with the [platform requirements](PROJECT_SPEC.md) and [configurable reference](reference-build.md). The project is in early CAD development. Licensing and physical validation remain open.
 
-**Early concept — not yet ready to build.**
+## Architecture Freeze 0.1
 
-ModuRack combines a structural extrusion core with replaceable enclosure, ventilation, equipment mounting and accessory modules. Build only the modules you need.
+Before detailed components, record review approval for each item in the [issue register](ENGINEERING_ISSUES.md).
 
-[Engineering baseline](PROJECT_SPEC.md)
+- [ ] Verify reference extrusion geometry and select a structural system (ENG-06).
+- [ ] Approve width and depth allocation (ENG-03/04).
+- [ ] Review preliminary rail support and bracing concepts (ENG-02/01).
+- [ ] Verify intake and equipment keep-outs and reconcile nominal and usable U (ENG-05).
+- [ ] Update affected [interface definitions](INTERFACES.md) and document the validation plan with agreed limits (ENG-07).
 
-## Reference build
+Freeze establishes a design baseline. Full issue closure, load ratings and manufacturing release require separate evidence. Retain the master datums, parameter trials and sample workflows. Revisit member paths, cut lists, connections and mates under the [migration plan](extrusion-migration.md). Defer detailed fastener libraries, decorative parts and fabrication geometry.
 
-12U usable minimum with intake · 580 mm wide · 750 mm target depth · 4040 structural frame · 2020 facade · modular front and bottom intake · optional window exhaust and printer platform.
+After freeze, model and check the mounting, enclosure, intake, exhaust and optional top interfaces. Prototype and test before publishing drawings, BOM, exports and assembly instructions.
 
-All dimensions and loads are preliminary. Independent PC and NAS chassis are outside the project scope.
+## Technical guides
+
+- [Architecture](ARCHITECTURE.md) and decisions on [CAD](decisions/0001-cad-foundation.md), [front options](decisions/0002-modular-front.md) and [extrusions](decisions/0003-extrusions.md)
+- [CAD inventory](../cad/README.md), [master trial log](SOLIDWORKS_MASTER.md), [core](../cad/01_core/README.md) and [corner](../cad/01_core/corner/README.md)
+- [Contributing](../CONTRIBUTING.md) and [CAD workflow](CAD_WORKFLOW.md)
+
+Proposed means under review. Accepted records a decision. Implemented means present in the model. Validated applies only to the tested scope with recorded evidence.
