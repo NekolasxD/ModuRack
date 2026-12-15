@@ -1,6 +1,10 @@
 # CAD workspace
 
-See the [mounted rack study and BOM changes](preparation/MOUNTED.md) for the [MR-0006 full STEP](exports/step/MR-0006-MOUNTED.step) with foot plates, removable upper platform and rear equipment mounts.
+[Project](../README.md) / CAD workspace
+
+[**Downloads**](exports/README.md) · [Mounted rack](preparation/MOUNTED.md) · [SolidWorks builder](tools/README.md) · [CAD workflow](../docs/CAD_WORKFLOW.md)
+
+## Reference model
 
 SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and 18 driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
@@ -8,25 +12,27 @@ In an early trial the equation manager evaluated Rack_Height at 533.40 mm (12U),
 then 533.40 mm (12U restored). Plan envelope planes verified. The [core width trial](01_core/README.md) later confirmed propagation to eight packs. Clone portability remains open.
 Units: millimetres, kilograms, seconds. No manufacturing release or validated load rating.
 
+## Directory guide
+
 | Directory | Responsibility |
 | --- | --- |
-| 00_master | Shared skeleton, global variables and equation snapshot |
-| 01_core | Structural frame, metal joints and bracing |
-| 02_mounting | Rack rails and equipment supports |
-| 03_front | Facade and door |
-| 04_enclosure | Removable enclosure panels |
-| 05_intake | Independent front/bottom intakes, carriers and filters |
-| 06_exhaust | Rear plenum and outlet adapters |
-| 07_top | Cover and optional equipment platform |
-| 08_control | Optional control packaging |
-| 09_accessories | Feet, PDU and cable management |
-| assemblies | Overall assemblies |
-| drawings | Native part and assembly drawings |
-| library/profiles | Envelope and simplified study profiles |
-| library/standard | Repository-owned reusable fasteners and standard parts |
-| library/purchased | Supplier CAD and provenance |
-| templates | Shared part, assembly and drawing templates |
-| exports | Study STEP, STL and DXF files. Other export folders are placeholders |
+| [00_master](00_master/) | Shared skeleton, global variables and equation snapshot |
+| [01_core](01_core/) | Structural frame, metal joints and bracing |
+| [02_mounting](02_mounting/) | Rack rails and equipment supports |
+| [03_front](03_front/) | Facade and door |
+| [04_enclosure](04_enclosure/) | Removable enclosure panels |
+| [05_intake](05_intake/) | Independent front/bottom intakes, carriers and filters |
+| [06_exhaust](06_exhaust/) | Rear plenum and outlet adapters |
+| [07_top](07_top/) | Cover and optional equipment platform |
+| [08_control](08_control/) | Control and PDU packaging |
+| [09_accessories](09_accessories/) | Feet and cable management |
+| [assemblies](assemblies/) | Overall assemblies |
+| [drawings](drawings/) | Native part and assembly drawings |
+| [library/profiles](library/profiles/) | Envelope and simplified study profiles |
+| [library/standard](library/standard/) | Repository-owned reusable fasteners and standard parts |
+| [library/purchased](library/purchased/) | Supplier CAD and provenance |
+| [templates](templates/) | Shared part, assembly and drawing templates |
+| [exports](exports/) | Study STEP, STL and DXF files. Other export folders are placeholders |
 
 ## Naming
 
@@ -50,6 +56,4 @@ Configure the local weldment search folder after cloning; never commit a drive-l
 See [architecture](../docs/ARCHITECTURE.md), [interfaces](../docs/INTERFACES.md),
 [master tutorial](../docs/SOLIDWORKS_MASTER.md) and [CAD workflow](../docs/CAD_WORKFLOW.md).
 
-See the [core frame study](01_core/README.md).
-
-See the [current reference](../docs/reference-build.md) and [profile migration assessment](../docs/extrusion-migration.md).
+See the [core frame study](01_core/README.md), [linked core](01_core/LINKED-CORE.md), [current reference](../docs/reference-build.md) and [profile migration assessment](../docs/extrusion-migration.md).

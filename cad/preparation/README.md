@@ -1,4 +1,10 @@
-# Braced rack study — revision B
+# Parts lists and export checks
+
+[Project](../../README.md) / [CAD workspace](../README.md) / Preparation
+
+For the mounted rack, apply the [MR-0006 additions and removals](MOUNTED.md) to the [base CSV](braced-bom.csv). Browse the [CAD downloads](../exports/README.md) for matching geometry.
+
+## Braced rack study — revision B
 
 Use the [MR-0003 material list](braced-bom.csv) for the [braced assembly](../exports/step/MR-0003-BRACED-RACK.step). Counts describe modeled parts only. The optional duct rows have zero base quantity. Add the common housing once and choose one lid and outlet. See the [linked core](../01_core/LINKED-CORE.md) for assembly sequence, tool access and provisional machining. The [local reuse option](../library/third_party/README.md) is separate.
 

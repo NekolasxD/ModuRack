@@ -1,6 +1,10 @@
 # CAD IN PROGRESS — 2026-12-15
 
-## MR-0003 current reference
+## MR-0006 mounted rack
+
+The [mounted rack study](../cad/preparation/MOUNTED.md) records the static checks for MR-0005 and MR-0006. See [CAD downloads](../cad/exports/README.md) for the assemblies. The configuration matrix below applies to MR-0003.
+
+## MR-0003 braced reference
 
 Open the [STEP assembly](../cad/exports/step/MR-0003-BRACED-RACK.step), [linked core test record](../cad/01_core/LINKED-CORE.md) and [braced BOM](../cad/preparation/braced-bom.csv). The native master drives the weldment, tool passages and sixteen screw locations. The two adjustable rail banks and remaining modules still use the reference size.
 
