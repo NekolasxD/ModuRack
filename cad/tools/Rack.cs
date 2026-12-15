@@ -50,6 +50,7 @@ partial class Rack
         if (args.Length != 1 || string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("MR_TEMPLATES")))
             throw new ArgumentException("Supply a mode and set MR_TEMPLATES.");
         Directory.CreateDirectory(root + "_scratch");
-        Run(args);
+        if (args[0].StartsWith("linked-")) ExecuteLinked(args[0].Substring(7));
+        else Run(args);
     }
 }

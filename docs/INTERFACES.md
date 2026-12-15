@@ -26,4 +26,4 @@ Any shared-datum change requires review and rebuild of all consumers.
 
 Apply [ADR 0003](decisions/0003-extrusions.md) to IF-01, IF-02, IF-03, IF-08 and IF-11. Publish datum-relative attachment patterns, loads and tool envelopes independently of supplier part numbers. Record slot contour, nut and connector details in a per-profile compatibility table. Use adapters only where common hardware cannot meet the contract. No cross-profile pairing has passed verification.
 
-[Implemented study interfaces and limitations](CAD_EXECUTION.md) cover MR-0001. No interface is frozen.
+[Implemented study interfaces and limitations](CAD_EXECUTION.md) cover MR-0001 and MR-0003. No interface is frozen.

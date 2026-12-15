@@ -16,7 +16,7 @@ The proposed visible extrusions, matte panels and interchangeable parts take ins
 
 ## Explore and contribute
 
-Start with the [documentation and roadmap](docs/index.md), compare the [platform requirements](docs/PROJECT_SPEC.md) with the [reference build](docs/reference-build.md), or inspect the [SolidWorks studies](cad/README.md) using Git LFS. Download the [review STEP](cad/exports/step/MR-0001-RACK-STUDY.step) or inspect the [study BOM](cad/preparation/README.md).
+Start with the [documentation and roadmap](docs/index.md), compare the [platform requirements](docs/PROJECT_SPEC.md) with the [reference build](docs/reference-build.md), or inspect the [SolidWorks studies](cad/README.md) using Git LFS. Download the [review STEP](cad/exports/step/MR-0003-BRACED-RACK.step) or inspect the [study BOM](cad/preparation/README.md).
 
 Pick an [engineering issue](docs/ENGINEERING_ISSUES.md) and [propose a change](CONTRIBUTING.md) before developing dependent parts.
 

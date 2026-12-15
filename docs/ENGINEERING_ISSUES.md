@@ -14,7 +14,7 @@ The [rail packaging study](rail-packaging.md) identifies a possible end-clearanc
 
 Core and mounting · IF-01, IF-02 · depends on ENG-03/04/06.
 
-[MR-2000](../cad/02_mounting/README.md) models slotted side webs with fixed rail positions. Unsupported or misaligned planes could compromise extraction. Compare intermediate posts, crossmembers and adjustable brackets. Reserve connector volume, including the first and last 40 mm angle zones on inner post faces. Accept a reviewed load path from both rails to the core with tolerance, adjustment, driver access and extraction checks across the proposed range.
+[MR-2202](../cad/01_core/LINKED-CORE.md) adds two adjustable rail banks and twelve clamp stacks to the earlier web study. Unsupported or misaligned planes could compromise extraction. Compare intermediate posts, crossmembers and adjustable brackets. Reserve connector volume, including the first and last 40 mm angle zones on inner post faces. Accept a reviewed load path from both rails to the core with tolerance, adjustment, driver access and extraction checks across the proposed range.
 
 ## ENG-03 — Width · OPEN
 
