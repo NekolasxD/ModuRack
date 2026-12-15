@@ -22,7 +22,7 @@ Y=Front_Projection for each assembly option. Keep module datums local to the
 core. Overall_Depth = Front_Projection + Core_Depth + Rear_Projection.
 Measure projections from core faces to the outermost closed surfaces.
 Count overlapping door and intake projections only once. Add any remaining
-cable and wall clearances separately for the 800 mm installation check.
+cable and wall clearances separately for each installation.
 
 The 750 mm reference target includes all installed front modules with the door
 closed. The preliminary 180 mm intake depth does not
@@ -32,7 +32,7 @@ establish its projection. No CAD offsets or interface dimensions are released.
 
 Size the reference core once from the 750 mm closed envelope, including the
 complete front and any rear projection within that envelope. Check installed
-depth separately against 800 mm including cables and clearance.
+depth separately including cables and clearance.
 
 Other builds may specify core depth directly. A 750 mm bare core with an
 added front grows beyond 750 mm. Changing modules on a built frame never
