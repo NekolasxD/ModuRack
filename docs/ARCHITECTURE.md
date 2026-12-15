@@ -21,7 +21,7 @@ Validate the exact transfer method in the installed SolidWorks version before sc
 
 ## Parameter proposal, not dimensional approval
 
-PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not frozen dimensions.
+See the [reference build](reference-build.md) for implemented values and evidence. This table includes proposed parameters absent from the master.
 
 | Parameter | Candidate | Status / verification |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ PROJECT_SPEC.md remains the requirements baseline. Its reference targets are not
 | Rack_U | 16 | 12 required + 4 reserved in the sizing study |
 | U_Pitch | 44.45 mm | From specification; verify rack standard |
 | Overall_Width | 580 mm | Packaging target |
-| Overall_Depth | 750 mm | Derived from front + core + rear. Installation maximum 800 mm |
+| Overall_Depth | 750 mm | Derived from front + core + rear |
 | Core_Profile | 40 mm | Nominal envelope; actual profile unmeasured |
 | Facade_Profile | 20 mm | Nominal envelope; actual profile unmeasured |
 | Rail_Hole_Span | 465.1 mm | Specification nominal; selected rails unverified |
@@ -51,7 +51,7 @@ Do not substitute zero for unknown cable/service allowances.
 
 ## Gates
 
-Before native layout: approve the parameter seed and vertical/depth stack.
+Review the implemented layout before approving the vertical and depth stacks.
 Before interface freeze: verify supplier drawings, measurements, tolerances,
 tool access, door sweep, equipment extraction, fan/filter fit and load paths.
 Before release, verify Rack_U - Blocked_Lower_U >= Required_Usable_U with the intake installed,
@@ -62,3 +62,7 @@ check interference and reference closure, then perform a clean-clone opening tes
 
 [ADR 0002](decisions/0002-modular-front.md) fixes the core size across front
 options. Reserve intake space ahead of the core. The 750 mm reference includes the complete closed front. The provisional depth split is 100 mm front, 580 mm core and 70 mm rear.
+
+## Profile independence
+
+Under [ADR 0003](decisions/0003-extrusions.md), keep slot details in the module that mounts to the extrusion. A profile change requires checking the master envelope, path offsets, weldment selection and all dependent mounts together. Follow the [architecture milestone](index.md).

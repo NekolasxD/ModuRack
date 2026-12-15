@@ -1,4 +1,4 @@
-# Core frame - variant B, item reference study
+# Core frame - variant B, item fit study
 
 Open MR-1001-CORE-FRAME.SLDPRT in SolidWorks 2026. The frame derives unabsorbed
 sketches from the master and uses SK_CORE_PATHS for one structural member
@@ -8,7 +8,7 @@ then rebuild the frame. Never drive the master from this part.
 ## Active profile family - 2026-12-15
 
 Use ModuRack / I-Type under cad/library/profiles. The frame uses MR-4040-I8
-on the existing center paths. MR-2020-I5 is available for future modules.
+on the existing center paths. MR-2020-I5 remains an alternative study under [ADR 0003](../../docs/decisions/0003-extrusions.md).
 Both are simplified, symmetric SolidWorks sketches based on item nominal
 dimensions. The four slots include approximate internal arcs and transitions.
 
@@ -21,7 +21,7 @@ dimensions. The four slots include approximate internal arcs and transitions.
 all twelve body sizes matched the table below and the cut list retained three
 groups of four. Verify the actual stock, nut fit, lip dimensions and connectors
 before machining. Do not infer joint capacity or stiffness from these models.
-The stock variant remains unknown. Select hardware by series and slot contour.
+The stock variant remains unknown. Verify hardware against dimensioned contours and samples.
 
 ## Retained square envelopes
 
