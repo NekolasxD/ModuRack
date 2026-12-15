@@ -403,8 +403,43 @@ partial class Rack
     }
 
     const string swing = "03_front/MR-3010-SWING.SLDASM", rack4 = "assemblies/RATRACK-MR-0004-SERVICE.SLDASM";
+    // A missing file can appear suppressed even after a successful rebuild.
+    static void CheckService(ModelDoc2 model)
+    {
+        foreach (string pose in new[] { "OPEN-45", "OPEN-105", "OPEN-90" })
+        {
+            model.ShowConfiguration2(pose);
+            if (model.ConfigurationManager.ActiveConfiguration.Name != pose || !model.ForceRebuild3(false))
+                throw new Exception("Cannot rebuild " + pose);
+            var active = ((object[])((AssemblyDoc)model).GetComponents(false))
+                .Cast<Component2>().Where(c => !c.IsSuppressed()).ToArray();
+            foreach (var c in active)
+                if (c.GetModelDoc2() == null || !c.GetPathName().StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Unresolved or external component in " + pose + " " + c.Name2);
+            foreach (var required in new[] { rack3, swing })
+            {
+                string expected = Path.GetFullPath(root + required);
+                string configuration = required == rack3 ? "EXTRACTION" : pose;
+                if (!active.Any(c => c.GetPathName().Equals(expected, StringComparison.OrdinalIgnoreCase)
+                    && c.ReferencedConfiguration == configuration))
+                    throw new Exception("Missing " + configuration + " reference to " + required);
+            }
+            if (active.Length != 243)
+                throw new Exception(pose + " expected 243 active components, found " + active.Length);
+            Console.WriteLine(pose + " service references verified");
+        }
+    }
+
     static void ExecuteLinked(string mode)
     {
+        if (mode == "check-service")
+        {
+            Open(master);
+            d = Open(rack4);
+            Activate(d);
+            CheckService(d);
+            return;
+        }
         Console.WriteLine(sw.GetProcessID() + " " + sw.GetDocumentCount());
         if (mode == "link")
         {
@@ -1325,6 +1360,7 @@ partial class Rack
             }
 
             d.ShowNamedView2("", 7);
+            CheckService(d);
             Save(rack4);
             Save("exports/step/RATRACK-MR-0004-SERVICE.step");
         }

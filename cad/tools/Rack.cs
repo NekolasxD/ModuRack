@@ -49,7 +49,7 @@ partial class Rack
         sw.Visible = true;
         if (sw.GetDocumentCount() != 0)
             throw new Exception("Start with an empty SolidWorks session.");
-        if (args.Length != 1 || string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("MR_TEMPLATES")))
+        if (args.Length != 1 || (args[0] != "linked-check-service" && string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("MR_TEMPLATES"))))
             throw new ArgumentException("Supply a mode and set MR_TEMPLATES.");
         Directory.CreateDirectory(root + "_scratch");
         if (args[0].StartsWith("linked-")) ExecuteLinked(args[0].Substring(7));

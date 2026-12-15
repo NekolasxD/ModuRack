@@ -2,7 +2,7 @@
 
 ![RATRACK MR-0006 schematic with a removable top platform, twin doors and front intake](docs/ratrack.svg)
 
-[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [Parts list](cad/preparation/MOUNTED.md) · [CAD files](cad/exports/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md)
+[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [**SolidWorks assemblies**](cad/assemblies/README.md) · [Parts list](cad/preparation/MOUNTED.md) · [CAD files](cad/exports/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md)
 
 RATRACK is a modular 19-inch equipment rack. A common extrusion frame supports adjustable rails, interchangeable front panels, independent front and bottom air intakes, and an optional equipment platform. The design aims to keep sourcing independent of any one extrusion supplier.
 
@@ -20,7 +20,7 @@ RATRACK is a modular 19-inch equipment rack. A common extrusion frame supports a
 
 ## Work with the model
 
-Open the [mounted rack STEP](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) in a compatible CAD viewer to inspect the assembly. For parametric work, use Git LFS for the native files and follow the [SolidWorks 2026 workflow](cad/tools/README.md). The [reference dimensions](docs/reference-build.md) describe one configuration. Some modules still use fixed dimensions.
+Open the [mounted rack STEP](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) in a compatible CAD viewer to inspect the assembly. For SolidWorks 2026, [clone the repository with Git LFS](cad/assemblies/README.md), open the master (local native file) and then open MR-0006 (local native file). The native models are included. The [reference dimensions](docs/reference-build.md) describe one configuration. Some modules still use fixed dimensions.
 
 Review the [open engineering questions](docs/ENGINEERING_ISSUES.md) before changing a shared [interface](docs/INTERFACES.md).
 

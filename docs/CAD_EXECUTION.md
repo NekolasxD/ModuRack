@@ -32,7 +32,7 @@ The [separate local reuse study](../cad/library/third_party/README.md) checked a
 
 ## Original MR-0001 comparison
 
-Start e9bd98d. Native study snapshot 7a588cb is local pending metadata review. The [STEP assembly](../cad/exports/step/RATRACK-MR-0001-RACK-STUDY.step) is the neutral review copy of FULL-STUDY. It includes reference volumes. Do not fabricate, retrieve stock or order from this study.
+Start e9bd98d. The original study snapshot was local. The [native assemblies](../cad/assemblies/README.md) were published in a0385bb. The [STEP assembly](../cad/exports/step/RATRACK-MR-0001-RACK-STUDY.step) is the neutral review copy of FULL-STUDY. It includes reference volumes. Do not fabricate, retrieve stock or order from this study.
 
 ## Current package status
 

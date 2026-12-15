@@ -1,4 +1,8 @@
-# MR-2000 — rail and shear web study
+# Rack rail mounting
+
+For the mounted rack, open MR-2202 (local native file) and follow the [front and rear offset instructions](../01_core/LINKED-CORE.md). The assembly uses two adjustable banks and twelve clamp sets. [View the carrier STEP](../exports/step/RATRACK-MR-2202-CARRIERS.step) for the reference position.
+
+## MR-2000 — earlier fixed rail and shear web study
 
 The 580 mm variant uses two 3 mm metal webs at |X| 247–250. Each web spans Y 100–680 with two lightening windows, six Ø8.5 post holes and six 110 × 6.6 adjustment openings. The proposed side shear path runs through the remaining perimeter and centre band into the four posts. Rear transverse bracing, local buckling and slip remain open. No decorative panel carries structural load.
 

@@ -12,7 +12,7 @@ title: RATRACK
 | Module boundaries | [Architecture](ARCHITECTURE.md) · [Interfaces](INTERFACES.md) · [Rail packaging](rail-packaging.md) |
 | Current models | [CAD downloads](../cad/exports/README.md) · [MR-0006 mounting study](../cad/preparation/MOUNTED.md) · [Earlier checks](CAD_EXECUTION.md) |
 | Design decisions | [CAD foundation](decisions/0001-cad-foundation.md) · [Front options](decisions/0002-modular-front.md) · [Extrusions](decisions/0003-extrusions.md) |
-| SolidWorks | [Workspace](../cad/README.md) · [Master trials](SOLIDWORKS_MASTER.md) · [Builder](../cad/tools/README.md) |
+| SolidWorks | [Open a model](../cad/assemblies/README.md) · [Workspace](../cad/README.md) · [Master trials](SOLIDWORKS_MASTER.md) · [Builder](../cad/tools/README.md) |
 | Development | [Contribution guide](../CONTRIBUTING.md) · [CAD workflow](CAD_WORKFLOW.md) · [Open issues](ENGINEERING_ISSUES.md) |
 
 ## Architecture Freeze 0.1

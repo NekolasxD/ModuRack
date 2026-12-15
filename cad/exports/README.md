@@ -2,6 +2,8 @@
 
 [Project](../../README.md) / [CAD workspace](../README.md) / Downloads
 
+For editable models, follow the [SolidWorks assembly guide](../assemblies/README.md). The exports below work independently of the native file tree.
+
 ## Mounted rack
 
 | STEP model | What to inspect |
@@ -24,7 +26,7 @@ Use the [MR-0003 base quantities](../preparation/braced-bom.csv) with the [MR-00
 
 ## File formats
 
-- [STEP](step/) preserves geometry at the exported position. Use the [native workflow](../tools/README.md) for equations and configurations.
+- [STEP](step/) preserves geometry at the exported position. Use the [native assemblies](../assemblies/README.md) for equations and configurations.
 - [STL](stl/) contains mesh studies, including the [loose foot skirt](stl/RATRACK-MR-9104-SKIRT.STL). Import in millimetres.
 - [DXF](dxf/) includes earlier panel outlines. MR-4002, MR-4003 and MR-7001 predate the mounting holes in MR-0006.
 

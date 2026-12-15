@@ -13,9 +13,16 @@
   </defs>
   <rect width="1080" height="320" rx="14" fill="#101c27"/>
   <path fill="url(#grid)" d="M552 0h528v320H552z"/>
+  <!-- Rat emblem aligned with the wordmark -->
+  <g transform="translate(58 100)" stroke-linejoin="round">
+    <path d="M17 33C-10 27 0-5 20 2Q30 5 35 17L45 17Q50 5 60 2C80-5 90 27 63 33L53 55L40 68L27 55Z" fill="#63e3cc"/>
+    <path d="M19 24C5 23 7 6 18 10L25 20ZM61 24C75 23 73 6 62 10L55 20Z" fill="#236257"/>
+    <path d="M24 32L35 36L34 42L28 40ZM56 32L45 36L46 42L52 40ZM35 55H45L40 61Z" fill="#101c27"/>
+    <path d="M29 47L4 43M28 52L7 57M51 47L76 43M52 52L73 57" stroke="#f3f8fa" stroke-width="2.5"/>
+  </g>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="60" y="78" fill="#63e3cc" font-size="17" font-weight="bold" letter-spacing="3">19-INCH RACK SYSTEM</text>
-    <text x="55" y="167" fill="#f3f8fa" font-size="86" font-weight="bold" letter-spacing="-4">RAT<tspan fill="#63e3cc">RACK</tspan></text>
+    <text x="151" y="164" fill="#f3f8fa" font-size="78" font-weight="bold" letter-spacing="-4">RAT<tspan fill="#63e3cc">RACK</tspan></text>
     <path d="M60 204h454" stroke="#425869"/>
     <text x="60" y="250" fill="#d2e0e9" font-size="23">MR-0006<tspan dx="22" fill="#8ca7bb">/</tspan><tspan dx="22">Mounted rack study</tspan></text>
   </g>

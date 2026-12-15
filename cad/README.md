@@ -2,14 +2,14 @@
 
 [Project](../README.md) / CAD workspace
 
-[**Downloads**](exports/README.md) · [Mounted rack](preparation/MOUNTED.md) · [SolidWorks builder](tools/README.md) · [CAD workflow](../docs/CAD_WORKFLOW.md)
+[**Open in SolidWorks**](assemblies/README.md) · [STEP, STL and DXF](exports/README.md) · [Mounted rack](preparation/MOUNTED.md) · [SolidWorks builder](tools/README.md) · [CAD workflow](../docs/CAD_WORKFLOW.md)
 
 ## Reference model
 
 SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and 18 driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 In an early trial the equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
-then 533.40 mm (12U restored). Plan envelope planes verified. The [core width trial](01_core/README.md) later confirmed propagation to eight packs. Clone portability remains open.
+then 533.40 mm (12U restored). Plan envelope planes verified. The [core width trial](01_core/README.md) later confirmed propagation to eight packs. See the [assembly checks](assemblies/README.md) for the scope of the clone test.
 Units: millimetres, kilograms, seconds. No manufacturing release or validated load rating.
 
 ## Directory guide
@@ -27,19 +27,19 @@ Units: millimetres, kilograms, seconds. No manufacturing release or validated lo
 | [08_control](08_control/) | Control and PDU packaging |
 | [09_accessories](09_accessories/) | Feet and cable management |
 | [assemblies](assemblies/) | Overall assemblies |
-| [drawings](drawings/) | Native part and assembly drawings |
+| [drawings](drawings/) | Reserved for native drawings |
 | [library/profiles](library/profiles/) | Envelope and simplified study profiles |
 | [library/standard](library/standard/) | Repository-owned reusable fasteners and standard parts |
-| [library/purchased](library/purchased/) | Supplier CAD and provenance |
-| [templates](templates/) | Shared part, assembly and drawing templates |
+| [library/purchased](library/purchased/) | Reserved for supplier CAD and provenance |
+| [templates](templates/) | Reserved for shared templates |
 | [exports](exports/) | Study STEP, STL and DXF files. Other export folders are placeholders |
 
 ## Naming
 
 RATRACK exports and top-level rack assemblies carry the project prefix. Match files by their stable MR identifier. Referenced components, including the MR-0005 support subassembly, retain their original names. For weldments, select the RATRACK standard under `cad/library/profiles` after updating the checkout.
 
-Use unique English names: MR-0000-MASTER.SLDPRT, RATRACK-MR-0001-RACK.SLDASM,
-MR-1000-CORE.SLDASM, MR-2000-MOUNTING.SLDASM through MR-9000-ACCESSORIES.SLDASM.
+Use unique English names: MR-0000-MASTER.SLDPRT, RATRACK-MR-0006-MOUNTED.SLDASM,
+MR-1000-CORE.SLDASM, MR-2202-CARRIERS.SLDASM and MR-9101-PLATE.SLDPRT.
 Reserve each module's thousand-number range for its parts; reserve MR-0100..MR-0999
 for shared library items. A drawing shares its subject's basename.
 Do not encode revisions or adjustable dimensions in native filenames.
