@@ -27,3 +27,5 @@ After freeze, model and check the mounting, enclosure, intake, exhaust and optio
 - [Contributing](../CONTRIBUTING.md) and [CAD workflow](CAD_WORKFLOW.md)
 
 Proposed means under review. Accepted records a decision. Implemented means present in the model. Validated applies only to the tested scope with recorded evidence.
+
+See the [current CAD execution record](CAD_EXECUTION.md) and [SolidWorks builder](../cad/tools/README.md).

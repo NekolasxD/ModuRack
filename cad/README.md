@@ -24,7 +24,7 @@ Units: millimetres, kilograms, seconds. No manufacturing release or validated lo
 | library/standard | Repository-owned reusable fasteners and standard parts |
 | library/purchased | Supplier CAD and provenance |
 | templates | Shared part, assembly and drawing templates |
-| exports | Empty STEP, STL, 3MF, DXF and PDF placeholders |
+| exports | Study STEP and STL files. Other export folders are placeholders |
 
 ## Naming
 

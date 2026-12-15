@@ -4,7 +4,7 @@ ModuRack is a configurable 19-inch rack for builders who want to choose their ow
 
 ![Preliminary SolidWorks study of the bare frame and corner connections](cad/01_core/core-study.png)
 
-**Preliminary CAD study.** The master, frame and eight corner connections exist. Bracing, rail supports and airflow modules are still under development. The rack is not ready to build. Load and cooling targets remain untested.
+**Preliminary CAD study.** The master, frame and eight corner connections exist. The [integrated CAD study](docs/CAD_EXECUTION.md) adds rail carriers, panels and airflow envelopes. Bracing and working attachments remain open. The rack is not ready to build. Load and cooling targets remain untested.
 
 ## What you can configure
 
@@ -16,7 +16,7 @@ The proposed visible extrusions, matte panels and interchangeable parts take ins
 
 ## Explore and contribute
 
-Start with the [documentation and roadmap](docs/index.md), compare the [platform requirements](docs/PROJECT_SPEC.md) with the [reference build](docs/reference-build.md), or inspect the [SolidWorks studies](cad/README.md) using Git LFS. Neutral exports are pending.
+Start with the [documentation and roadmap](docs/index.md), compare the [platform requirements](docs/PROJECT_SPEC.md) with the [reference build](docs/reference-build.md), or inspect the [SolidWorks studies](cad/README.md) using Git LFS. Download the [review STEP](cad/exports/step/MR-0001-RACK-STUDY.step) or inspect the [study BOM](cad/preparation/README.md).
 
 Pick an [engineering issue](docs/ENGINEERING_ISSUES.md) and [propose a change](CONTRIBUTING.md) before developing dependent parts.
 

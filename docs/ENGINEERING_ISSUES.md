@@ -6,7 +6,7 @@ All seven issues are OPEN. Evidence comes from the [reference configuration](ref
 
 Core, enclosure and top · IF-01, IF-03, IF-08 · depends on ENG-02/06 load paths.
 
-Eight corner packs have fit evidence only. Compare diagonal metal braces, structural shear panels, gussets, rigid connections and combinations under static payload, moving top loads and extended equipment. Exclude decorative panels unless structurally qualified. Accept when calculations and tests against agreed limits show acceptable slip, lateral drift, twist and tip margin with service panels removed.
+Eight original corner packs and the later [blind study](../cad/01_core/BLIND-STUDY.md) have fit evidence only. Compare diagonal metal braces, structural shear panels, gussets, rigid connections and combinations under static payload, moving top loads and extended equipment. Exclude decorative panels unless structurally qualified. Accept when calculations and tests against agreed limits show acceptable slip, lateral drift, twist and tip margin with service panels removed.
 
 ## ENG-02 — Rail support · OPEN
 
@@ -14,7 +14,7 @@ The [rail packaging study](rail-packaging.md) identifies a possible end-clearanc
 
 Core and mounting · IF-01, IF-02 · depends on ENG-03/04/06.
 
-No rail carrier is modeled. Unsupported or misaligned planes could compromise extraction. Compare intermediate posts, crossmembers and adjustable brackets. Reserve connector volume, including the first and last 40 mm angle zones on inner post faces. Accept a reviewed load path from both rails to the core with tolerance, adjustment, driver access and extraction checks across the proposed range.
+[MR-2000](../cad/02_mounting/README.md) models slotted side webs with fixed rail positions. Unsupported or misaligned planes could compromise extraction. Compare intermediate posts, crossmembers and adjustable brackets. Reserve connector volume, including the first and last 40 mm angle zones on inner post faces. Accept a reviewed load path from both rails to the core with tolerance, adjustment, driver access and extraction checks across the proposed range.
 
 ## ENG-03 — Width · OPEN
 
