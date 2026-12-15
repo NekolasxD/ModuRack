@@ -37,3 +37,7 @@ At reviewed milestones, open the exact source commit in the recorded SolidWorks 
 4. Reopen independently. Compare dimensions, orientation, component counts, drawing revision and BOM. Check printable meshes for closure. Withhold failed outputs.
 
 Before publication inspect custom properties, author fields, linked paths and previews in native and exported files. Remove private metadata in an authorized CAD revision and repeat reference checks. Editing the current tree leaves earlier commits and historical LFS objects intact.
+
+## Print and integration review
+
+Apply [ADR 0004](decisions/0004-virtual-assembly.md) before detailing custom components. Start with ASA or ABS, a 0.4 mm nozzle and replaceable, preferably support-free segments within 250 × 250 × 250 mm. Record orientation relative to load, walls, hardware, metric captive nuts or inserts and process-specific clearance parameters per part. Preserve applicable upstream recommendations. Check segment alignment, sealing, strength, tool access and removal order. Keep BOM classifications and upstream revisions with the assembly. Review all configurations before consolidating retrieval and purchasing.
