@@ -51,6 +51,11 @@ partial class Rack
             throw new ArgumentException("Supply a mode and set MR_TEMPLATES.");
         Directory.CreateDirectory(root + "_scratch");
         if (args[0].StartsWith("linked-")) ExecuteLinked(args[0].Substring(7));
+        else if (args[0]=="support-parts") SupportParts();
+        else if (args[0]=="supports") Supports();
+        else if (args[0]=="rear-parts") RearParts();
+        else if (args[0]=="mounted") Mounted();
+        else if (args[0]=="support-exports") SupportExports();
         else Run(args);
     }
 }

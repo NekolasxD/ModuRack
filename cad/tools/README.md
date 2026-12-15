@@ -4,7 +4,7 @@ Use an isolated fresh checkout of the public review branch with LFS hydrated and
 
 ~~~powershell
 New-Item -ItemType Directory -Force cad/_scratch
-csc.exe /nologo /link:$env:SW_INTEROP /out:cad\_scratch\Rack.exe cad\tools\Rack.cs cad\tools\Study.cs cad\tools\Linked.cs
+csc.exe /nologo /link:$env:SW_INTEROP /out:cad\_scratch\Rack.exe cad\tools\Rack.cs cad\tools\Study.cs cad\tools\Linked.cs cad\tools\Supports.cs
 if ($LASTEXITCODE) { throw 'Compilation failed' }
 foreach ($mode in 'core','mount','intake','shell','equipment','rack','options','direct','audit') {
     & .\cad\_scratch\Rack.exe $mode
@@ -28,3 +28,5 @@ Use a fresh checkout for generation. After the baseline modes, invoke Rack.exe w
 The trial edits equations in memory and restores them in a finally block. Use the unchanged reference master. Never save a trial state. Linked.cs consolidates the individual API operations. It compiles against the installed 2026 interop library. Fresh execution of the consolidated sequence is pending. The logged native builds used incremental calls.
 
 Use linked-swing and linked-service after linked-air to generate the door clearance study. OPEN-45 intentionally reports two contacts. The other tested positions should clear the faceplate volume.
+
+After linked-air, run support-parts, supports, rear-parts, mounted and support-exports in sequence, each with an empty session. These reference-size modes create the [support and rear mounting study](../preparation/MOUNTED.md). Review STEP metadata before sharing.

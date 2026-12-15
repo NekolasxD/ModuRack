@@ -1,5 +1,7 @@
 # CAD workspace
 
+See the [mounted rack study and BOM changes](preparation/MOUNTED.md) for the [MR-0006 full STEP](exports/step/MR-0006-MOUNTED.step) with foot plates, removable upper platform and rear equipment mounts.
+
 SolidWorks 2026 SP0.0. The native master contains the rack datums and 18 internal global variables and 18 driven offsets.
 The equation snapshot is unlinked. Overall width (580 mm) and depth (750 mm) are provisional.
 In an early trial the equation manager evaluated Rack_Height at 533.40 mm (12U), 666.75 mm (15U),
