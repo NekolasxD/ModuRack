@@ -1,6 +1,6 @@
 # RATRACK
 
-![RATRACK rat emblem and MR-0006 rack with twin doors and a removable platform](docs/ratrack.svg)
+![RATRACK logo and MR-0006 mounted rack](docs/ratrack-banner.png)
 
 [**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [**SolidWorks assemblies**](cad/assemblies/README.md) · [Parts list](cad/preparation/MOUNTED.md) · [CAD files](cad/exports/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md)
 
@@ -26,7 +26,9 @@ Review the [open engineering questions](docs/ENGINEERING_ISSUES.md) before chang
 
 ## Project artwork
 
-[Logo · SVG](docs/ratrack-logo.svg) · [Logo · PNG, 512 × 512](docs/ratrack-logo.png) · [Banner · SVG](docs/ratrack.svg)
+<img src="docs/ratrack-logo.png" alt="RATRACK rat emblem" width="96" height="96">
+
+[Logo · SVG](docs/ratrack-logo.svg) · [Logo · PNG, 512 × 512](docs/ratrack-logo.png) · [Banner · SVG](docs/ratrack.svg) · [Banner · PNG](docs/ratrack-banner.png)
 
 ## Attribution and licensing
 
