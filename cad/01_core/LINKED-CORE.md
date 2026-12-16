@@ -25,6 +25,8 @@ The size trial preceded the tool-depth correction. The weldment and core rebuilt
 
 ## Independent rail adjustment
 
+The [v0.2 opening study](../../docs/rail-packaging.md) replaces MR-2001 on the two banks with handed MR-2203 placements.
+
 In MR-2202 edit D1@FRONT_OFFSET and D1@REAR_OFFSET in millimetres. These distances start at the web front Y 100. The front strip starts at 100 + front offset. The rear strip starts at 128 + rear offset. The rigid locks group each bent rail approximation and six clamp stacks into one bank. They do not model clamp friction.
 
 | Offsets | Front / rear strip Y |

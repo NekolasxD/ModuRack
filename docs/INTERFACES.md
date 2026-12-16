@@ -7,7 +7,7 @@ fasteners, keep-out/service envelopes, load limits, revision and verification ev
 | ID | Owner / consumers | Contract still to verify |
 | --- | --- | --- |
 | IF-01 | Core / all modules | Core attachment planes, profile slots, connectors, bracing |
-| IF-02 | Mounting / equipment | Rail mounting faces, spacing, vertical hole pattern and U phase, adjustment range |
+| IF-02 | Mounting / equipment | [Rail study](rail-packaging.md) · X ±232.55, Y 180/610, 451 clear nominal, 450 minimum design screen. Z 90 + 44.45n + 6.35/22.225/38.1 for n = 0–15. Verify cage, slide, end and tolerance stack |
 | IF-03 | Core / front and enclosure | Panel attachment grid, hinges, removal clearance |
 | IF-04 | Intake / carriers and filters | Common carrier boundary, actual fan holes, seals, filter withdrawal |
 | IF-05 | Intake / cold plenum | Opening, seals and bypass closure |

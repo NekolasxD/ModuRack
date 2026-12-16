@@ -8,6 +8,7 @@ title: RATRACK
 
 | Topic | Guides |
 | --- | --- |
+| Mechanical validation | [Equipment fit](rail-packaging.md) · [Prototype plan](validation.md) · [Airflow](thermal.md) · [Licensing options](licensing-review.md) |
 | Design goals | [Platform requirements](PROJECT_SPEC.md) · [Reference configuration](reference-build.md) |
 | Module boundaries | [Architecture](ARCHITECTURE.md) · [Interfaces](INTERFACES.md) · [Rail packaging](rail-packaging.md) |
 | Current models | [CAD downloads](../cad/exports/README.md) · [MR-0006 mounting study](../cad/preparation/MOUNTED.md) · [Earlier checks](CAD_EXECUTION.md) |

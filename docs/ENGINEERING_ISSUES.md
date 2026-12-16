@@ -1,14 +1,14 @@
 # Engineering issue register
 
-All seven issues are OPEN. Evidence comes from the [reference configuration](reference-build.md) and [frame checks](../cad/01_core/README.md). Acceptance requires recorded review of the listed evidence.
+Use [GitHub Issues](https://github.com/NekolasxD/RATRACK/issues) for assignments and live status. P0 blocks design, P1 gates prototype preparation, P2 gates the reference build and P3 covers future work. This register retains engineering context and acceptance evidence. Evidence comes from the [reference configuration](reference-build.md) and [frame checks](../cad/01_core/README.md). Acceptance requires recorded review of the listed evidence.
 
-## ENG-01 — Structural bracing · OPEN
+## [ENG-01](https://github.com/NekolasxD/RATRACK/issues/4) — Structural bracing
 
 Core, enclosure and top · IF-01, IF-03, IF-08 · depends on ENG-02/06 load paths.
 
 Eight original corner packs and the later [blind study](../cad/01_core/BLIND-STUDY.md) have fit evidence only. Compare diagonal metal braces, structural shear panels, gussets, rigid connections and combinations under static payload, moving top loads and extended equipment. Exclude decorative panels unless structurally qualified. Accept when calculations and tests against agreed limits show acceptable slip, lateral drift, twist and tip margin with service panels removed.
 
-## ENG-02 — Rail support · OPEN
+## [ENG-02](https://github.com/NekolasxD/RATRACK/issues/5) — Rail support
 
 The [rail packaging study](rail-packaging.md) identifies a possible end-clearance conflict and defines the comparison for ENG-03.
 
@@ -16,32 +16,36 @@ Core and mounting · IF-01, IF-02 · depends on ENG-03/04/06.
 
 [MR-2202](../cad/01_core/LINKED-CORE.md) adds two adjustable rail banks and twelve clamp stacks to the earlier web study. Unsupported or misaligned planes could compromise extraction. Compare intermediate posts, crossmembers and adjustable brackets. Reserve connector volume, including the first and last 40 mm angle zones on inner post faces. Accept a reviewed load path from both rails to the core with tolerance, adjustment, driver access and extraction checks across the proposed range.
 
-## ENG-03 — Width · OPEN
+## [ENG-03](https://github.com/NekolasxD/RATRACK/issues/6) — Width
 
 Core, mounting, front and enclosure · IF-01–03 · depends on carrier and profile candidates.
 
 With two 40 mm posts, 580 and 600 leave 500 and 520 mm. Centering a 482.6 mm faceplate leaves 8.7 and 18.7 mm per side. At 465.1 mm hole spacing the respective hole centers sit 17.45 and 27.45 mm from the inner post faces. These are geometric margins before hardware. Overlay actual brackets, connectors, driver sweep, panels, facade and manufacturing tolerances. Accept a signed width decision after worst-case insertion and removal checks. The 600 trial established propagation only.
 
-## ENG-04 — Depth · OPEN
+## [ENG-04](https://github.com/NekolasxD/RATRACK/issues/7) — Depth
 
 Core, mounting, front, intake and exhaust · IF-02–07 · depends on generic device and rail envelopes.
 
 The 100/580/70 split gives 750 closed. Rail separation and usable device depth remain unknown. Overlay shallow and deep devices from the front mounting plane, including handles, rear overhang, connectors and bends. Check door sweep, cold and hot plenums, duct and external service clearance separately. Accept dimensioned sections showing all overlaps resolved, rail adjustment and unobstructed extraction for each front option.
 
-## ENG-05 — Intake and usable capacity · OPEN
+## [ENG-05](https://github.com/NekolasxD/RATRACK/issues/8) — Intake and usable capacity
 
 Mounting, front and intake · IF-02–05 · depends on ENG-02/04.
 
 Four reserved U are provisional. Earlier examples use different assumptions as detailed in the [capacity review](reference-build.md). Model both independent openings at 50 mm floor clearance and compare increased clearance for flow, height and stability. Overlay carriers, guards and filter withdrawal on the phased rail grid. Accept a measured whole-U loss and demonstrate at least 12 accessible U with the complete front, lowest-device extraction and service across front variants without resizing the core.
 
-## ENG-06 — Extrusion migration · OPEN
+## [ENG-06](https://github.com/NekolasxD/RATRACK/issues/9) — Extrusion migration
 
 Core, mounting, enclosure, front and accessories · IF-01–03, IF-08, IF-11 · depends on drawings, samples and load cases.
 
 I8 and I5 studies risk incompatible nuts, weak joints and broken references. Execute the [migration assessment](extrusion-migration.md). Accept documented multi-source equivalents, reviewed section and connector calculations, sample fit and joint tests, rebuilt consumers and clean-clone evidence.
 
-## ENG-07 — Structural and thermal validation · OPEN
+## [ENG-07](https://github.com/NekolasxD/RATRACK/issues/10) — Structural and thermal validation
 
 All modules · IF-01 through IF-11 · depends on ENG-01–06 and instrumented prototypes.
 
 Targets lack physical evidence. Define limits, instrumentation, calibration, safe stop criteria and repeat counts before testing. Measure deflection, twist, joint slip and residual set under staged loads. Check dynamic top-platform stability and extended equipment. Measure airflow, pressure loss and inlet/outlet temperatures under representative heat loads with clean and restricted filters, grille and duct, fan failure and blocked paths. Check alarm and alternate exhaust response. Accept only configurations with reviewed calculations, reproducible measurements within approved limits and documented safe fault behavior.
+
+## Additional work
+
+[ENG-08 · Licensing](https://github.com/NekolasxD/RATRACK/issues/11) · [ENG-09 · Generator reproduction](https://github.com/NekolasxD/RATRACK/issues/12)

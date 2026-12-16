@@ -7,8 +7,8 @@ REF-12U-USABLE is the working configuration name. The native master drives geome
 | Required | At least 12U usable with complete front | 533.4 at 44.45 per U. Physical access pending |
 | Implemented sizing | 12 + 4 reserved lower positions = 16U nominal, 711.2 span | Blocked_Lower_U is an assumption. Keep it fixed across front variants |
 | Implemented and checked in CAD | Width 580, front 100 + core 580 + rear 70 = closed depth 750 | [Master trials](SOLIDWORKS_MASTER.md) restored X ±290 and core Y 100–680. See the later [fixed assembly study](CAD_EXECUTION.md) for panel and equipment envelopes |
-| Implemented and checked in CAD | Floor clearance 50, rail start Z 90, assumed usable start 267.8, rail end 801.2, core top 841.2 | [Core study](../cad/01_core/README.md) reports axial hardware reaching Z 40 and 851.2. Allow for feet, tools and cover separately |
-| Implemented study | 40 × 40 simplified I8 frame, eight handed connections | Fit evidence only. Section and joints open |
+| Implemented and checked in CAD | Floor clearance 50, U datum Z 90, assumed usable start 267.8, rail end 801.2, core top 841.2 | [Core study](../cad/01_core/README.md) reports axial hardware reaching Z 40 and 851.2. Allow for feet, tools and cover separately |
+| Implemented study | 40 × 40 T8 fit envelope, sixteen concealed screws in MR-1300 | Fit evidence only. Section and joints open |
 | Proposed | 20 × 20 facade, tinted transparent door, matte panels | Separate T6 facade study, no facade variable in snapshot. Existing I5 sketch is an alternative |
 | Proposed | Intake height 160, depth 180, front and bottom parallel carriers | Study 6 × 80, 4 × 120 or 3 × 140 fans per surface or mixed sizes. Check opening across front/core boundary and filter withdrawal |
 | Proposed | Cold and hot plenums 100 each, upward rear outlet, grille or 160–200 duct with optional inline fan | Plenum depths need independent datums. Rear projection alone provides only 70. Intake depth also exceeds front projection. Resolve overlaps with rail setbacks and equipment |

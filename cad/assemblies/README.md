@@ -21,6 +21,10 @@ git lfs fsck
 
 A small text file beginning with `version https://git-lfs.github.com/spec/v1` is an LFS pointer. Close SolidWorks, run `git lfs pull` in the repository and reopen the model.
 
+## Short fixture
+
+Open MR-2300 (local native file) to inspect the four-unit rail gauge before the full rack. The [validation plan](../../docs/validation.md) lists its provisional parts, exclusions and supplier checks.
+
 ## Choose a study
 
 | Native assembly | Use it to inspect | Active instances |

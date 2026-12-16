@@ -1,4 +1,14 @@
-# CAD IN PROGRESS — 2026-12-15
+# CAD in progress · 2026-12-16
+
+## Mechanical core regression
+
+SolidWorks 2026 SP0.0, separate GitHub clone based on ddefd04. [IF-02 results](rail-packaging.md) · [Supplier checks and prototype sequence](validation.md) · [Flow screen](thermal.md). No physical or simulation result is implied.
+
+- Native MR-2202 retained 22 fully constrained top-level components, 58 active instances and zero reported overlaps at Y 180/610, 220/610, 220/570 and after restore. Both mirrored faces have 7.05 mm inner reach. MR-4000 and MR-0006 place the deck at Z 83–86.
+- Rebuilt MR-0001/2 in five configurations each, MR-0003 in all seven below, MR-0004 in three poses, MR-0006 with 309 active and MR-2300 with 48. No missing or outside active paths reported. Only OPEN-45 reported overlaps, both expected. The independent clean-machine relocation test remains open.
+- Re-exported STEP for MR-0001, 0003, 0004, 0006, 2202, 2203 and 2300. MR-0002 has no published neutral counterpart. The deck outline is unchanged. Open CASCADE checked every MR-0006 solid, measured the grille void by volume and verified four rail faces per 0003, 0004, 0006 and 2202.
+- MR-1300 in-memory tests used width/core depth/usable U of 580/580/12, 600/580/12, 580/590/12, 580/580/13 and 600/590/13 before restoring the first case. Max X changed 290 to 300, max Y 680 to 690 and max Z 841.2 to 885.65. All 17 instances resolved, all sixteen bolts stayed fully constrained and no hits were reported. The web, rail length, door, deck, skins, outlets, platform and foot placements remain reference-specific. Do not propagate these trials into a saved rack.
+- The [tool notes](../cad/tools/README.md) distinguish tested operations from complete regeneration. The reference assembly is a geometry study. No physical load or temperature limits have been approved.
 
 ## MR-0006 mounted rack
 
