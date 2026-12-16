@@ -295,9 +295,42 @@ partial class Rack
         Save("exports/step/RATRACK-MR-1416-SLIDE.step");
     }
 
+    static void CompactRear(bool verify)
+    {
+        const string model="RATRACK-MR-1417-COMPACT";
+        const string part="stock/MR-1417-WAD-BOUND";
+        Open(tm);Open(tf);Open(target);
+        if(verify){ Audit(Open("assemblies/"+model+".SLDASM"),152);return; }
+        // Full external bound of the zinc angle, without optional cover or slot fixings.
+        Begin(); Rect(0,0,29,29); End(part,29); Open(part+".SLDPRT");
+        var source=Open(slideAsm+".SLDASM");
+        source.ShowConfiguration2("TRAVEL-0");
+        if(source.ConfigurationManager.ActiveConfiguration.Name!="TRAVEL-0")throw new Exception("Slide datum");
+        New(true);
+        int replaced=0;
+        foreach(Component2 c in (object[])((AssemblyDoc)source).GetComponents(true)){
+            if(c.IsSuppressed() || c.Name2.Contains("1416-REFERENCE"))continue;
+            string file=c.GetPathName();
+            if(!file.StartsWith(root,StringComparison.OrdinalIgnoreCase))throw new Exception("External dependency");
+            double[] b=(double[])c.GetBox(false,false);
+            if(file.Contains("ANGLE") && b[1]>.6399 && b[4]<.6801 && b[0]>-.2601 && b[3]<.2601){
+                double x=b[0]>0?231:-260;
+                double z=b[2]<.2?90:772.2;
+                Insert(part+".SLDPRT", new double[]{1,0,0,0,1,0,0,0,1,x/1000,.6455,z/1000,1,0,0,0},true);
+                replaced++;
+            } else Insert(file.Substring(root.Length),(double[])c.Transform2.ArrayData,true);
+        }
+        if(replaced!=4)throw new Exception("Rear angles "+replaced);
+        Audit(d,152);
+        d.ShowNamedView2("",7);
+        Save("assemblies/"+model+".SLDASM");
+        Save("exports/step/"+model+".step");
+    }
+
     static void Stock(string mode)
     {
 
+        if(mode=="stock-compact" || mode=="stock-compact-check"){CompactRear(mode=="stock-compact-check");return;}
         if(mode=="stock-full") {
             Disk("stock/MR-1415-SHIM20",10,5,.20);
             Disk("stock/MR-1415-SHIM25",10,5,.25);

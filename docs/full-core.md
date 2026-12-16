@@ -27,6 +27,16 @@ The [width table](../cad/preparation/prototype-fit.csv) budgets 1 per side for s
 
 MR-1415 uses 180/610 (430). MR-1416 uses 160/620 (460). Other discrete clear frame settings are 160/560, 160/600, 150/620 and 220/620. These support a provisional 400 to 470 study range. Check each driver path before claiming continuous adjustment. At 160 a 500 body leaves 86 to a proposed rear skin at 746. A 90 service loop fails by 4. A 550 body leaves 36. With the same 60 end reserves, separation equals frame depth minus 120. A 630 frame gives 510 and an 800 enclosure. Reaching 670 would need 790 structural depth under those assumptions. Retain 580 for now.
 
+## MR-1417 | Rear clearance alternative
+
+[Compact rear STEP](../cad/exports/step/RATRACK-MR-1417-COMPACT.step) uses the 460 setting. Only the four rear angle bodies change. Keep the 12 support angles. Substitute four [BSO WAD-Set 3/30](https://www.bso-aluminiumprofile.de/zubehoer/winkel-und-laschen/nut-8-raster-30/winkel-set-nut-8-30x30.html) as candidates in place of four H208WS40 sets. Each listed set includes two M6 x 14 button screws, two washers, two nuts and a cap. No guest price was visible on 2026-12-16. The revised priced subtotal would be EUR 262.58 plus four new sets and the existing unpriced items.
+
+The [drawing](https://www.bso-aluminiumprofile.de/media/pdf/16/aa/2c/winkel-nut-8-30x30.pdf) gives a 29 x 29 x 29 zinc angle. Model the entire bounding box centred on the Y660 slot without the optional cap. This deliberately fills the inside of the angle. Do not use the blocks for mass or stress. Check key geometry, fastener projections and M6 engagement separately. Raster 30 and an 8 mm slot alone do not qualify this kit for the 40 series. Require a supplier section match and joint trial before changing the baseline.
+
+The rear width becomes 520 - 2 x 29 = **462 mm**. The limiting bare-body entry remains 451.1. At 445 plus 2 allowance the 500 deep probe clears both end positions with 4.1 total entry margin and 15 at the rear. The 450 probe still fails the adjusted entry test. Do not apply these results to protruding hardware. The 480 reserve still narrows by 9 per side at the rear corners beyond the rear plane.
+
+SolidWorks modes stock-compact and stock-compact-check build and reopen the variant. Run `python cad/tools/check_compact.py` for the STEP comparison, 158 unchanged solid bounds and vertex sets, four changed angle bounds and 2,320 axial screens. Compare the restrained unloaded lateral deflection and residual joint movement with the original 40 angles before selection.
+
 ## Purchasing and preparation
 
 See [quantities, sizes and supplier references](../cad/preparation/core.csv). Prices checked 2026-12-16 in EUR. A and B use 10.2448 m net. Proportional profile pricing gives 175.90, 16 angle sets 53.60, four rails 34.52, loose nuts 4.80 and bolts 7.16. **Priced subtotal 275.98** before pack rounding. For example buying 100 concealed bolts adds 16.77 over proportional cost. Add feet, washers, seats, sleeves, shims, any missing kit hardware, machining, waste, freight and destination tax differences. No reliable landed total or shipping quote yet. B-test covers one face only. Add matching washers. C is optional and excluded, as are enclosure, doors, cooling, platform, controls and cable accessories.

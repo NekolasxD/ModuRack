@@ -18,3 +18,4 @@ jobs:
       - run: python cad/tools/check_prototype.py
       - run: python cad/tools/core_sweep.py
       - run: git diff --exit-code -- cad/preparation/prototype-fit.csv
+      - run: python cad/tools/check_compact.py
