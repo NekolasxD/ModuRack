@@ -116,3 +116,15 @@ The 13 mm offset and 26 mm shank are fit envelopes. Check the real fastener leng
 [MR-1411 open-core STEP](../cad/exports/step/RATRACK-MR-1411-STOCK.step) replaces the 12 nominal 13 mm sleeves of MR-1410-16-600-580 with 12 each of the 3 and 10 mm lengths in the [AGBOX aluminium sleeve series](https://agbox.online/Distanzhuelsen/Aluminium/Distanzhuelse-15x65x10-Aluminium). Both have 15 mm outside and 6.5 mm inside diameters. Use the 10 mm sleeve on the profile side. The [M6 x 25 ISO 4762 example](https://shop.schreinersache.de/schrauben/zylinderschr-mi-6kt-iso-4762-129-m-6-x-252) replaces the nominal 26 mm shank. No strength class is released.
 
 Nominal axial stack from the head seat is 2 mm return + 3 + 10 mm sleeves + 4 mm lip + 5 mm nut = 24 mm. This leaves 1 mm nominal projection. Check tolerances, thread runout, bearing across the slot, screw bottoming, rotation and slip under eccentric load. The [generator](../cad/tools/stock_spacers.py) checks for exactly 12 replaced stacks, 171 valid solids after reimport and no volumetric overlap. This follow-up STEP is independent of the earlier native snapshots.
+
+## Size regression - generated open frames
+
+| Physical U | Outer width x depth | Square holes | STEP |
+|---:|---|---:|---|
+| 8 | 580 x 450 | 96 | [Compact](../cad/exports/step/RATRACK-MR-1410-8-580-450.step) |
+| 12 | 580 x 580 | 144 | [Standard](../cad/exports/step/RATRACK-MR-1410-12-580-580.step) |
+| 16 | 580 x 580 | 192 | [Earlier width](../cad/exports/step/RATRACK-MR-1410-16-580-580.step) |
+| 16 | 600 x 580 | 192 | [Target width](../cad/exports/step/RATRACK-MR-1410-16-600-580.step) |
+| 16 | 600 x 800 | 192 | [Extended](../cad/exports/step/RATRACK-MR-1410-16-600-800.step) |
+
+All five SolidWorks rebuilds returned 149 active components, 16 constrained blind bolts and zero hits. The [independent check](../cad/tools/check_stock.py) found 159 valid solids per file, verified the rail pattern, crossmembers, pads and table and found no volumetric interference. The 8U upper angles face upward to clear the middle supports. The native enclosed assembly also passed a separate reopen and audit. All rail shapes here are provisional and unsuitable for procurement.
