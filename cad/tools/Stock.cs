@@ -455,6 +455,8 @@ partial class Rack
         if(mode=="stock-ipc" || mode=="stock-ipc-check"){IpcLayout(mode=="stock-ipc-check");return;}
         if(mode=="stock-kit" || mode=="stock-kit-check"){FrameKit(mode=="stock-kit-check");return;}
         if(mode=="stock-wide" || mode=="stock-wide-check"){WideSeat(mode=="stock-wide-check");return;}
+        if(mode.StartsWith("stock-blind")){BlindBeam(mode);return;}
+        if(mode.StartsWith("stock-joints")){BlindCore(mode);return;}
         if(mode=="stock-full") {
             Disk("stock/MR-1415-SHIM20",10,5,.20);
             Disk("stock/MR-1415-SHIM25",10,5,.25);

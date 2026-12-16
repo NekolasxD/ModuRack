@@ -5,7 +5,7 @@
 > [!NOTE]
 > **Work in Progress** — RATRACK is currently under active development. Designs may change.
 
-[**16U structural prototype**](docs/full-core.md) | [600 mm core STEP](cad/exports/step/RATRACK-MR-1415-CORE.step) | [Drawings](cad/exports/pdf/RATRACK-MR-1415-study.pdf) | [Purchasing study](cad/preparation/core.csv) | [Slide kits](docs/slides.md)
+[**16U blind joint prototype**](docs/blind-core.md) | [600 mm core STEP](cad/exports/step/RATRACK-MR-1422-BLIND-CORE.step) | [MR-1415 drawings](cad/exports/pdf/RATRACK-MR-1415-study.pdf) | [Purchasing study](cad/preparation/core.csv) | [Slide kits](docs/slides.md)
 
 ## What is RATRACK?
 

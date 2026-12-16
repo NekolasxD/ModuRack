@@ -58,7 +58,7 @@ partial class Rack
         sw.CloseDoc(d.GetTitle());
     }
 
-    static void Section(bool large = false)
+    static void Section(bool large = false, double lipDepth = 4)
     {
         Begin();
         double[] x =
@@ -116,6 +116,7 @@ partial class Rack
             };
         }
 
+        if(large) y[2]=y[3]=y[6]=y[7]=20-lipDepth;
         for (int j = 0; j < 4; j++)
         {
             for (int i = 1; i < x.Length; i++)
@@ -128,7 +129,7 @@ partial class Rack
             }
         }
 
-        O(0, 0, large ? 8 : 4.2);
+        O(0, 0, large ? (lipDepth==4 ? 8 : 6.8) : 4.2);
     }
 
     static ModelDoc2 Open(string p)

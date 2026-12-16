@@ -23,3 +23,4 @@ jobs:
       - run: git diff --exit-code -- cad/preparation/slide-sections.csv
       - run: python cad/tools/check_frame_kit.py
       - run: python cad/tools/check_wide.py
+      - run: python cad/tools/check_blind.py

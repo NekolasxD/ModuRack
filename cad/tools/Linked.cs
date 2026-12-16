@@ -173,7 +173,7 @@ partial class Rack
         d.ClearSelection2(true);
     }
 
-    static void AddBolt(Component2 f, double x, double y, double z, int axis, int sign)
+    static void AddBolt(Component2 f, double x, double y, double z, int axis, int sign, double lipDepth = .004)
     {
         var p = new[]
         {
@@ -181,7 +181,7 @@ partial class Rack
             y,
             z
         };
-        p[axis] += sign * .011;
+        p[axis] += sign * (.020 - lipDepth - .005);
         double[] pose = axis == 2 ? new double[]
         {
             0,

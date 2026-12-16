@@ -15,7 +15,7 @@ STATIONS = [(160,560),(160,600),(160,620),(150,620),(180,620),(220,620)]
 
 def inspect(model, front, rear):
     parts=read(model)
-    require(len(parts)==(174 if model=='1420' else 162) and all(BRepCheck_Analyzer(s).IsValid() for s in parts),'Core solids')
+    require(len(parts)==(174 if model in ('1420','1422') else 162) and all(BRepCheck_Analyzer(s).IsValid() for s in parts),'Core solids')
     rails=[]
     stacks=[]
     for part in parts:

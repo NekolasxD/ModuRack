@@ -14,8 +14,8 @@ def overlap(a,b):
     return prop.Mass()
 
 
-def access():
-    parts=[(box(s),s) for s in read('1417')]
+def access(model='1417',reach=61):
+    parts=[(box(s),s) for s in read(model)]
     count=0
     for x in (-280,280):
         for y,dy in ((120,1),(660,-1)):
@@ -23,7 +23,7 @@ def access():
                 for axis in ((0,dy,0),(0,0,dz)):
                     start=gp_Pnt(x,y-50*axis[1],z-50*axis[2])
                     for radius in (5/math.sqrt(3),4):
-                        tool=BRepPrimAPI_MakeCylinder(gp_Ax2(start,gp_Dir(*axis)),radius,61).Shape()
+                        tool=BRepPrimAPI_MakeCylinder(gp_Ax2(start,gp_Dir(*axis)),radius,reach).Shape()
                         t=box(tool)
                         hits=[b for b,s in parts if all(b[i]<t[i+3] and b[i+3]>t[i] for i in range(3))
                               and overlap(tool,s)>1e-5]
@@ -48,6 +48,15 @@ def supplier(path):
     for depth in (4,4.5,5,6,6.5):
         head=BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(-20+depth,0,0),gp_Dir(1,0,0)),6.5,5).Shape()
         require((overlap(head,s)>1e-6)==(depth in (4,6.5)),'Check head seating')
+    # Head bearing at the lip and nominal shank passage. Axial origin is -20.
+    for diameter,offset,length,expected in [(13,4.499,.001,True),(13,4.5,5,False),
+                                             (8,-1,5.5,False),(8.1,-1,5.5,True)]:
+        probe=BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(-20+offset,0,0),gp_Dir(1,0,0)),
+                                      diameter/2,length).Shape()
+        volume=overlap(probe,s)
+        require((volume>1e-6)==expected,'Nominal blind joint seat')
+        if length==.001:
+            print('Estimated head bearing mm2',round(volume/length,2))
     for length in (14,18,23):
         w=14 if length<23 else 12.8
         nut=BRepPrimAPI_MakeBox(gp_Pnt(-16,-w/2,-length/2),5 if length<23 else 7.5,w,length).Shape()

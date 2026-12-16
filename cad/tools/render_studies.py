@@ -81,7 +81,7 @@ def view(name,solids):
         intake=Y<=100 and Z<=220
         if w==482.6 and l==500: continue
         if name=='interior' and (side or leaf or top or rear):continue
-        if name=='joint':
+        if name in ('joint','blind-joint'):
             if x>-245 or y>170 or z>120:continue
             if max(w,l,h)>35:op=.20
         if name=='fixture' and w==442.4:col='#8897a7'
@@ -95,7 +95,7 @@ def view(name,solids):
         elif h==714.4:col=silver
         elif w==120 and l==25:col=dark
         elif max(w,l,h)<40:col=silver
-        if name=='bare-core' and h==714.4:col=red
+        if name in ('bare-core','blind-core') and h==714.4:col=red
         if name=='stock-core' and (w,l,h)==(40,500,40) and z>100:col=red
         if name=='stock-core' and (w,l,h)==(40,40,40):col,op=silver,.45
         if name=='prototype':
@@ -127,14 +127,14 @@ def view(name,solids):
     center=(0,370,425)
     direction=(.85,-1.65,.67)
     scale=630
-    if name=='bare-core':center,direction,scale=(0,390,420),(1.4,-1.7,.78),610
+    if name in ('bare-core','blind-core'):center,direction,scale=(0,390,420),(1.4,-1.7,.78),610
     if name=='prototype':center,direction,scale=(0,390,430),(1.4,-1.7,.85),610
     if name=='stock-core':center,direction,scale=(0,390,445.6),(1.4,-1.7,.85),575
     if name=='fixture':center,direction,scale=(0,215,95),(.7,-1.7,.83),330
     if name=='open':center,scale=(0,246,425),675
     if name=='exploded':center,scale=(0,350,510),900
     if name=='air':direction,scale=(1,0,0),570
-    if name=='joint':center,direction,scale=(-270,120,87),(-1,-1,.58),58
+    if name in ('joint','blind-joint'):center,direction,scale=(-270,120,87),(-1,-1,.58),58
     cam.SetFocalPoint(*center)
     cam.SetPosition(*[v+2000*u for v,u in zip(center,direction)])
     cam.SetViewUp(0,0,1)
@@ -160,3 +160,5 @@ reader.ReadFile('cad/exports/step/RATRACK-MR-1413-STOCK.step')
 if not reader.TransferRoots(): raise ValueError('Missing prototype export')
 view('prototype',[(box(s),mesh(s)) for s in items(reader.OneShape(),TopAbs_SOLID)])
 view('bare-core',[(box(x),mesh(x)) for x in read('1415')])
+blind=[(box(x),mesh(x)) for x in read('1422')]
+for variant in ('blind-joint','blind-core'):view(variant,blind)
