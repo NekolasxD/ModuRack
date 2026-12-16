@@ -6,6 +6,8 @@ title: RATRACK
 
 # Engineering documentation
 
+> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 [Project](../README.md) / Documentation
 
 | Topic | Guides |

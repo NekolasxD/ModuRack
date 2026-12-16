@@ -1,5 +1,7 @@
 # Stock frame and adjustable rails
 
+> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 > Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
 
 Preliminary 16U comparison, 2026-12-16. The published MR-0006 still uses steel webs. Do not order or drill from these nominal dimensions.

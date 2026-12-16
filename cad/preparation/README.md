@@ -1,5 +1,7 @@
 # Parts lists and export checks
 
+> Current prototype: [MR-1423 cut plan and fit checks](../../docs/whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 [Project](../../README.md) / [CAD workspace](../README.md) / Preparation
 
 For the mounted rack, apply the [MR-0006 additions and removals](MOUNTED.md) to the [base CSV](braced-bom.csv). Browse the [CAD downloads](../exports/README.md) for matching geometry.

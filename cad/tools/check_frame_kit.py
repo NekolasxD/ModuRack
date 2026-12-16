@@ -19,7 +19,7 @@ def access(model='1417',reach=61):
     count=0
     for x in (-280,280):
         for y,dy in ((120,1),(660,-1)):
-            for z,dz in ((70,1),(821.2,-1)):
+            for z,dz in ((70,1),(830 if model=='1423' else 821.2,-1)):
                 for axis in ((0,dy,0),(0,0,dz)):
                     start=gp_Pnt(x,y-50*axis[1],z-50*axis[2])
                     for radius in (5/math.sqrt(3),4):

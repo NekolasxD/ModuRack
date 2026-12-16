@@ -1,5 +1,7 @@
 # RATRACK assemblies
 
+> Current prototype: [MR-1423 cut plan and fit checks](../../docs/whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 [Project](../../README.md) / [CAD workspace](../README.md) / Assemblies
 
 ## Open the full rack

@@ -5,15 +5,15 @@ from check_step import read, box, require, BRepCheck_Analyzer
 from collections import Counter
 
 
-def main():
+def main(model='1422'):
     beam = read('1421')
     require(len(beam)==5 and all(BRepCheck_Analyzer(s).IsValid() for s in beam),'Joint assembly')
     require((0,-20,-20,600,20,20) in map(box,beam),'Transverse length')
-    inspect('1422',160,620)
-    extents = Counter(box(s) for s in read('1422'))
+    inspect(model,160,620)
+    extents = Counter(box(s) for s in read(model))
     for x in (-280,280):
         for y,dy in ((120,1),(660,-1)):
-            for z,dz in ((70,1),(821.2,-1)):
+            for z,dz in ((70,1),(830 if model=='1423' else 821.2,-1)):
                 for axis,sign in ((1,dy),(2,dz)):
                     center = [x,y,z]
                     start = [v-6.5 for v in center]
@@ -23,14 +23,14 @@ def main():
                     require(extents[tuple(start+end)]==1,'M8 position')
             foot = 230 if x>0 else -230
             require(extents[(foot-9,y-7,54.5,foot+9,y+7,59.5)]==1,'Foot nut')
-    access('1422',60.5)
+    access(model,60.5)
     import csv
-    with open('cad/preparation/MR-1422.csv',newline='') as stream:
+    with open(f'cad/preparation/MR-{model}.csv',newline='') as stream:
         rows=list(csv.DictReader(stream))
     plans={r['mark']:(int(r['qty']),float(r['length_mm'] or 0)) for r in rows}
     require(len(plans)==len(rows),'Duplicate BOM mark')
     cuts={k:plans[k] for k in ('Q','P','D','S')}
-    require(cuts==dict(Q=(4,600),P=(4,711.2),D=(4,500),S=(6,500)),'Workshop cut list')
+    require(cuts==dict(Q=(4,600),P=(4,720 if model=='1423' else 711.2),D=(4,500),S=(6,500)),'Workshop cut list')
     sections=Counter()
     for b,n in extents.items():
         w,h,length=sorted(round(b[i+3]-b[i],3) for i in range(3))

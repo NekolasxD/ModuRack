@@ -1,5 +1,7 @@
 # Parametric architecture
 
+> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 ## Confirmed coordinate decision
 
 Owner accepted on 2026-12-14: right-handed X right, Y rearward, Z upward.

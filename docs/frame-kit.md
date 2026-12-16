@@ -1,5 +1,7 @@
 # MR-1419 | Frame kit study
 
+> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 Use the [Voron sourcing approach](https://docs.vorondesign.com/sourcing.html) and [assembly guidance](https://docs.vorondesign.com/build/mechanical/). Keep a count of **prepared members** separate from raw lengths. Match the exact slot and fasteners to the chosen supplier. Assemble on a flat reference and measure both diagonals before tightening. Blind joints can rotate. Retain metallic angles and check racking with all optional panels removed. Voron printer hardware dimensions and load limits do not transfer to this frame.
 
 ## Supplier selection

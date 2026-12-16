@@ -1,5 +1,7 @@
 # Configurable engineering reference
 
+> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 REF-12U-USABLE is the working configuration name. The native master drives geometry. The [unlinked snapshot](../cad/00_master/MR-0000-MASTER-equations.txt) records inputs and equations. All lengths below are millimetres. Verified here means a previously recorded CAD observation only.
 
 | Status | Reference | Evidence and limits |

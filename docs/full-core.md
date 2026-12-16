@@ -1,5 +1,7 @@
 # Full-size 16U prototype | MR-1415
 
+> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+
 [Core STEP](../cad/exports/step/RATRACK-MR-1415-CORE.step) | [460 mm trial](../cad/exports/step/RATRACK-MR-1416-SLIDE.step) | [Rail STEP](../cad/exports/step/RATRACK-MR-1414-R0863.step) | [Dimensioned sheets](../cad/exports/pdf/RATRACK-MR-1415-study.pdf) | [Cut list and BOM](../cad/preparation/core.csv) | [Slide studies](slides.md)
 
 ![Bare structural core from the MR-1415 STEP export](views/bare-core.png)

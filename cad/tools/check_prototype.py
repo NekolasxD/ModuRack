@@ -15,7 +15,7 @@ STATIONS = [(160,560),(160,600),(160,620),(150,620),(180,620),(220,620)]
 
 def inspect(model, front, rear):
     parts=read(model)
-    require(len(parts)==(174 if model in ('1420','1422') else 162) and all(BRepCheck_Analyzer(s).IsValid() for s in parts),'Core solids')
+    require(len(parts)==(174 if model in ('1420','1422','1423') else 162) and all(BRepCheck_Analyzer(s).IsValid() for s in parts),'Core solids')
     rails=[]
     stacks=[]
     for part in parts:
@@ -30,7 +30,7 @@ def inspect(model, front, rear):
                 for off in (6.35,22.225,38.1):
                     for edge in (-4.75,4.75):
                         for xx in (227.8,237.3):
-                            require((xx*side,station,round(90+i*44.45+off+edge,5)) in pts,'Cage pitch')
+                            require((xx*side,station,round((94.4 if model=='1423' else 90)+i*44.45+off+edge,5)) in pts,'Cage pitch')
         if round(X-x,3)==30 and round(Y-y,3)==4 and round(Z-z,3)==4:
             stacks.append((1 if x>0 else -1,(y+Y)/2,round((z+Z)/2,3)))
     require(len(rails)==4 and len(stacks)==12,'Rail and screw count')
