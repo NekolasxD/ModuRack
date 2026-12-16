@@ -92,3 +92,13 @@ SolidWorks assembly (local native file) · [Native export](../cad/exports/step/R
 The 580 x 580 x 16U comparison uses the linked MR-1300 frame and concealed screws with native stock extrusions, two-piece rail envelopes, revised feet and top. SolidWorks 2026 SP0.0 reported 246 active components, 16 constrained frame bolts, no missing or external active references and zero interference hits. Open CASCADE checked 252 valid solids, 192 square openings, foot and support positions and no volumetric hits. Components and solids differ because the weldment has multiple bodies and some components are assemblies.
 
 The earlier MR-0011 STEP remains the comparison before the foot correction. MR-0012 uses 40 mm L-shaped clearance models with 6 mm legs for all 16 angles. They omit ribs, holes and hardware. Check the actual H208WS40 set and driver path. The earlier MR-0008 screw trial is separate. Thread geometry, nut retention and locking are simplified. Additional placements are fixed after generation. Neither the commercial rail hole pattern nor adjustment under load has been validated.
+
+## 600 mm open core for first fitment
+
+[Download the 16U, 600 x 580 STEP](../cad/exports/step/RATRACK-MR-1410-16-600-580.step)
+
+![Open 600 mm structural core, red rail faces and crossmembers](views/prototype.png)
+
+Only the 600 mm outer structural width is the accepted target. Height 16U and depth 580 are comparison assumptions. SolidWorks reports 149 active components, all 16 blind bolts constrained, no missing or external components and zero interference hits. The reimported STEP has 159 valid solids and 192 square openings. The linked frame is paired with generated fixed-position stock parts. This file excludes the enclosure and cooling system.
+
+The 13 mm offset and 26 mm shank are fit envelopes. Check the real fastener length, spacer stack, thread engagement, tool access and slip before ordering. Parts and dimensions here are preliminary. Do not load equipment based on the CAD result.

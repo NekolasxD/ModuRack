@@ -97,6 +97,11 @@ def view(name,solids):
         elif max(w,l,h)<40:col=silver
         if name=='stock-core' and (w,l,h)==(40,500,40) and z>100:col=red
         if name=='stock-core' and (w,l,h)==(40,40,40):col,op=silver,.45
+        if name=='prototype':
+            if w==40 and l==500 and h==40 and z>100:col=red
+            if w==18 and h==710:col=red
+            if w==600 and h==18:col='#cfa679'
+            if (w,l,h)==(40,40,40):col=silver
         if name=='exploded':
             if side:off=(320 if x>0 else -320,0,0)
             elif leaf:off=(0,-340,0)
@@ -121,6 +126,7 @@ def view(name,solids):
     center=(0,370,425)
     direction=(.85,-1.65,.67)
     scale=630
+    if name=='prototype':center,direction,scale=(0,390,430),(1.4,-1.7,.85),610
     if name=='stock-core':center,direction,scale=(0,390,445.6),(1.4,-1.7,.85),575
     if name=='fixture':center,direction,scale=(0,215,95),(.7,-1.7,.83),330
     if name=='open':center,scale=(0,246,425),675
@@ -146,3 +152,8 @@ def view(name,solids):
 for n,views in [('0007',['stock-core']),('0006',['assembled','interior','exploded','air']),('0004',['open']),('1300',['frame','joint']),('2300',['fixture'])]:
     solids=[(box(s),mesh(s)) for s in read(n)]
     for name in views:view(name,solids)
+from check_step import STEPControl_Reader, items, TopAbs_SOLID
+reader=STEPControl_Reader()
+reader.ReadFile('cad/exports/step/RATRACK-MR-1410-16-600-580.step')
+if not reader.TransferRoots(): raise ValueError('Missing prototype export')
+view('prototype',[(box(s),mesh(s)) for s in items(reader.OneShape(),TopAbs_SOLID)])
