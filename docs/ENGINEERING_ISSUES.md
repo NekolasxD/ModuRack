@@ -2,6 +2,16 @@
 
 Use [GitHub Issues](https://github.com/NekolasxD/RATRACK/issues) for assignments and live status. P0 blocks design, P1 gates prototype preparation, P2 gates the reference build and P3 covers future work. This register retains engineering context and acceptance evidence. Evidence comes from the [reference configuration](reference-build.md) and [frame checks](../cad/01_core/README.md). Acceptance requires recorded review of the listed evidence.
 
+## P0 design priority — Eliminate custom metal parts
+
+Start with the [MR-0006 parts](../cad/preparation/MOUNTED.md) and [base BOM](../cad/preparation/braced-bom.csv). These are open design tasks. Cut-to-size enclosure panels remain acceptable.
+
+- [ ] Replace the two slotted webs (MR-2003) with horizontal extrusions and sliding stock metal brackets. Select catalog 19-inch rails and check mounting width, depth adjustment and slide clearance.
+- [ ] Replace rear gussets (MR-1311) with stock bracing. Verify frame stiffness without relying on printed corners or enclosure panels (ENG-01/07).
+- [ ] Source stock leveling foot mounts and threaded adapters (MR-9101/9102), spacers and accessory mounts. Replace the custom metal platform (MR-7101) and verify its load path.
+- [ ] **Source a ready-to-assemble extrusion set.** Check pre-machined kits first, then suppliers offering cut-to-length profiles with access holes drilled and ends tapped to order. Confirm slot series, lengths, hole positions, tolerances and connector fit against the selected frame. Record supplier links, order codes, costs and a dimensioned cut and drilling list. Keep DIY drilling as an alternative and flag any operation builders must still perform.
+- [ ] Audit the revised BOM for remaining custom metalwork and document verified purchase options before closing this priority.
+
 ## [ENG-01](https://github.com/NekolasxD/RATRACK/issues/4) — Structural bracing
 
 Core, enclosure and top · IF-01, IF-03, IF-08 · depends on ENG-02/06 load paths.
