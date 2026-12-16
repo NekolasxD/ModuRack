@@ -42,9 +42,66 @@ partial class Rack
         Disk(P+"LOCK4",15.02,8.2,4);
     }
 
+    const string R="stock/MR-1412-";
+    const string target=R+"CORE.SLDASM", tm=R+"MASTER.SLDPRT", tf=R+"FRAME.SLDPRT";
+    const string trial="assemblies/RATRACK-MR-1412-PENN";
+    static void Redirect(string doc,string oldFile,string newFile)
+    {
+        string path=Path.GetFullPath(root+doc);
+        var deps=(string[])sw.GetDocumentDependencies2(path,false,false,false);
+        string prev=deps.First(s=>s.EndsWith(Path.GetFileName(oldFile),StringComparison.OrdinalIgnoreCase)
+                                  && Path.IsPathRooted(s));
+        if(!sw.ReplaceReferencedDocument(path,prev,Path.GetFullPath(root+newFile)))
+            throw new Exception("Failed to redirect "+prev);
+    }
+    static void PennCore()
+    {
+        File.Copy(root+master,root+tm);
+        File.Copy(root+frame,root+tf);
+        File.Copy(root+core,root+target);
+        Redirect(tf,master,tm);
+        Redirect(target,frame,tf);
+        var m=Open(tm);
+        var f=Open(tf);
+        var a=Open(target);
+        Activate(m);
+        var eq=m.GetEquationMgr();
+        int i=Enumerable.Range(0,eq.GetCount()).First(j=>eq.get_Equation(j).StartsWith("\"Overall_Width\""));
+        eq.set_Equation(i,eq.get_Equation(i).Split('=')[0]+"= 600mm");
+        eq.EvaluateAll();
+        Update(m,f,a);
+        CheckCoreSize(f,a,600,580,12);
+        foreach(var doc in new[]{m,f,a})
+        {
+            Activate(doc);
+            int err=0,warn=0;
+            if(!doc.Save3(1,ref err,ref warn)) throw new Exception("Save error "+err);
+        }
+    }
+
+    static void PennParts()
+    {
+        Begin();
+        Rect(-7,0,17,714.4);
+        for(int i=0;i<16;i++)
+            foreach(double off in new[]{7.95,23.825,39.7})
+                Rect(-4.75,44.45*i+off-4.75,9.5,9.5);
+        End(R+"FACE",2);
+        Begin();
+        Rect(0,0,32.5,714.4);
+        for(int i=0;i<16;i++) O(16.5,23.83+44.45*i,5);
+        End(R+"RETURN",2);
+        Disk(R+"M4-SHANK",4,0,30);
+        Disk(R+"M4-HEAD",7,0,4);
+        Disk(R+"SEAT",10,4.3,3);
+        Disk(R+"SPACER",15,4.5,15.45);
+        Begin(); Rect(-7,-7,14,14); O(0,0,4.2); End(R+"NUT",5);
+    }
     static void Stock(string mode)
     {
 
+        if(mode=="stock-penn-core") { PennCore(); return; }
+        if(mode=="stock-penn-parts") { PennParts(); return; }
         if(mode!="stock-parts") { BuildStock(mode); return; }
         foreach(var size in Sizes) StockParts(size);
         foreach(int sy in new[]{-1,1})
@@ -64,12 +121,12 @@ partial class Rack
         Begin(); Rect(-7,-7,14,14); O(0,0,6.2); End(P+"M6-NUT",5);
         Begin(); Rect(-9,-7,18,14); O(0,0,8.2); End(P+"M8-NUT",5);
     }
-    static void PlaceStock(int[] v)
+    static void PlaceStock(int[] v, bool penn=false)
     {
         int u=v[0], width=v[1], depth=v[2];
         double h=u*44.45, top=130+h, x=width/2-40;
         string key=Key(v);
-        Put(core);
+        Put(penn?target:core);
         Put(key+"TOP",0,0,top+4.8,"z");
         foreach(int sign in new[]{-1,1})
         {
@@ -90,7 +147,8 @@ partial class Rack
             }
             foreach(int up in new[]{-1,1})
                 Put(P+"ANGLE"+(-sign)+"Z"+up,sign*x,100+depth,up==1?90:90+h,"y");
-            foreach(double z in new[]{150,90+h/2,30+h})
+            double[] stations = penn ? new[]{156.68,423.38,734.53} : new[]{150,90+h/2,30+h};
+            foreach(double z in stations)
             {
                 Put(key+"CROSS",sign*(x+20),60+depth,z,"y");
                 int up=z>90+h/2 && u!=8?-1:1;
@@ -100,6 +158,26 @@ partial class Rack
             foreach(bool front in new[]{true,false})
             {
                 double y=front?180:depth+30, start=front?y:y-28;
+                if(penn)
+                {
+                    if(sign>0) Put(R+"FACE",232.55,y+2,88.4,"y");
+                    else {
+                        string facePath=R+"FACE.SLDPRT";
+                        if(!pool.ContainsKey(facePath)) { pool[facePath]=Open(facePath); Activate(d); }
+                        Insert(facePath,new double[]{0,1,0,-1,0,0,0,0,1,-.23255,y/1000,.0884,1,0,0,0},true);
+                    }
+                    Put(R+"RETURN",sign>0?242.55:-244.55,front?y:y-30.5,88.4);
+                    double cy=front?y+16.5:y-14.5;
+                    foreach(double z in stations)
+                    {
+                        Put(R+"M4-HEAD",sign>0?235.55:-239.55,cy,z);
+                        Put(R+"M4-SHANK",sign>0?239.55:-269.55,cy,z);
+                        Put(R+"SEAT",sign>0?239.55:-242.55,cy,z);
+                        Put(R+"SPACER",sign>0?244.55:-260,cy,z);
+                        Put(R+"NUT",sign>0?264:-269,cy,z);
+                    }
+                    continue;
+                }
                 if(sign>0) Put(key+"FACE",232.55,y+2,90.6,"y");
                 else {
                     string p=key+"FACE.SLDPRT";
@@ -120,6 +198,21 @@ partial class Rack
 
     static void BuildStock(string mode)
     {
+        if(mode=="stock-penn" || mode=="stock-penn-check")
+        {
+            Open(tm);
+            var pf=Open(tf);
+            var pa=Open(target);
+            CheckCoreSize(pf,pa,600,580,12);
+            if(mode=="stock-penn-check") { Audit(Open(trial+".SLDASM"),161); return; }
+            New(true);
+            PlaceStock(Sizes[1],true);
+            Audit(d,161);
+            d.ShowNamedView2("",7);
+            Save(trial+".SLDASM");
+            Save("exports/step/RATRACK-MR-1412-PENN.step");
+            return;
+        }
         var m=Open(master);
         var f=Open(frame);
         var a=Open(core);

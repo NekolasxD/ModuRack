@@ -49,3 +49,7 @@ For size changes, read the [linked core limitations](../01_core/LINKED-CORE.md) 
 MR-0011 SolidWorks assembly (local native file) · [MR-0012 single-file STEP](../exports/step/RATRACK-MR-0012-NATIVE.step) · [Scope and checks](../../docs/stock-core.md)
 
 Open the master first in the same LFS checkout. This enclosed 580 mm comparison retains the existing panels. The 600 mm target is a separate open-core study. Do not change the master and assume fixed accessory placements follow it.
+
+### Open 600 mm trial
+
+Open MR-1412-MASTER (local native file) and then MR-1412-PENN (local native file) from the same LFS checkout. [Neutral file](../exports/step/RATRACK-MR-1412-PENN.step) · [Dimensions and limitations](../../docs/stock-core.md#mr-1412---600-mm-native-penn-elcom-trial).

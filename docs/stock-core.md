@@ -128,3 +128,11 @@ Nominal axial stack from the head seat is 2 mm return + 3 + 10 mm sleeves + 4 mm
 | 16 | 600 x 800 | 192 | [Extended](../cad/exports/step/RATRACK-MR-1410-16-600-800.step) |
 
 All five SolidWorks rebuilds returned 149 active components, 16 constrained blind bolts and zero hits. The [independent check](../cad/tools/check_stock.py) found 159 valid solids per file, verified the rail pattern, crossmembers, pads and table and found no volumetric interference. The 8U upper angles face upward to clear the middle supports. The native enclosed assembly also passed a separate reopen and audit. All rail shapes here are provisional and unsuitable for procurement.
+
+## MR-1412 - 600 mm native Penn Elcom trial
+
+SolidWorks assembly (local native file) · [STEP](../cad/exports/step/RATRACK-MR-1412-PENN.step). Open the independent 600 mm master (local native file) first. Do not mix it with the original 580 mm master. The new core retains its own linked weldment and the 16 constrained concealed screws. Reopening in SolidWorks 2026 SP0.0 gave 161 active components, all resolved inside the checkout and zero interference hits. The open 16U core uses 580 mm depth as a trial.
+
+The [R0863/2MM-16 listing](https://www.penn-elcom.com/16u-rack-strip-with-square-holes-2mm-thick-r0863-2mm-16) gives 714.4 mm length and 2 mm material. See the [R0863 drawing, printed page 41](https://www.winstoncases.ie/wp-content/uploads/2021/04/19-Inch-Rack-Catalogue-V3-Penn-Elcom-Web.pdf#page=43). The study interprets the 12 mm datum from the bend side of the 19 mm face. This leaves 7 mm inward, 451.1 mm clear and 0.55 mm per side before the 450 mm project threshold. Verify the actual handed section, bends, clip clearance and tolerances on a sample. The 32.5 mm returns use 5 mm holes at 16.5 mm depth and 44.45 mm pitch. With Z 88.4 at the lower end, holes 2, 8 and 15 set support centres at 156.68, 423.38 and 734.53 mm. The model splits each bent rail into two extrusions. Order four complete rails only after verification.
+
+The mounting study uses a 3 mm head seat, 2 mm return, 15.45 mm gap, 4 mm lip and 5 mm M4 nut. A nominal M4 x 30 projects 0.55 mm. Confirm thread engagement, actual nut shape, seating, bending and eccentric load before use. The L-shaped 40 mm angle models still exclude their fasteners and ribs. This is a geometric fit study only.
