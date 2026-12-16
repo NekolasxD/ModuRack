@@ -42,3 +42,7 @@ The inner profile faces sit at |X| = 580 / 2 − 40 = 250. The [MR-2203 return](
 1. Obtain the side-hole pattern and section of [Adam Hall 61535B16](https://www.adamhall.com/shop/de/rack-rail-16-black-61535b16). Reject a direct mount if it requires drilling the rail. Select support heights from existing holes and check cage nut and driver access.
 2. Check both ends of travel at front Y 180/220 and rear Y 570/610. At Y 610 only 30 mm remain to the post. Check the actual fastener centre, nut length and end hardware. The study retains the 451 mm opening and 465.1 mm hole span. Recheck both with vendor geometry.
 3. Compare frame drift and twist with and without stock metal bracing before removing the webs. Exclude printed corners and enclosure panels from the baseline test.
+
+## [MR-0008 - Rear corner joints](../cad/exports/step/RATRACK-MR-0008-STOCK.step)
+
+Run `python cad/tools/stock_modules.py 0008` from the repository root. Replace the four MR-1311 plates and their hardware with four inside 40 mm angle envelopes, eight M8 x 16 screws and eight slot nuts. The H208WS40 is a candidate only. The model assumes 6 mm legs and omits ribs. Confirm the actual kit drawing, screw access and slip resistance. All 20 returned solids passed a static volume check against 228 surrounding solids at the default position. Do not assume equivalent stiffness. Retain the old configuration until racking tests pass.
