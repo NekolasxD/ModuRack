@@ -5,7 +5,7 @@
 > [!NOTE]
 > **Work in Progress** — RATRACK is currently under active development. Designs may change.
 
-[**600 mm open core · STEP**](cad/exports/step/RATRACK-MR-1413-STOCK.step) · [600 mm rail study](cad/exports/step/RATRACK-MR-1412-PENN.step) · [Rail fit and prototype checks](docs/stock-core.md#mr-1413---catalog-spacer-stack)
+[**16U structural prototype**](docs/full-core.md) | [600 mm core STEP](cad/exports/step/RATRACK-MR-1415-CORE.step) | [Drawings](cad/exports/pdf/RATRACK-MR-1415-study.pdf) | [Purchasing study](cad/preparation/core.csv) | [Slide kits](docs/slides.md)
 
 ## What is RATRACK?
 

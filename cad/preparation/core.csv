@@ -1,0 +1,21 @@
+group,item,qty,length_mm,part,supplier,spec,eur,unit,VAT,reference,operation_or_hold
+A,transverse,4,600,40x40L I8 id9,Motedis,aluminium,17.17,m,19%,https://www.motedis.com/de/Aluprofile,confirm access bores
+A,depth,4,500,40x40L I8 id9,Motedis,aluminium,17.17,m,19%,https://www.motedis.com/de/Aluprofile,M8 both ends verify core
+A,upright,4,711.2,40x40L I8 id9,Motedis,aluminium,17.17,m,19%,https://www.motedis.com/de/Aluprofile,M8 both ends verify cut precision
+A,rear brace,4,,H208WS40,myaluprofil,40x40 Zn,3.35,set,19%,https://www.myaluprofil.de/Winkelsatz-40x40-ZN-Nut-8-I-Typ.html,confirm ribs and kit fixings
+A,concealed,16,25,07984.1.881.080.0250,Birkhofer,DIN7984 steel M8,19.97,100pc,incl,https://www.birkhofer-shop.com/epages/BirkhoferVerbindungselemente.mobile/de_DE/%3BClassicView%3D1?ObjectPath=%2FShops%2FBirkhoferVerbindungselemente%2FProducts%2F07984.1.881.080.0250,confirm head and seating
+A,foot,4,,6541.0010,Ambis,D39 M8 with locknut,,pc,unknown,https://shop.ambis.ch/products/6541-0010,STEP available verify adjustment
+A,washer,4,1.6,ISO7089 candidate,TBD,steel 16x8.4,,pc,unknown,,confirm locknut contact
+A,foot nut,4,,H208NSMS8,myaluprofil,steel M8 I8,0.30,pc,19%,https://www.myaluprofil.de/Nutenstein-mit-Steg-Nut-8-M8-I-Typ.html,preload before closure
+B,support,6,500,40x40L I8 id9,Motedis,aluminium,17.17,m,19%,https://www.motedis.com/de/Aluprofile,square cut
+B,support angle,12,,H208WS40,myaluprofil,40x40 Zn,3.35,set,19%,https://www.myaluprofil.de/Winkelsatz-40x40-ZN-Nut-8-I-Typ.html,verify kit fasteners
+B,rail,4,714.4,R0863/2MM-16,Penn Elcom,steel 2 mm,8.63,pc,incl,https://www.penn-elcom.com/de/16u-rackstreifen-mit-quadratischen-lochern-2-mm-dick-r0863-2-mm-16,no machining - sample first
+B,rail bolt,12,30,DIN912 M4x30,Schrauben Expert,steel 8.8,0.33,pc,check,https://schrauben-expert.de/Zylinderschraube-DIN-912-M4-x-30-mm-Stahl-88-blank,confirm thread engagement
+B,seat,12,3,TBD,AGBOX,aluminium 10x4.3,,pc,unknown,https://agbox.online/Distanzhuelsen/Aluminium/Distanzhuelse-15x65x10-Aluminium,size table only
+B,sleeve,12,15,TBD,AGBOX,aluminium 12x4.3,,pc,unknown,https://agbox.online/Distanzhuelsen/Aluminium/Distanzhuelse-15x65x10-Aluminium,size table only
+B,thin shim,12,0.20,624305102,Maedler,5x10 verify grade,,pc,unknown,https://smarthost.maedler.de/datenblaetter/K43_496.pdf,check contact
+B,thick shim,12,0.25,624305103,Maedler,5x10 verify grade,,pc,unknown,https://smarthost.maedler.de/datenblaetter/K43_496.pdf,check contact
+B,rail nut,12,,H208NSMS4,myaluprofil,steel M4 I8,0.30,pc,19%,https://www.myaluprofil.de/Nutenstein-mit-Steg-Nut-8-M4-I-Typ.html,check slot and antirotation
+B-test,cage,4,,S1172,Penn Elcom,M6 for 2 mm,,pc,unknown,https://www.penn-elcom.com/de/m6-kafigmutter-fur-2-mm-dicke-rackschienen-s1172,one sample face only
+B-test,face screw,4,,S1045,Penn Elcom,M6,,pc,unknown,,verify length and washers
+C,optional slide,1,,88887204,Inter-Tech,IPC 20,25.85,kit,check,https://www.inter-tech.de/produktdetails-5/20_TELESKOPSCHIENENSATZ.html,hold for bracket test
