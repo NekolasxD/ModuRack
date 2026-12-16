@@ -50,3 +50,7 @@ Run `python cad/tools/stock_modules.py 0008` from the repository root. Replace t
 ## [MR-0009 - Direct slot feet](../cad/exports/step/RATRACK-MR-0009-STOCK.step)
 
 Run `python cad/tools/stock_modules.py 0009`. Remove MR-9101 and MR-9102 together along with the prior levelers, skirts and plate hardware. Compare four [Ambis 6541.0010](https://shop.ambis.ch/products/6541-0010) D40 M8 x 40 feet with locknuts, four washers and four M8 slot nuts. The model interprets F as 17.5 mm pad height. Confirm against vendor CAD. At floor Z 2.5 the stem reaches Z 60, 1 mm beyond the nut. All 20 returned solids cleared 216 surrounding solids. A nominal 8 mm thread in an 8 mm slot leaves no tolerance allowance. Check passage, leveling travel, locknut seating, lip bearing, loads and stability before adopting. No adjustment range is certified.
+
+## [MR-0010 - Plywood top](../cad/exports/step/RATRACK-MR-0010-STOCK.step)
+
+Run `python cad/tools/stock_modules.py 0010`. Substitute a 580 x 580 x 18 mm plywood panel for MR-7101. Drill four 9 mm holes at 70 and 510 mm from the left edge and 20 and 560 mm from the front. Substitute three 16 x 8.4 x 1.6 mm flat washers at each MR-7102 location, one under each head, four M8 x 35 low-head bolts and four slot nuts. Heads and shafts are separate solids. The 29 returned solids cleared 223 others. Underside Z 846 leaves 1.8 mm above the roof. Head tops reach Z 870.6. Verify wood compression, washer seating over slots, bolt engagement, load spreading and deflection before use.

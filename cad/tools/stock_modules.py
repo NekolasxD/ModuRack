@@ -79,3 +79,18 @@ if __name__ == '__main__':
         for k in (38,49,60,71):
             top.extend(source[k:k+3])
         export('0009', feet, core + shell + read('0008') + top)
+    if sys.argv[1] == '0010':
+        # Three M8 flat washers carry each corner through the roof cutouts.
+        panel = block(-290,100,846,580,580,18)
+        parts = []
+        for x in (-220,220):
+            for y in (120,660):
+                def disc(z,r,h):
+                    return cylinder((x,y,z), (0,0,1), r, h)
+                bore = disc(828,4.2,42)
+                panel = cut(panel,disc(845,4.5,20))
+                for z in (841.2,842.8,844.4,864):
+                    parts.append(cut(disc(z,8,1.6),bore))
+                parts.extend([cut(block(x-9,y-7,832.2,18,14,5),bore),
+                              disc(830.6,4,35), disc(865.6,6.5,5)])
+        export('0010', [panel]+parts, core + shell + read('0008') + read('0009') + [source[28]])
