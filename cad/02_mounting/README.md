@@ -1,5 +1,7 @@
 # Rack rail mounting
 
+> Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
+
 For the mounted rack, open MR-2202 (local native file) and follow the [front and rear offset instructions](../01_core/LINKED-CORE.md). The assembly uses two adjustable banks and twelve clamp sets. [View the carrier STEP](../exports/step/RATRACK-MR-2202-CARRIERS.step) for the reference position.
 
 MR-2203 replaces the symmetric strip on both adjustable banks. Compare the [451 mm opening and tolerance screen](../../docs/rail-packaging.md) and 4U fixture (local native file) before ordering a commercial sample.

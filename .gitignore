@@ -9,3 +9,11 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 __pycache__/
+/private/
+/.local/
+/config/private/
+/cad/private/
+*.[sS][lL][dD][pP][rR][tT]
+*.[sS][lL][dD][aA][sS][mM]
+*.[sS][lL][dD][dD][rR][wW]
+*.[sS][lL][dD][lL][fF][pP]

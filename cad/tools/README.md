@@ -1,5 +1,7 @@
 # Building the reference study
 
+> Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
+
 To inspect or edit RATRACK, [open the published assemblies](../assemblies/README.md). Generation is optional.
 
 ## Mechanical regression

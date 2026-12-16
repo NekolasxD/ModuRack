@@ -1,5 +1,7 @@
 # CAD workspace
 
+> Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
+
 [Project](../README.md) / CAD workspace
 
 [**Open in SolidWorks**](assemblies/README.md) · [STEP, STL and DXF](exports/README.md) · [Mounted rack](preparation/MOUNTED.md) · [SolidWorks builder](tools/README.md) · [CAD workflow](../docs/CAD_WORKFLOW.md)
@@ -19,17 +21,17 @@ Units: millimetres, kilograms, seconds. No manufacturing release or validated lo
 | [00_master](00_master/) | Shared skeleton, global variables and equation snapshot |
 | [01_core](01_core/) | Structural frame, metal joints and bracing |
 | [02_mounting](02_mounting/) | Rack rails and equipment supports |
-| [03_front](03_front/) | Facade and door |
-| [04_enclosure](04_enclosure/) | Removable enclosure panels |
-| [05_intake](05_intake/) | Independent front/bottom intakes, carriers and filters |
-| [06_exhaust](06_exhaust/) | Rear plenum and outlet adapters |
-| [07_top](07_top/) | Cover and optional equipment platform |
-| [08_control](08_control/) | Control and PDU packaging |
-| [09_accessories](09_accessories/) | Feet and cable management |
+| 03_front | Facade and door |
+| 04_enclosure | Removable enclosure panels |
+| 05_intake | Independent front/bottom intakes, carriers and filters |
+| 06_exhaust | Rear plenum and outlet adapters |
+| 07_top | Cover and optional equipment platform |
+| 08_control | Control and PDU packaging |
+| 09_accessories | Feet and cable management |
 | [assemblies](assemblies/) | Overall assemblies |
 | [drawings](drawings/) | Reserved for native drawings |
-| [library/profiles](library/profiles/) | Envelope and simplified study profiles |
-| [library/standard](library/standard/) | Repository-owned reusable fasteners and standard parts |
+| library/profiles | Envelope and simplified study profiles |
+| library/standard | Repository-owned reusable fasteners and standard parts |
 | [library/purchased](library/purchased/) | Reserved for supplier CAD and provenance |
 | [templates](templates/) | Reserved for shared templates |
 | [exports](exports/) | Study STEP, STL and DXF files. Other export folders are placeholders |

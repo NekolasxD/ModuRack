@@ -1,5 +1,7 @@
 # Stock frame and adjustable rails
 
+> Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
+
 Preliminary 16U comparison, 2026-12-16. The published MR-0006 still uses steel webs. Do not order or drill from these nominal dimensions.
 
 ## MR-0007 rail support study

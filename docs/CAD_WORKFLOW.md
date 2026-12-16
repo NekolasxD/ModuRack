@@ -1,5 +1,7 @@
 # CAD change and portability workflow
 
+> Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
+
 1. Start from a synchronized main and create a topic branch such as `cad/rail-study`.
 2. Coordinate one editor per native file. Git LFS stores binaries; it does not merge CAD geometry.
 3. Change the smallest coherent model set. Save all affected documents, force rebuild,

@@ -1,4 +1,6 @@
 ---
+
+> Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
 title: RATRACK
 ---
 

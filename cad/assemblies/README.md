@@ -4,22 +4,7 @@
 
 ## Open the full rack
 
-The native models were saved with SolidWorks 2026 SP0.0. Clone the whole repository so SolidWorks can find the master, parts and subassemblies. For a single-file review, use the [mounted rack STEP](../exports/step/RATRACK-MR-0006-MOUNTED.step).
-
-```sh
-git lfs install
-git clone https://github.com/NekolasxD/RATRACK.git
-cd RATRACK
-git lfs pull
-git lfs fsck
-```
-
-1. Start an empty SolidWorks session. Set the weldment profile search location to `cad/library/profiles` in this checkout and select the RATRACK standard when editing profiles.
-2. Open MR-0000-MASTER.SLDPRT (local native file) first. Leave it open.
-3. Open RATRACK-MR-0006-MOUNTED.SLDASM (local native file) fully resolved. Use **Ctrl+Q** to rebuild.
-4. Check **File → Find References**. If a path points to another checkout, close the model without saving and resolve the reference from this clone. See the [portability checklist](../../docs/CAD_WORKFLOW.md).
-
-A small text file beginning with `version https://git-lfs.github.com/spec/v1` is an LFS pointer. Close SolidWorks, run `git lfs pull` in the repository and reopen the model.
+Use [the full rack STEP](../exports/step/RATRACK-MR-0006-MOUNTED.step) or the [600 mm structural core](../exports/step/RATRACK-MR-1413-STOCK.step). Native assembly names and previous clone tests below describe historical or private working files. The [privacy policy](../../PRIVACY.md) explains the public download boundary.
 
 ## Short fixture
 

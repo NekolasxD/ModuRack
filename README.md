@@ -1,11 +1,11 @@
 ![RATRACK wordmark, rat emblem and MR-0006 mounted rack rendered from STEP](docs/ratrack-banner.png)
 
-[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [SolidWorks assemblies](cad/assemblies/README.md) · [4U test fixture](cad/exports/step/RATRACK-MR-2300-FIXTURE.step) · [Parts list](cad/preparation/MOUNTED.md) · [Documentation](docs/index.md)
+[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [Assembly guide](cad/assemblies/README.md) · [4U test fixture](cad/exports/step/RATRACK-MR-2300-FIXTURE.step) · [Parts list](cad/preparation/MOUNTED.md) · [Documentation](docs/index.md)
 
 > [!NOTE]
 > **Work in Progress** — RATRACK is currently under active development. Designs may change.
 
-[**600 mm open core · STEP**](cad/exports/step/RATRACK-MR-1413-STOCK.step) · Native 600 mm assembly (local native file) · [Rail fit and prototype checks](docs/stock-core.md#mr-1413---catalog-spacer-stack)
+[**600 mm open core · STEP**](cad/exports/step/RATRACK-MR-1413-STOCK.step) · [600 mm rail study](cad/exports/step/RATRACK-MR-1412-PENN.step) · [Rail fit and prototype checks](docs/stock-core.md#mr-1413---catalog-spacer-stack)
 
 ## What is RATRACK?
 
@@ -74,7 +74,7 @@ The [reference configuration](docs/reference-build.md) is one example. The core 
 ## Getting started
 
 1. **Inspect** the [mounted STEP](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) in a CAD viewer. Other [downloads](cad/exports/README.md) include individual modules.
-2. **Edit** with SolidWorks 2026 and Git LFS. Follow the [assembly guide](cad/assemblies/README.md) and open the master before MR-0006.
+2. **Inspect** neutral exports in your CAD system. Native documents are held locally for [privacy](PRIVACY.md).
 3. **Test** with the [compatibility tools](cad/tools/README.md) or review [prototypes A–C](docs/validation.md). Start with a rail sample before committing to a frame.
 
 The historical `MR-` identifiers stay stable after the RATRACK rename to preserve model references and parts lists.
