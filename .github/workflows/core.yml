@@ -21,3 +21,4 @@ jobs:
       - run: python cad/tools/check_compact.py
       - run: python cad/tools/check_ipc.py
       - run: git diff --exit-code -- cad/preparation/slide-sections.csv
+      - run: python cad/tools/check_frame_kit.py

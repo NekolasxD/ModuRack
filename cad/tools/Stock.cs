@@ -371,11 +371,55 @@ partial class Rack
         Audit(d,152);
     }
 
+    static void FrameKit(bool verify)
+    {
+        const string model="assemblies/RATRACK-MR-1419-I8.SLDASM";
+        Open(tm);Open(tf);Open(target);
+        d=Open(verify?model:"assemblies/RATRACK-MR-1417-COMPACT.SLDASM");
+        string[] labels={"HEX5_ACCESS_AXES","M4_ROLL_IN_RESERVE","M8_FOOT_RESERVE"};
+        if(!verify){
+            Layout(labels[0],delegate{
+                foreach(double x in new[]{-.28,.28})
+                foreach(double y in new[]{.12,.66})
+                foreach(double z in new[]{.07,.8212}){
+                    double sy=y<.39?1:-1, sz=z<.4?1:-1;
+                    var a=(SketchSegment)sk.CreateLine(x,y,z-.05*sz,x,y,z+.011*sz);
+                    var b=(SketchSegment)sk.CreateLine(x,y-.05*sy,z,x,y+.011*sy,z);
+                    if(a==null||b==null)throw new Exception("Driver axis");
+                    a.ConstructionGeometry=b.ConstructionGeometry=true;
+                }
+            });
+            // Two-sided worst case for longitudinal position, not a physical nut.
+            Layout(labels[1],delegate{
+                foreach(double x in new[]{-271.5,264})
+                foreach(double y in new[]{176.5,605.5})
+                foreach(double z in new[]{156.68,423.38,734.53})
+                    Zone(x,y-23,z-6.4,7.5,46,12.8);
+            });
+            Layout(labels[2],delegate{
+                foreach(double x in new[]{-230,230})
+                foreach(double y in new[]{120,660})
+                    Zone(x-23,y-6.4,54,46,12.8,7.5);
+            });
+            Save(model);
+        }
+        int[] counts={16,144,48};
+        for(int i=0;i<labels.Length;i++){
+            Feature f=((AssemblyDoc)d).FeatureByName(labels[i]);
+            var lines=(object[])((Sketch)f.GetSpecificFeature2()).GetSketchSegments();
+            if(lines.Length!=counts[i] || lines.Cast<SketchSegment>().Any(l=>!l.ConstructionGeometry))
+                throw new Exception(labels[i]);
+            Console.WriteLine(labels[i]+" "+lines.Length);
+        }
+        Audit(d,152);
+    }
+
     static void Stock(string mode)
     {
 
         if(mode=="stock-compact" || mode=="stock-compact-check"){CompactRear(mode=="stock-compact-check");return;}
         if(mode=="stock-ipc" || mode=="stock-ipc-check"){IpcLayout(mode=="stock-ipc-check");return;}
+        if(mode=="stock-kit" || mode=="stock-kit-check"){FrameKit(mode=="stock-kit-check");return;}
         if(mode=="stock-full") {
             Disk("stock/MR-1415-SHIM20",10,5,.20);
             Disk("stock/MR-1415-SHIM25",10,5,.25);

@@ -39,6 +39,8 @@ SolidWorks modes stock-compact and stock-compact-check build and reopen the vari
 
 ## Purchasing and preparation
 
+Read the [supplier section and driver checks](frame-kit.md) before using the cut list. The original sleeve and blind joint are on hold.
+
 See [quantities, sizes and supplier references](../cad/preparation/core.csv). Prices checked 2026-12-16 in EUR. A and B use 10.2448 m net. Proportional profile pricing gives 175.90, 16 angle sets 53.60, four rails 34.52, loose nuts 4.80 and bolts 7.16. **Priced subtotal 275.98** before pack rounding. For example buying 100 concealed bolts adds 16.77 over proportional cost. Add feet, washers, seats, sleeves, shims, any missing kit hardware, machining, waste, freight and destination tax differences. No reliable landed total or shipping quote yet. B-test covers one face only. Add matching washers. C is optional and excluded, as are enclosure, doors, cooling, platform, controls and cable accessories.
 
 1. Ask for a section drawing and prepared stock kit first. No complete matching kit confirmed. Reuse one of the four rails, one 500 support, one angle set, one attachment stack and one [S1172](https://www.penn-elcom.com/de/m6-kafigmutter-fur-2-mm-dicke-rackschienen-s1172) cage with screw for checks. Penn lists the 2 mm family. Check retention and the small free-edge ligament. Do not buy the balance yet.
