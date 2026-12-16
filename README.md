@@ -5,6 +5,8 @@
 > [!NOTE]
 > **Work in Progress** — RATRACK is currently under active development. Designs may change.
 
+[**600 mm open core · STEP**](cad/exports/step/RATRACK-MR-1413-STOCK.step) · Native 600 mm assembly (local native file) · [Rail fit and prototype checks](docs/stock-core.md#mr-1413---catalog-spacer-stack)
+
 ## What is RATRACK?
 
 RATRACK is a modular 19-inch equipment rack for a homelab or workshop. The metal frame carries the equipment. Removable panels, doors and fan carriers let you change how the rack opens and breathes.

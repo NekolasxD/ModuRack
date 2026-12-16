@@ -99,7 +99,7 @@ def view(name,solids):
         if name=='stock-core' and (w,l,h)==(40,40,40):col,op=silver,.45
         if name=='prototype':
             if w==40 and l==500 and h==40 and z>100:col=red
-            if w==18 and h==710:col=red
+            if w==17 and h==714.4:col=red
             if w==600 and h==18:col='#cfa679'
             if (w,l,h)==(40,40,40):col=silver
         if name=='exploded':
@@ -154,6 +154,6 @@ for n,views in [('0007',['stock-core']),('0006',['assembled','interior','explode
     for name in views:view(name,solids)
 from check_step import STEPControl_Reader, items, TopAbs_SOLID
 reader=STEPControl_Reader()
-reader.ReadFile('cad/exports/step/RATRACK-MR-1410-16-600-580.step')
+reader.ReadFile('cad/exports/step/RATRACK-MR-1413-STOCK.step')
 if not reader.TransferRoots(): raise ValueError('Missing prototype export')
 view('prototype',[(box(s),mesh(s)) for s in items(reader.OneShape(),TopAbs_SOLID)])

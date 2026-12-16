@@ -105,7 +105,7 @@ The earlier MR-0011 STEP remains the comparison before the foot correction. MR-0
 
 [Download the 16U, 600 x 580 STEP](../cad/exports/step/RATRACK-MR-1410-16-600-580.step)
 
-![Open 600 mm structural core, red rail faces and crossmembers](views/prototype.png)
+See the later [Penn Elcom comparison](#mr-1413---catalog-spacer-stack) for the revised rail geometry.
 
 Only the 600 mm outer structural width is the accepted target. Height 16U and depth 580 are comparison assumptions. SolidWorks reports 149 active components, all 16 blind bolts constrained, no missing or external components and zero interference hits. The reimported STEP has 159 valid solids and 192 square openings. The linked frame is paired with generated fixed-position stock parts. This file excludes the enclosure and cooling system.
 
@@ -136,3 +136,19 @@ SolidWorks assembly (local native file) · [STEP](../cad/exports/step/RATRACK-MR
 The [R0863/2MM-16 listing](https://www.penn-elcom.com/16u-rack-strip-with-square-holes-2mm-thick-r0863-2mm-16) gives 714.4 mm length and 2 mm material. See the [R0863 drawing, printed page 41](https://www.winstoncases.ie/wp-content/uploads/2021/04/19-Inch-Rack-Catalogue-V3-Penn-Elcom-Web.pdf#page=43). The study interprets the 12 mm datum from the bend side of the 19 mm face. This leaves 7 mm inward, 451.1 mm clear and 0.55 mm per side before the 450 mm project threshold. Verify the actual handed section, bends, clip clearance and tolerances on a sample. The 32.5 mm returns use 5 mm holes at 16.5 mm depth and 44.45 mm pitch. With Z 88.4 at the lower end, holes 2, 8 and 15 set support centres at 156.68, 423.38 and 734.53 mm. The model splits each bent rail into two extrusions. Order four complete rails only after verification.
 
 The mounting study uses a 3 mm head seat, 2 mm return, 15.45 mm gap, 4 mm lip and 5 mm M4 nut. A nominal M4 x 30 projects 0.55 mm. Confirm thread engagement, actual nut shape, seating, bending and eccentric load before use. The L-shaped 40 mm angle models still exclude their fasteners and ribs. This is a geometric fit study only.
+
+## MR-1413 - Catalog spacer stack
+
+[Open core STEP](../cad/exports/step/RATRACK-MR-1413-STOCK.step) · Native reference with combined spacer (local native file)
+
+![600 mm open core rendered from MR-1413](views/prototype.png)
+
+At each of the 12 connections, the STEP replaces the 15.45 mm spacer envelope with a 15 mm aluminium sleeve (12 OD, 4.3 ID) from the [AGBOX size table](https://agbox.online/Distanzhuelsen/Aluminium/Distanzhuelse-15x65x10-Aluminium) plus 5 x 10 mm shims of 0.20 and 0.25 mm ([Maedler 624 305 102 and 624 305 103](https://smarthost.maedler.de/datenblaetter/K43_496.pdf#page=1)). Place both shims against the rail. The 3 mm head seat remains a nominal envelope. Check the [M4 nut candidate](https://www.myaluprofil.de/Nutenstein-M4-rostfrei-Nut-8-I-Typ.html) against the actual slot. Verify shim seating, available bearing width, eccentric bending, retention and repeatable positioning with a sample.
+
+Run `python cad/tools/check_penn.py` from the root to rebuild this STEP. The independent audit checks all 192 square openings, 64 side bores and the 12 screw locations. An earlier unmirrored rear return left a 0.5 mm axis error despite zero clashes. The corrected rear axes are at Y 595.5. MR-1412 has 171 valid solids and MR-1413 has 195. The four front/rear station pairs 180/610, 220/610, 220/570 and 180/570 passed discrete volumetric checks. This does not prove continuous travel or tool access.
+
+### Before prototype assembly
+
+1. Measure the actual rail section, end offset, cage and slide fit. Check the 451.1 mm opening with the actual fastener stacks.
+2. Fit the profile sample, angle ribs and fasteners. Confirm driver paths and M8 foot clearance before ordering all profiles.
+3. Recheck squareness, slip and twist on the restrained full-size frame using the [validation plan](validation.md). No load or manufacturing release is implied.
