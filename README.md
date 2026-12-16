@@ -7,6 +7,8 @@
 
 [**16U blind joint prototype**](docs/whole-core.md) | [600 mm core STEP](cad/exports/step/RATRACK-MR-1423-CORE.step) | [Commercial fit checks](docs/whole-core.md#mr-1424--commercial-body-checks) | [Cut and drill plan](cad/exports/pdf/MR-1423-cut-drill.pdf) | [Frame interface](docs/frame-interface.md) | [Core BOM](cad/preparation/MR-1423.csv) | [Slide kits](docs/slides.md)
 
+[Printable drill guides](docs/drill-guides.md) | [Chassis mounting studies](docs/rack-ears.md)
+
 ## What is RATRACK?
 
 RATRACK is a modular 19-inch equipment rack for a homelab or workshop. The metal frame carries the equipment. Removable panels, doors and fan carriers let you change how the rack opens and breathes.

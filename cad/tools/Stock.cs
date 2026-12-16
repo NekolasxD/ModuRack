@@ -458,6 +458,8 @@ partial class Rack
         if(mode.StartsWith("stock-blind")){BlindBeam(mode);return;}
         if(mode.StartsWith("stock-joints")){BlindCore(mode);return;}
         if(mode.StartsWith("stock-whole")||mode.StartsWith("stock-fit")){WholeCore(mode);return;}
+        if(mode=="stock-tooling"){Tooling();return;}
+        if(mode.StartsWith("stock-cases")){CaseFit(mode);return;}
         if(mode=="stock-full") {
             Disk("stock/MR-1415-SHIM20",10,5,.20);
             Disk("stock/MR-1415-SHIM25",10,5,.25);

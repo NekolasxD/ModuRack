@@ -61,3 +61,7 @@ Targets lack physical evidence. Define limits, instrumentation, calibration, saf
 ## Additional work
 
 [ENG-08 · Licensing](https://github.com/NekolasxD/RATRACK/issues/11) · [ENG-09 · Generator reproduction](https://github.com/NekolasxD/RATRACK/issues/12)
+
+## P3 | Deep variant
+
+Keep the first structural core at 600 wide x 580 deep x 800 high without feet. Study a separate Deep configuration for long chassis after the first fit trial. The 635 body plus a 90 service allowance needs at least 725 behind the front plane. Check rear connections, mounting ranges including 580 minimum for the 26 inch candidate, support length, cabling, extraction and tipping. Select a depth only after these checks.

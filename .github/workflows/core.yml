@@ -26,3 +26,5 @@ jobs:
       - run: python cad/tools/check_blind.py
       - run: python cad/tools/check_cases.py
       - run: git diff --exit-code -- cad/preparation/case-fit.csv
+      - run: python cad/tools/print_guides.py
+      - run: python cad/tools/check_ears.py

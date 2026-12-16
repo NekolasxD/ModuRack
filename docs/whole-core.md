@@ -4,6 +4,10 @@
 
 ![MR-1423 frame from STEP](views/whole-core.png)
 
+The confirmed prototype is 600 x 580 x 800 mm (W x D x H without feet). [Deep is a separate backlog item](ENGINEERING_ISSUES.md#p3--deep-variant).
+
+[Printable end-stop guides](drill-guides.md) | [Ear and slide checks](rack-ears.md)
+
 ## Fabrication rule
 
 Use whole millimetres for new cut lengths, layout marks and freely selectable dimensions across the project. Preserve standard pitch, actual hardware sizes, threads, fit tolerances and calculated clearances. Round only after reserving the required space. Historical studies retain their original dimensions and results. Select MR-1423 for the first physical core. The previous MR-1422 cut plan is superseded.

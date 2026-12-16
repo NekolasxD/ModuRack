@@ -95,7 +95,7 @@ def view(name,solids):
         elif h==714.4:col=silver
         elif w==120 and l==25:col=dark
         elif max(w,l,h)<40:col=silver
-        if name in ('bare-core','blind-core','whole-core','commercial-fit') and h==714.4:col=red
+        if name in ('bare-core','blind-core','whole-core','commercial-fit','rack-ears') and h==714.4:col=red
         if name=='stock-core' and (w,l,h)==(40,500,40) and z>100:col=red
         if name=='stock-core' and (w,l,h)==(40,40,40):col,op=silver,.45
         if name=='prototype':
@@ -113,6 +113,8 @@ def view(name,solids):
             elif intake:off=(0,-230,0)
             elif w==430 or w==482.6 or w==12 and l==40 or w==120 and l==65:off=(0,-160,0)
         if name=='air' and (side or w==3 and l==580):continue
+        if name=='drill-guides':col=red if not scene.GetActors().GetNumberOfItems() else '#405571'
+        if name=='rack-ears' and w==479.6:col='#59798c'
         actor(poly,col,op,off,name=='air')
     if name=='air':
         for args in [( -35,140,130,140),(53,-36,53,102),(115,206,113,470),(113,529,317,529)]:
@@ -129,7 +131,8 @@ def view(name,solids):
     center=(0,370,425)
     direction=(.85,-1.65,.67)
     scale=630
-    if name in ('bare-core','blind-core','whole-core','commercial-fit'):center,direction,scale=(0,390,420),(1.4,-1.7,.78),610
+    if name=='drill-guides':center,direction,scale=(0,0,10),(.48,-1.5,1.55),64
+    if name in ('bare-core','blind-core','whole-core','commercial-fit','rack-ears'):center,direction,scale=(0,390,420),(1.4,-1.7,.78),610
     if name=='prototype':center,direction,scale=(0,390,430),(1.4,-1.7,.85),610
     if name=='stock-core':center,direction,scale=(0,390,445.6),(1.4,-1.7,.85),575
     if name=='fixture':center,direction,scale=(0,215,95),(.7,-1.7,.83),330
@@ -175,3 +178,20 @@ with open('cad/preparation/cases.csv') as table:
         obj=BRepPrimAPI_MakeBox(gp_Pnt(-w/2,160,bottom),w,d,h).Shape()
         rounded.append((box(obj),mesh(obj)))
 view('commercial-fit',rounded)
+
+def print_guides():
+    guides=[]
+    for n,dx in [('1425',-30),('1426',30)]:
+        shape,=read(n)
+        poly=mesh(shape)
+        points=poly.GetPoints()
+        for i in range(points.GetNumberOfPoints()):
+            x,y,z=points.GetPoint(i)
+            points.SetPoint(i,y+dx,z-25,x)
+        points.Modified()
+        guides.append((box(shape),poly))
+    view('drill-guides',guides)
+    view('rack-ears',[(box(s),mesh(s)) for s in read('1429')])
+
+
+print_guides()
