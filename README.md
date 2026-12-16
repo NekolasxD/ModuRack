@@ -1,4 +1,4 @@
-![RATRACK wordmark, rat emblem and schematic front view of MR-0006](docs/ratrack-banner.png)
+![RATRACK wordmark, rat emblem and MR-0006 mounted rack rendered from STEP](docs/ratrack-banner.png)
 
 [**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [SolidWorks assemblies](cad/assemblies/README.md) · [4U test fixture](cad/exports/step/RATRACK-MR-2300-FIXTURE.step) · [Parts list](cad/preparation/MOUNTED.md) · [Documentation](docs/index.md)
 
@@ -9,7 +9,7 @@
 
 RATRACK is a modular 19-inch equipment rack for a homelab or workshop. The metal frame carries the equipment. Removable panels, doors and fan carriers let you change how the rack opens and breathes.
 
-![MR-0006 mounted rack rendered from STEP with the upper platform, transparent doors and front intake study](docs/views/assembled.png)
+[View the full-resolution MR-0006 render](docs/views/assembled.png)
 
 ## Why RATRACK?
 
