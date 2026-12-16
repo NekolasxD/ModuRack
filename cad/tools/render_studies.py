@@ -95,6 +95,7 @@ def view(name,solids):
         elif h==714.4:col=silver
         elif w==120 and l==25:col=dark
         elif max(w,l,h)<40:col=silver
+        if name=='bare-core' and h==714.4:col=red
         if name=='stock-core' and (w,l,h)==(40,500,40) and z>100:col=red
         if name=='stock-core' and (w,l,h)==(40,40,40):col,op=silver,.45
         if name=='prototype':
@@ -126,6 +127,7 @@ def view(name,solids):
     center=(0,370,425)
     direction=(.85,-1.65,.67)
     scale=630
+    if name=='bare-core':center,direction,scale=(0,390,420),(1.4,-1.7,.78),610
     if name=='prototype':center,direction,scale=(0,390,430),(1.4,-1.7,.85),610
     if name=='stock-core':center,direction,scale=(0,390,445.6),(1.4,-1.7,.85),575
     if name=='fixture':center,direction,scale=(0,215,95),(.7,-1.7,.83),330
@@ -157,3 +159,4 @@ reader=STEPControl_Reader()
 reader.ReadFile('cad/exports/step/RATRACK-MR-1413-STOCK.step')
 if not reader.TransferRoots(): raise ValueError('Missing prototype export')
 view('prototype',[(box(s),mesh(s)) for s in items(reader.OneShape(),TopAbs_SOLID)])
+view('bare-core',[(box(x),mesh(x)) for x in read('1415')])
