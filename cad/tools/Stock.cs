@@ -97,9 +97,200 @@ partial class Rack
         Disk(R+"SPACER",15,4.5,15.45);
         Begin(); Rect(-7,-7,14,14); O(0,0,4.2); End(R+"NUT",5);
     }
+    const string single="stock/MR-1414-R0863";
+    static void RailPattern(bool face)
+    {
+        d.ClearSelection2(true);
+        if(!d.Extension.SelectByRay(.1,face?-.010:.02,face?-.02:.012,0,face?0:-1,face?1:0,.0001,2,false,0,0))
+            throw new Exception("Cannot find rail flange");
+        sk=d.SketchManager;
+        sk.InsertSketch(true);
+        sk.AddToDB=true;
+        var mu=(MathUtility)sw.GetMathUtility();
+        var trans=sk.ActiveSketch.ModelToSketchTransform;
+        for(int i=0;i<16;i++)
+            foreach(double off in face?new[]{7.95,23.825,39.7}:new[]{23.83})
+            {
+                double[] p={(off+44.45*i)/1000,face?-.012:0,face?0:.0165};
+                var q=(double[])((MathPoint)mu.CreatePoint(p)).MultiplyTransform(trans).ArrayData;
+                if(face) Rect(q[0]*1000-4.75,q[1]*1000-4.75,9.5,9.5);
+                else O(q[0]*1000,q[1]*1000,5);
+            }
+        Seal(face?"SK_CAGE":"SK_SIDE");
+        var hole=d.FeatureManager.FeatureCut4(true,false,false,0,0,.003,0,false,false,false,false,0,0,false,false,false,false,false,true,true,false,false,false,0,0,false,false);
+        if(hole==null) throw new Exception("Rail cut");
+        hole.Name=face?"CAGE_48":"FACTORY_16";
+    }
+    static void CommercialRail()
+    {
+        Begin();
+        double[] a={0,0,-2,-2,-19,-19,0},b={0,32.5,32.5,2,2,0,0};
+        for(int i=1;i<a.Length;i++) L(a[i-1],b[i-1],a[i],b[i]);
+        Extrude(714.4,"ANGLE");
+        RailPattern(true);
+        RailPattern(false);
+        var eq=d.GetEquationMgr();
+        foreach(string rule in new[]{"\"UnitPitch\"=44.45mm","\"RailUnits\"=16","\"EndAllowance\"=1.6mm",
+            "\"RailLength\"=\"UnitPitch\"*\"RailUnits\"+2*\"EndAllowance\"","\"D1@ANGLE\"=\"RailLength\""})
+            if(eq.Add2(-1,rule,true)<0) throw new Exception(rule);
+        eq.EvaluateAll();
+        var cp=d.Extension.get_CustomPropertyManager("");
+        cp.Add3("Manufacturer",30,"Penn Elcom",1);
+        cp.Add3("PartNumber",30,"R0863/2MM-16",1);
+        cp.Add3("Classification",30,"Purchased steel rail - RATRACK reconstruction, bend radius unknown",1);
+        if(((object[])((PartDoc)d).GetBodies2(0,false)).Length!=1) throw new Exception("Expected one solid");
+        d.ShowNamedView2("",7);
+        Save(single+".SLDPRT");
+        Save("exports/step/RATRACK-MR-1414-R0863.step");
+    }
+
+    const string prototype="assemblies/RATRACK-MR-1415-CORE";
+    static void PhysicalCore(bool verify)
+    {
+        Open(tm); var f=Open(tf);var a=Open(target);
+        CheckCoreSize(f,a,600,580,12);
+        if(verify) { Audit(Open(prototype+".SLDASM"),152);return; }
+        var source=Open(trial+".SLDASM");
+        Open(single+".SLDPRT");
+        New(true);
+        foreach(Component2 c in (object[])((AssemblyDoc)source).GetComponents(true))
+        {
+            if(c.IsSuppressed())continue;
+            string file=c.GetPathName();
+            if(!file.StartsWith(root,StringComparison.OrdinalIgnoreCase)) throw new Exception("External file");
+            var pose=(double[])c.Transform2.ArrayData;
+            string name=Path.GetFileNameWithoutExtension(file);
+            if(name=="MR-1412-FACE"||name=="MR-1412-RETURN"||name=="MR-1412-SPACER")continue;
+            if(name.EndsWith("-TOP")||name.EndsWith("-M8-HEAD")||name.EndsWith("-M8-SHANK")||
+                ((name.EndsWith("-M8-NUT")||name.EndsWith("-WASHER"))&&pose[11]>.8))continue;
+            Insert(file.Substring(root.Length),pose,true);
+        }
+        foreach(int sign in new[]{-1,1})
+            foreach(int direction in new[]{-1,1})
+            {
+                double hand=sign*direction;
+                double y=direction==1?.18:.612;
+                Insert(single+".SLDPRT",new double[]{0,0,hand,sign,0,0,0,direction,0,
+                    sign*.24455,y,hand>0?.0884:.8028,1,0,0,0},true);
+                double sy=direction==1?196.5:595.5;
+                foreach(double z in new[]{156.68,423.38,734.53})
+                {
+                    Put("stock/MR-1415-SHIM20",sign>0?244.55:-244.75,sy,z);
+                    Put("stock/MR-1415-SHIM25",sign>0?244.75:-245,sy,z);
+                    Put("stock/MR-1415-SLEEVE",sign>0?245:-260,sy,z);
+                }
+            }
+        Audit(d,152);
+        d.ShowNamedView2("",7);
+        Save(prototype+".SLDASM");
+        Save("exports/step/RATRACK-MR-1415-CORE.step");
+    }
+
+    // Construction edges only. No mass, BOM item or invented bracket solids.
+    static void Zone(double x,double y,double z,double w,double length,double height)
+    {
+        double[] a={x,y,z}, span={w,length,height};
+        for(int i=0;i<8;i++)
+            for(int j=0;j<3;j++)
+            {
+                if((i&(1<<j))!=0) continue;
+                var p=(double[])a.Clone();
+                for(int k=0;k<3;k++) if((i&(1<<k))!=0) p[k]+=span[k];
+                var q=(double[])p.Clone();q[j]+=span[j];
+                var line=(SketchSegment)sk.CreateLine(p[0]/1000,p[1]/1000,p[2]/1000,q[0]/1000,q[1]/1000,q[2]/1000);
+                if(line==null) throw new Exception("Reference edge");
+                line.ConstructionGeometry=true;
+            }
+    }
+    static Feature Layout(string name, Action draw)
+    {
+        d.ClearSelection2(true);
+        sk=d.SketchManager;
+        sk.Insert3DSketch(true);
+        sk.AddToDB=true;
+        draw();
+        sk.AddToDB=false;
+        sk.Insert3DSketch(true);
+        var feature=(Feature)d.FeatureByPositionReverse(0);
+        feature.Name=name;
+        return feature;
+    }
+    const string slideAsm="assemblies/RATRACK-MR-1416-SLIDE";
+    static void SlideStudy()
+    {
+        Open(tm);Open(tf);Open(target);
+        var source=Open(prototype+".SLDASM");
+        New(true);
+        int nf=0,nr=0;
+        foreach(Component2 c in (object[])((AssemblyDoc)source).GetComponents(true))
+        {
+            if(c.IsSuppressed())continue;
+            string file=c.GetPathName();
+            if(!file.StartsWith(root,StringComparison.OrdinalIgnoreCase))throw new Exception("External dependency");
+            double[] pose=(double[])c.Transform2.ArrayData;
+            double[] b=(double[])c.GetBox(false,false);
+            if(b[1]>=.17999 && b[4]<=.21251){pose[10]-=.020;nf++;}
+            if(b[1]>=.57949 && b[4]<=.61201){pose[10]+=.010;nr++;}
+            Insert(file.Substring(root.Length),pose,true);
+        }
+        if(nf!=44||nr!=44)throw new Exception("Banks "+nf+" "+nr);
+        Audit(d,152);
+        Layout("BAY_480_AND_SLOT_ALLOWANCES",delegate{
+            Zone(-240,192.5,90,480,397,711.2);
+            foreach(double x in new[]{-260,240}) Zone(x,192.5,90,20,397,711.2);
+        });
+        Layout("FRONT_REAR_PLANES_AND_CLEAR_OPENING",delegate{
+            foreach(double y in new[]{160,620}){
+                Zone(-225.55,y,90,451.1,2,711.2);
+                foreach(double x in new[]{-232.55,232.55})
+                    ((SketchSegment)sk.CreateLine(x/1000,y/1000,.09,x/1000,y/1000,.8012)).ConstructionGeometry=true;
+            }
+        });
+        Layout("PROPOSED_CLOSED_BOUNDARY_AND_SERVICE",delegate{
+            Zone(-300,0,50,600,750,791.2);
+            Zone(-240,-335,90,480,495,711.2);
+            Zone(-240,660,90,480,90,711.2);
+        });
+        Layout("IPC20_OUTER_13_AND_BRACKET_HEIGHT_49",delegate{
+            foreach(double x in new[]{-228,215}) {
+                Zone(x,160,334.2,13,500,45);
+                Zone(x,160,332.2,13,500,49);
+            }
+        });
+        var positions=new[]{0,217,440,495};
+        var feats=positions.Select(t=>Layout("CHASSIS_TRAVEL_"+t,delegate{
+            Zone(-215,160-t,312.25,430,500,88);
+            Zone(-241.3,158-t,312.25,482.6,2,88);
+        })).ToArray();
+        for(int i=0;i<positions.Length;i++)
+        {
+            string label="TRAVEL-"+positions[i];
+            d.AddConfiguration3(label,"","",0);
+            if(!d.ShowConfiguration2(label)&&d.ConfigurationManager.ActiveConfiguration.Name!=label)
+                throw new Exception(label);
+            for(int j=0;j<feats.Length;j++)
+                feats[j].SetSuppression2(i==j?1:0,1,null);
+            if(!d.ForceRebuild3(false))throw new Exception(label);
+        }
+        d.ShowConfiguration2("TRAVEL-0");
+        d.ShowNamedView2("",7);
+        Save(slideAsm+".SLDASM");
+        Save("exports/step/RATRACK-MR-1416-SLIDE.step");
+    }
+
     static void Stock(string mode)
     {
 
+        if(mode=="stock-full") {
+            Disk("stock/MR-1415-SHIM20",10,5,.20);
+            Disk("stock/MR-1415-SHIM25",10,5,.25);
+            Disk("stock/MR-1415-SLEEVE",12,4.3,15);
+            PhysicalCore(false);return;
+        }
+        if(mode=="stock-coreonly"){PhysicalCore(false);return;}
+        if(mode=="stock-reopen"){PhysicalCore(true);return;}
+        if(mode=="stock-slide") { SlideStudy(); return; }
+        if(mode=="stock-rail") { CommercialRail(); return; }
         if(mode=="stock-penn-core") { PennCore(); return; }
         if(mode=="stock-penn-parts") { PennParts(); return; }
         if(mode!="stock-parts") { BuildStock(mode); return; }
