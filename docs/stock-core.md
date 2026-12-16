@@ -46,3 +46,7 @@ The inner profile faces sit at |X| = 580 / 2 − 40 = 250. The [MR-2203 return](
 ## [MR-0008 - Rear corner joints](../cad/exports/step/RATRACK-MR-0008-STOCK.step)
 
 Run `python cad/tools/stock_modules.py 0008` from the repository root. Replace the four MR-1311 plates and their hardware with four inside 40 mm angle envelopes, eight M8 x 16 screws and eight slot nuts. The H208WS40 is a candidate only. The model assumes 6 mm legs and omits ribs. Confirm the actual kit drawing, screw access and slip resistance. All 20 returned solids passed a static volume check against 228 surrounding solids at the default position. Do not assume equivalent stiffness. Retain the old configuration until racking tests pass.
+
+## [MR-0009 - Direct slot feet](../cad/exports/step/RATRACK-MR-0009-STOCK.step)
+
+Run `python cad/tools/stock_modules.py 0009`. Remove MR-9101 and MR-9102 together along with the prior levelers, skirts and plate hardware. Compare four [Ambis 6541.0010](https://shop.ambis.ch/products/6541-0010) D40 M8 x 40 feet with locknuts, four washers and four M8 slot nuts. The model interprets F as 17.5 mm pad height. Confirm against vendor CAD. At floor Z 2.5 the stem reaches Z 60, 1 mm beyond the nut. All 20 returned solids cleared 216 surrounding solids. A nominal 8 mm thread in an 8 mm slot leaves no tolerance allowance. Check passage, leveling travel, locknut seating, lip bearing, loads and stability before adopting. No adjustment range is certified.

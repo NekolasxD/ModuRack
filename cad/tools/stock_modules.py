@@ -63,3 +63,19 @@ if __name__ == '__main__':
     shell = source[74:110] + source[156:187] + source[247:]
     if sys.argv[1] == '0008':
         export('0008', list(rear()), core + shell + source[28:74])
+    if sys.argv[1] == '0009':
+        # The study floor moves to Z 2.5 so the stem reaches Z 60.
+        feet = []
+        for x in (-220, 220):
+            for y in (120, 660):
+                def ring(z, r, h):
+                    return cylinder((x,y,z), (0,0,1), r, h)
+                bore = ring(39, 4.1, 23)
+                feet.extend([ring(2.5, 20, 17.5), ring(20, 4, 40),
+                             cut(ring(41.9, 7.6, 6.5), bore),
+                             cut(ring(48.4, 8, 1.6), bore),
+                             cut(block(x-9,y-7,54,18,14,5), bore)])
+        top = [source[28], source[29]]
+        for k in (38,49,60,71):
+            top.extend(source[k:k+3])
+        export('0009', feet, core + shell + read('0008') + top)
