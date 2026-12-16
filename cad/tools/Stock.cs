@@ -166,7 +166,8 @@ partial class Rack
                         if(!pool.ContainsKey(facePath)) { pool[facePath]=Open(facePath); Activate(d); }
                         Insert(facePath,new double[]{0,1,0,-1,0,0,0,0,1,-.23255,y/1000,.0884,1,0,0,0},true);
                     }
-                    Put(R+"RETURN",sign>0?242.55:-244.55,front?y:y-30.5,88.4);
+                    if(front) Put(R+"RETURN",sign>0?242.55:-244.55,y,88.4);
+                    else Insert(R+"RETURN.SLDPRT",X(sign>0?.24455:-.24255,.612,.0884,-1),true);
                     double cy=front?y+16.5:y-14.5;
                     foreach(double z in stations)
                     {
