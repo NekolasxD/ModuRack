@@ -102,3 +102,9 @@ The earlier MR-0011 STEP remains the comparison before the foot correction. MR-0
 Only the 600 mm outer structural width is the accepted target. Height 16U and depth 580 are comparison assumptions. SolidWorks reports 149 active components, all 16 blind bolts constrained, no missing or external components and zero interference hits. The reimported STEP has 159 valid solids and 192 square openings. The linked frame is paired with generated fixed-position stock parts. This file excludes the enclosure and cooling system.
 
 The 13 mm offset and 26 mm shank are fit envelopes. Check the real fastener length, spacer stack, thread engagement, tool access and slip before ordering. Parts and dimensions here are preliminary. Do not load equipment based on the CAD result.
+
+## 600 mm spacer and fastener comparison
+
+[MR-1411 open-core STEP](../cad/exports/step/RATRACK-MR-1411-STOCK.step) replaces the 12 nominal 13 mm sleeves of MR-1410-16-600-580 with 12 each of the 3 and 10 mm lengths in the [AGBOX aluminium sleeve series](https://agbox.online/Distanzhuelsen/Aluminium/Distanzhuelse-15x65x10-Aluminium). Both have 15 mm outside and 6.5 mm inside diameters. Use the 10 mm sleeve on the profile side. The [M6 x 25 ISO 4762 example](https://shop.schreinersache.de/schrauben/zylinderschr-mi-6kt-iso-4762-129-m-6-x-252) replaces the nominal 26 mm shank. No strength class is released.
+
+Nominal axial stack from the head seat is 2 mm return + 3 + 10 mm sleeves + 4 mm lip + 5 mm nut = 24 mm. This leaves 1 mm nominal projection. Check tolerances, thread runout, bearing across the slot, screw bottoming, rotation and slip under eccentric load. The [generator](../cad/tools/stock_spacers.py) checks for exactly 12 replaced stacks, 171 valid solids after reimport and no volumetric overlap. This follow-up STEP is independent of the earlier native snapshots.
