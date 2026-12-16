@@ -94,3 +94,27 @@ if __name__ == '__main__':
                 parts.extend([cut(block(x-9,y-7,832.2,18,14,5),bore),
                               disc(830.6,4,35), disc(865.6,6.5,5)])
         export('0010', [panel]+parts, core + shell + read('0008') + read('0009') + [source[28]])
+    if sys.argv[1] == '0011':
+        # 61535B16 outer dimensions. The hole datums below are rack requirements.
+        from stock_core import build
+        from OCP.BRepAlgoAPI import BRepAlgoAPI_Fuse
+        surroundings = shell + [source[28]] + read('0008') + read('0009') + read('0010')
+        for front, rear_y in ((180,570),(220,570),(220,610),(180,610)):
+            frame = build(source,front,rear_y)
+            rails = []
+            for side in (-1,1):
+                for y, back in ((front,False),(rear_y,True)):
+                    start = y-28 if back else y
+                    # Trim the patterned face to the nominal 20 mm overall section.
+                    face = frame[(34 if back else 30) + int(side<0)]
+                    face = cut(face,block(-227,y-1,80,454,4,730))
+                    for z in (80,800.6):
+                        face = cut(face,block(-260,y-1,z,520,4,10.6))
+                    flange = block(245 if side>0 else -247,start,90.6,2,30,710)
+                    for z in (150,445.6,741.2):
+                        flange = cut(flange,cylinder((side*244,start+15,z),(side,0,0),3.3,4))
+                    rails.append(BRepAlgoAPI_Fuse(face,flange).Shape())
+            parts = frame[:28] + rails + frame[36:] + surroundings
+            check(parts, [])
+            print(front,rear_y,'clear')
+        export('0011', parts, [])

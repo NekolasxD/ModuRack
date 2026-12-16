@@ -37,3 +37,7 @@ MR-5302, MR-5303 and MR-5304 are [rectangular placeholders](study/), each with t
 - [DXF](dxf/) includes earlier panel outlines. MR-4002, MR-4003 and MR-7001 predate the mounting holes in MR-0006.
 
 Check the [validation record](../../docs/CAD_EXECUTION.md) before using any geometry. These files are for engineering review.
+
+### Stock hardware studies
+
+[MR-0011 integrated STEP](step/RATRACK-MR-0011-STOCK.step) combines the [MR-0007 core](step/RATRACK-MR-0007-STOCK.step), [rear angles](step/RATRACK-MR-0008-STOCK.step), [feet](step/RATRACK-MR-0009-STOCK.step) and [plywood platform](step/RATRACK-MR-0010-STOCK.step). Read the [fit checks and open rail assumptions](../../docs/stock-core.md) before use. These are comparison models only.

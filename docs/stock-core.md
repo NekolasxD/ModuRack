@@ -54,3 +54,11 @@ Run `python cad/tools/stock_modules.py 0009`. Remove MR-9101 and MR-9102 togethe
 ## [MR-0010 - Plywood top](../cad/exports/step/RATRACK-MR-0010-STOCK.step)
 
 Run `python cad/tools/stock_modules.py 0010`. Substitute a 580 x 580 x 18 mm plywood panel for MR-7101. Drill four 9 mm holes at 70 and 510 mm from the left edge and 20 and 560 mm from the front. Substitute three 16 x 8.4 x 1.6 mm flat washers at each MR-7102 location, one under each head, four M8 x 35 low-head bolts and four slot nuts. Heads and shafts are separate solids. The 29 returned solids cleared 223 others. Underside Z 846 leaves 1.8 mm above the roof. Head tops reach Z 870.6. Verify wood compression, washer seating over slots, bolt engagement, load spreading and deflection before use.
+
+## [MR-0011 - Integrated stock hardware study](../cad/exports/step/RATRACK-MR-0011-STOCK.step)
+
+Run `python cad/tools/stock_modules.py 0011` after 0008, 0009 and 0010. This separate STEP variant combines all three modules with the revised core, MR-0006 enclosure and accessory mounts. The native reference stays unchanged. All 248 solids were checked pairwise at Y 180/570, 220/570, 220/610 and 180/610 using the MR-0007 overlap threshold. No hits. The last pose was exported, reimported, validated and checked again.
+
+**Rail selection remains open.** The [61535B16 product data](https://www.adamhall.com/shop/de/rack-rail-16-black-61535b16) give 20 x 710 x 30 mm, 2 mm material and 9.5 mm squares. Only the envelope is vendor-based. The 48 square positions per rail are interface targets. The three 6.6 mm side holes per return are required locations, not confirmed factory holes. The model omits bend radii. Do not drill or order from this file.
+
+At outer X +/-247 the 454 mm opening leaves 0.8 mm between each inner face edge and the square holes. End ligaments are only 1 mm. Verify the actual offsets, bend, cage retention and side holes against [drawing D000987](https://portal.adamhall.com/en/customer-support/product-service/4049521103926) or a sample. If they differ, adjust support heights and spacers or reject the candidate. Keep 465.1 mm between hole axes. Neither the rail nor any structural substitution is released for service.
