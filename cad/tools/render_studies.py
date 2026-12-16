@@ -95,6 +95,8 @@ def view(name,solids):
         elif h==714.4:col=silver
         elif w==120 and l==25:col=dark
         elif max(w,l,h)<40:col=silver
+        if name=='stock-core' and (w,l,h)==(40,500,40) and z>100:col=red
+        if name=='stock-core' and (w,l,h)==(40,40,40):col,op=silver,.45
         if name=='exploded':
             if side:off=(320 if x>0 else -320,0,0)
             elif leaf:off=(0,-340,0)
@@ -119,6 +121,7 @@ def view(name,solids):
     center=(0,370,425)
     direction=(.85,-1.65,.67)
     scale=630
+    if name=='stock-core':center,direction,scale=(0,390,445.6),(1.4,-1.7,.85),575
     if name=='fixture':center,direction,scale=(0,215,95),(.7,-1.7,.83),330
     if name=='open':center,scale=(0,246,425),675
     if name=='exploded':center,scale=(0,350,510),900
@@ -140,6 +143,6 @@ def view(name,solids):
     writer.Write()
     window.Finalize()
     print(name,flush=True)
-for n,views in [('0006',['assembled','interior','exploded','air']),('0004',['open']),('1300',['frame','joint']),('2300',['fixture'])]:
+for n,views in [('0007',['stock-core']),('0006',['assembled','interior','exploded','air']),('0004',['open']),('1300',['frame','joint']),('2300',['fixture'])]:
     solids=[(box(s),mesh(s)) for s in read(n)]
     for name in views:view(name,solids)

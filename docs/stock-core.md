@@ -1,0 +1,44 @@
+# Stock frame and adjustable rails
+
+Preliminary 16U comparison, 2026-12-16. The published MR-0006 still uses steel webs. Do not order or drill from these nominal dimensions.
+
+## MR-0007 rail support study
+
+[Download the core STEP](../cad/exports/step/RATRACK-MR-0007-STOCK.step) · [Generator](../cad/tools/stock_core.py)
+
+![Six horizontal supports in red and translucent angle keep-outs](views/stock-core.png)
+
+The six 500 mm members reuse the MR-0006 side section at Z 150, 445.6 and 741.2. Each of the twelve rail joints uses the existing M6 × 16 screw envelope, a nominal Ø18 × 3 spacer with a 6.4 bore and a 14 × 14 × 5 sliding nut envelope. The twelve translucent 40 mm cubes reserve space for end angles. Their fasteners and ribs are unmodelled. The exported subassembly excludes the surrounding rack and rear bracing.
+
+Run python cad/tools/stock_core.py from the repository root with the check_step.py dependencies. The source index map is specific to the 272-solid MR-0006 STEP. Of these, 28 frame solids remain in the core, 70 rail and web components are replaced as a group, and 174 surrounding solids including rear braces are retained for collision checks only.
+
+At front/rear Y 180/610, 180/570, 220/610 and 220/570 the 90 core solids showed no positive-volume intersections above 0.0001 mm³ internally or against the 174 surrounding solids. The default 180/610 export also passed after reimport. This is a discrete check. The new core still needs actual rail and connector models, a tool access check and structural tests. No load rating follows from the geometry.
+
+## Reference geometry for catalog comparison
+
+All dimensions in mm. Use one compatible 40 × 40 I-type slot 8 system throughout the core. The first three rows reproduce the [base BOM](../cad/preparation/braced-bom.csv). The last row replaces both MR-2003 webs in this proposal.
+
+| Member | Qty | Length each | End work for the current blind joints |
+|---|---:|---:|---|
+| Transverse beam | 4 | 580 | Two perpendicular tool axes at each end, 20 from end, centred across face |
+| Depth member | 4 | 500 | M8 both ends |
+| Post | 4 | 711.2 | M8 both ends |
+| Sliding rail support | 6 | 500 | Square cuts only with angle sets |
+
+Total 10.1648 m before kerf. The existing core needs 16 factory access holes and 16 tapped ends for a direct match. Confirm fractional cut lengths, squareness, usable thread depth, tool diameter and entry faces on a section sample. The [blind joint study](../cad/01_core/LINKED-CORE.md) uses 21 mm nominal engagement. Keep the inner bearing lips intact. A DIY drawing needs depth stops and face labels before release.
+
+## Stock parts only
+
+No matching pre-drilled frame kit verified yet. Look for an existing kit or fixed-length catalog parts supplied ready to assemble. Prefer ready-made sets for all profile sizes. Allow DIY drilling and optional supplier machining if needed. If only plain stock lengths are available, evaluate no-drill connectors and repeat the rail fit check before changing the frame. DIY drilling remains optional.
+
+- [H208WS40 angle set](https://www.myaluprofil.de/Winkelsatz-40x40-ZN-Nut-8-I-Typ.html) connects two profiles without machining. Allow 12 sets for the six new supports, one per end. At the listed €3.35 including German VAT this is €40.20 before shipping. Compare the same set for rear reinforcement separately. Verify stiffness before removing MR-1311.
+
+## Rail interface decision
+
+Place three supports per side between the posts, Y 140–640. The 580 deep core loses 40 at each end. Mount the end angles on the upper or lower faces to leave the inward slots clear.
+
+The inner profile faces sit at |X| = 580 / 2 − 40 = 250. The [MR-2203 return](rail-packaging.md) reaches 247, leaving just 3 mm per side. A conventional 40 mm angle cannot fit inside that gap. First test a side-fastened rail with a stock spacer, screw and sliding slot nut at each support (12 locations). Derive spacer thickness from the actual rail. Do not pull the rails outward to close the gap. That would increase the hole span from 465.1 to 471.1.
+
+1. Obtain the side-hole pattern and section of [Adam Hall 61535B16](https://www.adamhall.com/shop/de/rack-rail-16-black-61535b16). Reject a direct mount if it requires drilling the rail. Select support heights from existing holes and check cage nut and driver access.
+2. Check both ends of travel at front Y 180/220 and rear Y 570/610. At Y 610 only 30 mm remain to the post. Check the actual fastener centre, nut length and end hardware. The study retains the 451 mm opening and 465.1 mm hole span. Recheck both with vendor geometry.
+3. Compare frame drift and twist with and without stock metal bracing before removing the webs. Exclude printed corners and enclosure panels from the baseline test.

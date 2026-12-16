@@ -4,12 +4,14 @@ Use [GitHub Issues](https://github.com/NekolasxD/RATRACK/issues) for assignments
 
 ## P0 design priority — Eliminate custom metal parts
 
+See the [first sourcing and rail fit study](stock-core.md) for the preliminary cut list and alternative to the slotted webs.
+
 Start with the [MR-0006 parts](../cad/preparation/MOUNTED.md) and [base BOM](../cad/preparation/braced-bom.csv). These are open design tasks. Cut-to-size enclosure panels remain acceptable.
 
-- [ ] Replace the two slotted webs (MR-2003) with horizontal extrusions and sliding stock metal brackets. Select catalog 19-inch rails and check mounting width, depth adjustment and slide clearance.
+- [ ] Replace the two slotted webs (MR-2003) with horizontal extrusions and adjustable catalog hardware. Select catalog 19-inch rails and check mounting width, depth adjustment and slide clearance.
 - [ ] Replace rear gussets (MR-1311) with stock bracing. Verify frame stiffness without relying on printed corners or enclosure panels (ENG-01/07).
 - [ ] Source stock leveling foot mounts and threaded adapters (MR-9101/9102), spacers and accessory mounts. Replace the custom metal platform (MR-7101) and verify its load path.
-- [ ] **Find a ready-to-assemble stock frame kit.** Prioritize existing kits with fixed lengths and factory drilling and tapping under a catalog number. Also check individual ready-made profiles. Exclude custom cuts, machining services and made-to-drawing sets. Adapt the frame to available parts while preserving the rack interface. Verify dimensions, hole patterns, tolerances and connector fit. Record SKUs, links and prices. Keep DIY drilling optional.
+- [ ] **Find a ready-to-assemble stock frame kit.** Prioritize existing kits with fixed lengths and factory drilling and tapping under a catalog number. Also check individual ready-made profiles. Prefer standard lengths across all profile sizes. Allow DIY preparation or optional machining if no kit fits. Adapt the frame to available parts while preserving the rack interface. Verify dimensions, hole patterns, tolerances and connector fit. Record SKUs, links and prices. Keep DIY drilling optional.
 - [ ] Audit the revised BOM for remaining custom metalwork and document verified purchase options before closing this priority.
 
 ## [ENG-01](https://github.com/NekolasxD/RATRACK/issues/4) — Structural bracing
