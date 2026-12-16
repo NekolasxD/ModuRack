@@ -327,10 +327,55 @@ partial class Rack
         Save("exports/step/"+model+".step");
     }
 
+    // Side-view datums only. The physical bracket offset is unknown.
+    static void IpcLayout(bool verify)
+    {
+        const string model="assemblies/RATRACK-MR-1418-IPC20.SLDASM";
+        Open(tm);Open(tf);Open(target);
+        d=Open(verify?model:"assemblies/RATRACK-MR-1417-COMPACT.SLDASM");
+        string[] labels={"IPC20_OUTER_SLOT_CENTRE_PATHS","IPC20_INNER_PRINTED_AXES","IPC20_SECTION_BOUND"};
+        if(!verify){
+            const double front=160, z=90+6*44.45;
+            Layout(labels[0],delegate{
+                // Centre paths between the semicircular ends of the 30 x 5 slots.
+                foreach(double x in new[]{-228,228})
+                    foreach(double start in new[]{18.5,58.5,98.5,138.5,255.7,295.7,335.7,378,418,458}){
+                        var line=(SketchSegment)sk.CreateLine(x/1000,(front+start+2.5)/1000,z/1000,
+                            x/1000,(front+start+27.5)/1000,z/1000);
+                        if(line==null)throw new Exception("IPC20 slot");
+                        line.ConstructionGeometry=true;
+                    }
+            });
+            Layout(labels[1],delegate{
+                foreach(double sign in new[]{-1,1})
+                    foreach(double axis in new[]{80,144,175,401,465}){
+                        var line=(SketchSegment)sk.CreateLine(sign*.215,(front+axis)/1000,z/1000,
+                            sign*.228,(front+axis)/1000,z/1000);
+                        if(line==null)throw new Exception("IPC20 axis");
+                        line.ConstructionGeometry=true;
+                    }
+            });
+            Layout(labels[2],delegate{
+                foreach(double x in new[]{-228,215})Zone(x,front,z-22.5,13,500,45);
+            });
+            Save(model);
+        }
+        int[] counts={20,10,24};
+        for(int i=0;i<labels.Length;i++){
+            Feature f=((AssemblyDoc)d).FeatureByName(labels[i]);
+            var lines=(object[])((Sketch)f.GetSpecificFeature2()).GetSketchSegments();
+            if(lines.Length!=counts[i] || lines.Cast<SketchSegment>().Any(l=>!l.ConstructionGeometry))
+                throw new Exception(labels[i]);
+            Console.WriteLine(labels[i]+" "+lines.Length);
+        }
+        Audit(d,152);
+    }
+
     static void Stock(string mode)
     {
 
         if(mode=="stock-compact" || mode=="stock-compact-check"){CompactRear(mode=="stock-compact-check");return;}
+        if(mode=="stock-ipc" || mode=="stock-ipc-check"){IpcLayout(mode=="stock-ipc-check");return;}
         if(mode=="stock-full") {
             Disk("stock/MR-1415-SHIM20",10,5,.20);
             Disk("stock/MR-1415-SHIM25",10,5,.25);

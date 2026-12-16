@@ -19,6 +19,31 @@ The [20 inch drawing](https://www.inter-tech.de/files/images/ipc/88887204/T-Tele
 
 MR-1416 uses construction geometry at 0, 217, 440 and 495 travel. The physical STEP represents only the core. At 430 body plus two 10 gaps, 450 nominal leaves 1.1 at entry. The 452 screening budget exceeds entry by 0.9. A 13 section each side gives 458 with allowance. If members detach, check just the moving stack at entry. Do not add free play to achieve the screening budget. Obtain bracket offsets, chassis fixing map, release sequence, stops, cage clip envelope and retention details before building a moving assembly. Check the full cable loop, adjacent ears and future door sweep. No verified 3D kit was available for these studies.
 
+### MR-1418 | IPC 20 bracket measurement guide
+
+The independent native study uses the [MR-1417 frame](full-core.md#mr-1417--rear-clearance-alternative) and the [88887204 technical drawing](https://www.inter-tech.de/files/images/ipc/88887204/T-Teleskopschienen_20_Zoll_10mm.pdf). The physical solids are unchanged. Run stock-ipc followed by stock-ipc-check. On reopening, verify 20 slot paths, ten transverse axes and 24 construction edges. STEP has no extra slide parts. SolidWorks interference checks ignore these sketches.
+
+Use the left edge of the outer member in the drawing as local zero. Under the trial alignment this is Y160. The ten 30 x 5 slot starts are 18.5, 58.5, 98.5, 138.5, 255.7, 295.7, 335.7, 378, 418 and 458. The first straight centre path runs from 21 to 46. The final two run from 420.5 to 445.5 and 460.5 to 485.5. At 460 separation the penultimate path accepts a bolt centre 14.5 to 39.5 forward of the rear plane under this alignment. These are geometric datums. Actual offsets depend on bracket orientation, bolt size, paired hole pitch and washer clearance.
+
+For the other view, record printed axis locations 80, 144, 175, 401 and 465 from the illustrated left end, using the 64 intervals and 35 rear offset. Confirm the end datum and orientation with the supplier before matching chassis holes. Do not drill from this diagram.
+
+**Conditional interference.** A constant 500 x 45 section from Y160 to 660 crosses both faces. With a 430 body, the [STEP intersection results](../cad/preparation/slide-sections.csv) show these per-side margins at each plane.
+
+|Assumed section|Edge margin|Result|
+|---|---|---|
+|10|+0.55|Nominal passage only|
+|11.6|-1.05|Envelope intersects the flange|
+|13|-2.45|Envelope intersects the flange|
+
+The full 13 section could occupy the bay behind the faces. It cannot run uninterrupted through either face alongside a centred 430 body. A member located entirely between the faces would have only 458 available from Y162 to Y620. Confirm which sections actually cross the planes. The three thicknesses are separate hypotheses. Run `python cad/tools/check_ipc.py` for all 48 intersections.
+
+Before ordering, request the following for **88887204**. The installation guide filed under 88887129 does not establish this kit's assembly sequence.
+
+1. Dimensioned front and rear angle views including flange offset, slot centres, mounting side and adjustment at 460.
+2. Actual outer width and overlap at each mounting plane on a 430 body, including bolt heads, plus the required gap and tolerance per side.
+3. Chassis attachment datum, detachable-member width during insertion, release direction, stops and clearance with 2 mm square-hole rails and M6 clips.
+4. Rated load per pair at full horizontal extension and permitted chassis depth. Keep the purchasing hold until verified.
+
 ### Hammond and FANTEC
 
 [Hammond series](https://www.hammfg.com/dci/products/accessories/rslide) limits chassis width to 16.64 inches (422.656). All eight 425-450 probes are **Not compatible** with this width limit. The [16 drawing](https://www.hammfg.com/files/parts/pdf/RSLIDE16.pdf) indicates 418 extension. Resolve the difference to the series before using the stop location. The kits are sold in pairs with four brackets. Verify load conditions for the actual pair. Follow [BUL10089](https://www.hammfg.com/files/parts/bulletins/BUL10089.pdf) for separate chassis members and rack brackets, insertion and positive stops. Confirm 10-32 fixings independently of M6 cages. Manufacturer model downloads could not be verified. For FANTEC confirm the two bracketed members, chassis pattern, release and rating on a sample. No 3D fit established.
