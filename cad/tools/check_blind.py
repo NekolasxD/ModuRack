@@ -24,6 +24,25 @@ def main():
             foot = 230 if x>0 else -230
             require(extents[(foot-9,y-7,54.5,foot+9,y+7,59.5)]==1,'Foot nut')
     access('1422',60.5)
+    import csv
+    with open('cad/preparation/MR-1422.csv',newline='') as stream:
+        rows=list(csv.DictReader(stream))
+    plans={r['mark']:(int(r['qty']),float(r['length_mm'] or 0)) for r in rows}
+    require(len(plans)==len(rows),'Duplicate BOM mark')
+    cuts={k:plans[k] for k in ('Q','P','D','S')}
+    require(cuts==dict(Q=(4,600),P=(4,711.2),D=(4,500),S=(6,500)),'Workshop cut list')
+    sections=Counter()
+    for b,n in extents.items():
+        w,h,length=sorted(round(b[i+3]-b[i],3) for i in range(3))
+        if w==h==40 and length>400:
+            sections[length]+=n
+    expected=Counter()
+    for qty,length in cuts.values():
+        expected[length]+=qty
+    require(sections==expected,'Cut list vs STEP')
+    require(plans['blind screw']==(16,25),'Fasteners')
+    require(all(plans[k][0]==12 for k in ('sleeve','seat shim','thin shim','thick shim','rail nut','rail bolt')),'Rail sets')
+    require(abs(sum(plans[k][1] for k in ('sleeve','seat shim','thin shim','thick shim'))-15.45)<1e-6,'Seat stack')
 
 
 if __name__=='__main__':

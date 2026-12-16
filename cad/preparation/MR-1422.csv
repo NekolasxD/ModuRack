@@ -1,0 +1,22 @@
+group,mark,qty,length_mm,interface,operation_or_check
+A,Q,4,600,40x40 I8 aluminium,4 radial key accesses per member
+A,P,4,711.2,40x40 I8 aluminium,M8 both ends
+A,D,4,500,40x40 I8 aluminium,M8 both ends
+B,S,6,500,40x40 I8 aluminium,plain square cut
+A,blind screw,16,25,DIN 7984 M8 low head 13 x 5,verify lip contact and key
+A,rear brace kit,4,,metal right angle within 29 x 29 x 29,verify 40 pitch slot key and supplied fixings
+A,foot,4,,39 pad M8 stem with locknut,verify floor reaction and adjustment
+A,foot washer,4,1.6,16 OD 8.4 ID metal,check locknut seating
+A,foot nut,4,,M8 metal slot nut,confirm grip and stem projection
+B,support angle kit,12,,metal 40 x 40 for I8,include matched fixings and verify ribs
+B,vertical rail,4,714.4,16U 2 steel square 9.5 face 19 return 32.5,confirm side holes and 7 inward reach
+B,rail bolt,12,30,DIN 912 M4 steel,check bottoming
+B,head seat,12,3,metal 10 OD 4.3 ID,verify head bearing
+B,sleeve,12,14,steel 16 OD 4.3 ID,wide end against slot
+B,seat shim,12,1,DIN 988 5 ID 10 OD,against sleeve
+B,thin shim,12,0.20,DIN 988 5 ID 10 OD,against rail
+B,thick shim,12,0.25,DIN 988 5 ID 10 OD,between other shims
+B,rail nut,12,,M4 metal slot nut,check actual roll-in or preload
+B-test,cage,4,,M6 for 2 thick rail and 9.5 square,one sample face only
+B-test,face screw,4,,M6 with matching washers,confirm installed length
+C,slide kit,1,,pair for 460 mounting depth,optional and unverified

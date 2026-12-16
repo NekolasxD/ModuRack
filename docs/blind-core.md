@@ -17,7 +17,7 @@ MR-1421 is a 600 beam with four mated DIN 7984 M8 x 25 screws. Use it four times
 |4 depth beams, 500|M8 both ends|None|
 |6 rail supports, 500|Plain|None|
 
-Use the [base list](../cad/preparation/core.csv) with the [MR-1420 substitutions](../cad/preparation/seat-changes.csv) once. Sixteen tapped ends and sixteen key accesses total. No thread-forming kits in this variant. The 7 diameter and 28 deep access cuts are study dimensions. Do not drill until the supplier section, tool, thread depth and sample fit are confirmed.
+Use the [supplier-neutral BOM](../cad/preparation/MR-1422.csv), [interface checks](frame-interface.md) and [workshop sheets](../cad/exports/pdf/MR-1422-cut-drill.pdf). Sixteen tapped ends and sixteen key accesses total. No thread-forming kits in this variant. The 7 diameter and 28 deep access cuts are study dimensions. Do not drill until the supplier section, tool, thread depth and sample fit are confirmed.
 
 ## Why the seating plane changed
 
