@@ -394,6 +394,7 @@ partial class Rack
                 )
                     Rect(7.7, 1.6 + i * par["U_Pitch"] + q - 4.75, 9.5, 9.5);
             End(M + "MR-2001-STRIP", 2);
+            RailFace(par["Rack_U"], par["U_Pitch"]);
             Begin();
             Rect(0, 0, 30, u + 3.2);
             foreach (double v in new[]
@@ -574,7 +575,7 @@ partial class Rack
                 Put(E + "MR-4001-SIDE", x, 4, 50);
             Put(E + "MR-4002-REAR", -a, 750, 50, "y");
             Put(E + "MR-4003-TOP", -a, 24, top, "z");
-            Put(E + "MR-4004-DECK", -a + 40, y + 40, z - 5, "z");
+            Put(E + "MR-4004-DECK", -a + 40, y + 40, z - EndAllowance - DeckGap - 3, "z");
             Put(H + "MR-6001-VENT", -a, back, top, "z");
             Finish(E + "MR-4000-PANELS");
         }
@@ -692,16 +693,8 @@ partial class Rack
             foreach (string name in (string[])d.GetConfigurationNames())
             {
                 d.ShowConfiguration2(name);
-                Console.WriteLine(name + " " + d.ForceRebuild3(false));
-                var all = ((object[])ass.GetComponents(false)).Cast<Component2>().Where(c => !c.IsSuppressed()).ToArray();
-                Console.WriteLine("active " + all.Length + " missing " + all.Count(c => c.GetModelDoc2() == null) + " outside " + all.Count(c => !c.GetPathName().StartsWith(root, StringComparison.OrdinalIgnoreCase)));
-                Console.WriteLine(string.Join(" ", ((object[])ass.GetComponents(true)).Cast<Component2>().Where(c => !c.IsSuppressed()).Select(c => c.Name2)));
-                var im = ass.InterferenceDetectionManager;
-                im.TreatCoincidenceAsInterference = false;
-                im.TreatSubAssembliesAsComponents = false;
-                var hits = im.GetInterferences();
-                Console.WriteLine("Hits " + im.GetInterferenceCount());
-                im.Done();
+                if (d.ConfigurationManager.ActiveConfiguration.Name != name) throw new Exception(name);
+                Audit(d);
             }
 
             sw.CloseDoc(d.GetTitle());

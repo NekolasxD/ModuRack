@@ -26,7 +26,7 @@ partial class Rack
         if (File.Exists(p) && !p.EndsWith("RATRACK-MR-0001-RACK-STUDY.SLDASM") && !p.Contains("exports"))
             throw new IOException("Use a fresh study checkout. Existing output: " + p);
         int e = 0, w = 0;
-        d.ForceRebuild3(false);
+        if (!d.ForceRebuild3(false)) throw new Exception("Rebuild failed " + p);
         d.ViewZoomtofit2();
         if (!d.Extension.SaveAs(p, 0, 1, null, ref e, ref w))
             throw new Exception(p + " save " + e + " " + w);

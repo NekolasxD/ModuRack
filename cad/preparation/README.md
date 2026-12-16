@@ -4,11 +4,13 @@
 
 For the mounted rack, apply the [MR-0006 additions and removals](MOUNTED.md) to the [base CSV](braced-bom.csv). Browse the [CAD downloads](../exports/README.md) for matching geometry.
 
-## Braced rack study — revision B
+## Braced rack study · v0.2 investigation
+
+The [interface change](../../docs/rail-packaging.md) substitutes MR-2203 on the adjustable banks and lowers the deck. Exclude MR-5302–5304 from print batches. These rectangular volumes only reserve space.
 
 Use the [MR-0003 material list](braced-bom.csv) for the [braced assembly](../exports/step/RATRACK-MR-0003-BRACED-RACK.step). Counts describe modeled parts only. The optional duct rows have zero base quantity. Add the common housing once and choose one lid and outlet. See the [linked core](../01_core/LINKED-CORE.md) for assembly sequence, tool access and provisional machining. The [local reuse option](../library/third_party/README.md) is separate.
 
-### Neutral files and limits
+### Historical export checks before v0.2
 
 SolidWorks 2026 SP0.0, millimetres, 2026-12-15. All files are engineering studies. No physical validation. Source filenames share the MR identifier with each RATRACK export and use SLDPRT for parts or SLDASM for assemblies.
 

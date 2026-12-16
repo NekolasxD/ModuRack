@@ -66,7 +66,7 @@ partial class Rack
                 Put(longBolt,x,y,857.2,"down");
                 VerticalNut(x,y,837.2,-1);
             }
-        Audit(d);
+        Audit(d, 64);
         Save("assemblies/MR-0005-SUPPORTS.SLDASM");
     }
 
@@ -132,7 +132,7 @@ partial class Rack
                 Put(sleeve5,x,746,z,"y");
                 Put(rearBolt,x,754,z,"y");
             }
-        Audit(d);
+        Audit(d, 309);
         d.ShowNamedView2("",7);
         Save(rack6);
     }

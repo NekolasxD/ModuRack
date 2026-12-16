@@ -5,13 +5,13 @@ MR identifiers,Item,FULL-STUDY count,Class,Nominal mm,Open check
 3001,Stile,2,cut extrusion,T6 study 20x20x791.2,"Measure lips, bore and T-nut retention"
 3002,Transom,2,cut extrusion,T6 study 20x20x540,Check end connection and hinge access
 0122,Blind screw,16,purchased,M8x25 DIN 7984 head 13x5,"Confirm head, drive, bearing, grade and engagement"
-2001+2002,Bent rail,4,purchased candidate,16U 714.4x24.9 face 30 return 2 sheet,"Confirm hole pattern, bends and ends"
+2203+2002,Bent rail,4,provisional geometry,16U 714.4x19.5 flat face 30 return 2 sheet,"Confirm hole pattern, bends and ends"
 2003,Web,2,fabricated steel,580x711.2x3,"Measure flatness, slots, edge distances and post alignment"
 3003,Door,2,cut clear panel,267x597.2x4,"Check transparency, mass and hinge capacity"
 4001,Side,2,cut panel,742x791.2x3,Check sheet and mounting stack
 4002,Rear,1,cut panel,580x791.2x4,Check cable outlets and removal
 4003,Roof,1,cut panel,580x656x3,Check top load bypass
-4004,Deck,1,cut panel,500x500x3,Check lower rail clearance and seals
+4004,Deck,1,cut panel,500x500x3,Check Z83 to 86 deck retention and seals
 6001,Vent,1,cut panel,580x66x3,46 slots 8x54 verify free area and edge finish
 7001,Optional top,1,metal study,580x580x6,"Verify beam support, restraint and vibration"
 9001,Foot,4,purchased,40 dia x50,"Verify load rating, attachment and leveling"
@@ -28,9 +28,9 @@ MR identifiers,Item,FULL-STUDY count,Class,Nominal mm,Open check
 0127,Slot nut,28,purchased,M8 14x18x5,"Check lip contact, insertion order and nut rotation"
 1311,Rear corner plate,4,fabricated steel,170x170 right triangle x3,Check 4 holes and shear
 5301,Cheek,2,original FDM,172x168x2,"Flat, verify sealing and clamp clearance"
-5302,Sill,3,original FDM,160x47x4,"Flat, verify seam"
-5303,Bridge,3,original FDM,160x8x4,"Flat, verify bonding"
-5304,Lower baffle,2,original FDM,210x125x3,"Flat, verify bypass and service"
+5302,Sill study,3,study block,160x47x4,"Flat, verify seam"
+5303,Bridge study,3,study block,160x8x4,"Flat, verify bonding"
+5304,Lower baffle study,2,study block,210x125x3,"Flat, verify bypass and service"
 5305,Edge strip,2,cut gasket,30x168x4,Check compression
 5380,Bottom guard,6,original FDM,80x80x3,"Flat, M4 clearance and protection pending"
 5420,Front guard,4,original FDM,120x120x3,"Flat, M4 clearance and protection pending"

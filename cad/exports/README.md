@@ -13,6 +13,12 @@ For editable models, follow the [SolidWorks assembly guide](../assemblies/README
 
 Use the [MR-0003 base quantities](../preparation/braced-bom.csv) with the [MR-0006 changes](../preparation/MOUNTED.md). The full rack already contains the support fixture.
 
+## Mechanical core studies
+
+[MR-2300 · 4U gauge fixture](step/RATRACK-MR-2300-FIXTURE.step) · [MR-2203 · 16U face](step/RATRACK-MR-2203-FACE.step) · [Clearance limits](../../docs/rail-packaging.md)
+
+MR-5302, MR-5303 and MR-5304 are [rectangular placeholders](study/), each with twelve triangles. They reserve space for sealing and guidance. They have no retention geometry and are excluded from the print set.
+
 ## Subassemblies and earlier studies
 
 | STEP model | Scope |

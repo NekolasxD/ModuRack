@@ -228,24 +228,40 @@ partial class Rack
         Console.WriteLine(c.Name2 + " " + string.Join(" ", ((double[])c.Transform2.ArrayData).Skip(9).Take(3)));
     }
 
-    static void Audit(ModelDoc2 a)
+    static void Audit(ModelDoc2 a, int expected = -1)
     {
         var ass = (AssemblyDoc)a;
-        Console.WriteLine("Rebuild " + a.ForceRebuild3(false));
+        if (!a.ForceRebuild3(false)) throw new Exception("Rebuild failed " + a.GetTitle());
         var all = ((object[])ass.GetComponents(false)).Cast<Component2>().Where(c => !c.IsSuppressed()).ToArray();
         Console.WriteLine(a.ConfigurationManager.ActiveConfiguration.Name + " active " + all.Length + " missing " + all.Count(c => c.GetModelDoc2() == null) + " outside " + all.Count(c => !c.GetPathName().StartsWith(root, StringComparison.OrdinalIgnoreCase)));
+        if (all.Length == 0 || (expected >= 0 && all.Length != expected) ||
+            all.Any(c => c.GetModelDoc2() == null ||
+                !c.GetPathName().StartsWith(root, StringComparison.OrdinalIgnoreCase)))
+            throw new Exception("Unexpected components or unresolved references in " + a.GetTitle());
         var screws = all.Where(c => c.Name2.Contains("0122-LOW")).ToArray();
         if (screws.Length > 0)
             Console.WriteLine("Bolts " + screws.Length + " constrained " + screws.Count(c => c.GetConstrainedStatus() == 3) + " max " + string.Join(" ", new[] { 9, 10, 11 }.Select(i => screws.Max(c => ((double[])c.Transform2.ArrayData)[i]))));
         var im = ass.InterferenceDetectionManager;
         im.TreatCoincidenceAsInterference = false;
         im.TreatSubAssembliesAsComponents = false;
-        var hits = (object[])im.GetInterferences();
-        Console.WriteLine("Hits " + im.GetInterferenceCount());
-        if (hits != null)
-            foreach (Interference hit in hits.Take(3))
-                Console.WriteLine("Hit " + hit.Volume * 1e9 + " " + string.Join(" ", ((object[])hit.Components).Cast<Component2>().Select(c => c.Name2)));
-        im.Done();
+        try
+        {
+            var hits = (object[])im.GetInterferences();
+            Console.WriteLine("Hits " + im.GetInterferenceCount());
+            if (hits != null)
+                foreach (Interference hit in hits.Take(3))
+                    Console.WriteLine("Hit " + hit.Volume * 1e9 + " " + string.Join(" ", ((object[])hit.Components).Cast<Component2>().Select(c => c.Name2)));
+            bool service = a.ConfigurationManager.ActiveConfiguration.Name == "OPEN-45"
+                && all.Any(c => c.Name2.Contains("MR-3010-SWING"));
+            if (im.GetInterferenceCount() != (service ? 2 : 0) ||
+                (service && (hits == null || hits.Length != 2 || hits.Cast<Interference>().Any(h =>
+                {
+                    var names = ((object[])h.Components).Cast<Component2>().Select(c => c.Name2);
+                    return !names.Any(n => n.Contains("MR-3003")) || !names.Any(n => n.Contains("MR-2107"));
+                }))))
+                throw new Exception("Interference regression in " + a.GetTitle());
+        }
+        finally { im.Done(); }
     }
 
     static void Activate(ModelDoc2 m)
@@ -253,22 +269,35 @@ partial class Rack
         int e = 0;
         sw.ActivateDoc3(m.GetTitle(), false, 0, ref e);
         if (e != 0)
-            Console.WriteLine("activate " + e);
+            throw new Exception("Activation error " + e);
+    }
+
+    static void CheckCoreSize(ModelDoc2 f, ModelDoc2 a, double width, double depth, int usable)
+    {
+        var box = (double[])((PartDoc)f).GetPartBox(true);
+        var bolts = ((object[])((AssemblyDoc)a).GetComponents(false)).Cast<Component2>()
+            .Where(c => !c.IsSuppressed() && c.Name2.Contains("0122-LOW")).ToArray();
+        double top = 50 + 80 + (usable + 4) * 44.45;
+        var bounds = new[] { -width / 2, 100, 50, width / 2, depth + 100, top };
+        Console.WriteLine("Frame mm " + string.Join(" ", box.Select(x => 1000 * x)));
+        if (box.Where((x, i) => Math.Abs(x * 1000 - bounds[i]) > .1).Any() ||
+            bolts.Length != 16 || bolts.Any(c => c.GetConstrainedStatus() != 3))
+            throw new Exception("Unexpected frame bounds or bolt constraints");
     }
 
     static void Update(ModelDoc2 m, ModelDoc2 f, ModelDoc2 a)
     {
         Activate(m);
-        Console.WriteLine(m.ForceRebuild3(false) + " " + m.GetEquationMgr().get_Value(2));
+        if (!m.ForceRebuild3(false)) throw new Exception("Master rebuild");
         Activate(f);
-        Console.WriteLine(f.ForceRebuild3(false) + " " + string.Join(" ", (double[])((PartDoc)f).GetPartBox(true)));
+        if (!f.ForceRebuild3(false)) throw new Exception("Frame rebuild");
         Activate(a);
-        Audit(a);
+        Audit(a, 17);
     }
 
     const string rack2 = "assemblies/RATRACK-MR-0002-LINKED-RACK.SLDASM";
     const string clamp = "02_mounting/MR-2201-CLAMP.SLDASM";
-    const string web = "02_mounting/MR-2003-WEB.SLDPRT", strip = "02_mounting/MR-2001-STRIP.SLDPRT", leg = "02_mounting/MR-2002-RETURN.SLDPRT";
+    const string web = "02_mounting/MR-2003-WEB.SLDPRT", leg = "02_mounting/MR-2002-RETURN.SLDPRT";
     static double[] X(double x, double y, double z, int sign = 1)
     {
         return new double[]
@@ -333,6 +362,104 @@ partial class Rack
         d.ClearSelection2(true);
     }
 
+    // IF-02. Dimensions in mm except the SolidWorks transform.
+    const string faceV2 = "02_mounting/MR-2203-FACE.SLDPRT";
+    const double RailCentres = 465.1, Aperture = 451, ReturnX = 245;
+    const double EndAllowance = 1.6, Square = 9.5, DeckGap = 2.4;
+
+    static void RailFace(double units, double pitch, string part = M + "MR-2203-FACE")
+    {
+        double inward = (RailCentres - Aperture) / 2;
+        if (inward <= Square / 2 || ReturnX <= (RailCentres + Square) / 2 ||
+            units < 1 || units != Math.Floor(units) || Math.Abs(pitch - 44.45) > 0.001)
+            throw new ArgumentException("Invalid rail section or pitch");
+        Begin();
+        Rect(-inward, 0, ReturnX - Aperture / 2, units * pitch + 2 * EndAllowance);
+        for (int i = 0; i < units; i++)
+            foreach (double q in new[] { 6.35, pitch / 2, pitch - 6.35 })
+                Rect(-Square / 2, EndAllowance + i * pitch + q - Square / 2, Square, Square);
+        End(part, 2);
+    }
+
+    // Prototype A, 4U fixture. All dimensions in mm until insertion.
+    static void FixtureParts()
+    {
+        const double pitch = 44.45;
+        RailFace(4, pitch, M + "MR-2301-FACE");
+        Section(true);
+        End(M + "MR-2302-POST", 200);
+        Begin();
+        Rect(0, 0, 110, 4 * pitch);
+        foreach (double z in new[] { .5 * pitch, 3.5 * pitch })
+        {
+            O(20, z, 8.5);
+            O(95, z, 6.6);
+        }
+        End(M + "MR-2303-BRACKET", 3);
+        Begin();
+        Rect(0, -EndAllowance, 30, 4 * pitch + 2 * EndAllowance);
+        foreach (double z in new[] { .5 * pitch, 3.5 * pitch }) O(15, z, 6.6);
+        End(M + "MR-2304-RETURN", 2);
+        Box(M + "MR-2305-GAUGE", 220, 43, 442.4);
+        Begin();
+        Rect(-241.3, .725, 482.6, 43);
+        foreach (int k in new[] { -1, 1 })
+            foreach (double z in new[] { 6.35, 38.1 }) O(k * RailCentres / 2, z, 6.6);
+        End(M + "MR-2306-FLANGE", 2);
+        Begin();
+        Rect(-7, -7, 14, 14);
+        O(0, 0, 6);
+        End(M + "MR-2307-CAGE", 8);
+        Begin();
+        O(0, 0, 12);
+        Extrude(4, "HEAD");
+        SketchAgain();
+        O(0, 0, 6);
+        Extrude(16, "M6_ENVELOPE");
+        Save(M + "MR-2308-M6X12.SLDPRT");
+    }
+
+    static void Fixture()
+    {
+        Open(fix);
+        Open(clamp);
+        New(true);
+        foreach (double z in new[] { -31.1, 208.9 })
+            Put(C + "MR-1201-BEAM", -290, 120, z);
+        foreach (int k in new[] { -1, 1 })
+        {
+            Put(M + "MR-2302-POST", k * 270, 120, -11.1, "z");
+            Put(M + "MR-2303-BRACKET", k > 0 ? 247 : -250, 100, 0);
+            Put(M + "MR-2304-RETURN", k > 0 ? 245 : -247, 180, 0);
+            Put(M + "MR-2301-FACE", k * RailCentres / 2, k > 0 ? 182 : 180,
+                -EndAllowance, k > 0 ? "y" : "back");
+            foreach (double z in new[] { .022225, .155575 })
+            {
+                Insert(fix, X(k * .242, .120, z, k), true);
+                Insert(clamp, X(k * .239, .195, z, k), true);
+            }
+            foreach (double z in new[] { 6.35, 38.1 })
+            {
+                Put(M + "MR-2307-CAGE", k * RailCentres / 2, 182, z + 44.45, "back");
+                Put(M + "MR-2308-M6X12", k * RailCentres / 2, 174, z + 44.45, "back");
+            }
+        }
+        Put(M + "MR-2305-GAUGE", -221.2, 180, 45.175);
+        Put(M + "MR-2306-FLANGE", 0, 180, 44.45, "y");
+        Audit(d, 48);
+        d.ShowNamedView2("", 7);
+        Save(M + "MR-2300-FIXTURE.SLDASM");
+        Save("exports/step/RATRACK-MR-2300-FIXTURE.step");
+    }
+
+    static void FitFace(Component2 anchor, int hand, double station)
+    {
+        double[] pose = { 0, -hand, 0, hand, 0, 0, 0, 0, 1,
+            hand * RailCentres / 2000, station + (hand > 0 ? .002 : 0),
+            (.090 - EndAllowance / 1000), 1, 0, 0, 0 };
+        Joint(anchor, Insert(faceV2, pose, false), -1, 0, "");
+    }
+
     static void Bank(Component2 side, bool front)
     {
         double y = front ? .18 : .61;
@@ -350,7 +477,7 @@ partial class Rack
 
         )
         {
-            Joint(right, Insert(strip, new double[] { 0, -1, 0, 1, 0, 0, 0, 0, 1, k * .23255 - .01245, y + .002, .0884, 1, 0, 0, 0 }, false), -1, 0, "");
+            FitFace(right, k, y);
             foreach (double z in new[]
             {
                 .15,
@@ -368,12 +495,12 @@ partial class Rack
     const string banks = "02_mounting/MR-2202-CARRIERS.SLDASM";
     static void RailCheck(ModelDoc2 a)
     {
-        Audit(a);
+        Audit(a, 58);
         var comps = ((object[])((AssemblyDoc)a).GetComponents(true)).Cast<Component2>().ToList();
         Console.WriteLine("constraints " + string.Join(" ", comps.GroupBy(c => c.GetConstrainedStatus()).Select(g => g.Key + ":" + g.Count())));
         foreach (string p in new[]
         {
-            "MR-2001",
+            "MR-2203",
             "MR-2201"
         }
 
@@ -432,12 +559,20 @@ partial class Rack
 
     static void ExecuteLinked(string mode)
     {
+        if (mode == "fixture-parts") FixtureParts();
+        if (mode == "fixture") Fixture();
         if (mode == "check-service")
         {
             Open(master);
             d = Open(rack4);
             Activate(d);
             CheckService(d);
+            foreach (string pose in new[] { "OPEN-45", "OPEN-105", "OPEN-90" })
+            {
+                if (!d.ShowConfiguration2(pose) && d.ConfigurationManager.ActiveConfiguration.Name != pose)
+                    throw new Exception(pose);
+                Audit(d, 243);
+            }
             return;
         }
         Console.WriteLine(sw.GetProcessID() + " " + sw.GetDocumentCount());
@@ -552,15 +687,21 @@ partial class Rack
                 "Required_Usable_U"
             }.Select(n => Enumerable.Range(0, eq.GetCount()).First(i => eq.get_Equation(i).StartsWith("\"" + n + "\""))).ToArray();
             var old = ids.Select(i => eq.get_Equation(i)).ToArray();
-            Audit(a);
             try
             {
-                Activate(m);
-                eq = m.GetEquationMgr();
-                for (int k = 0; k < 3; k++)
-                    eq.set_Equation(ids[k], old[k].Split('=')[0] + "= " + new[] { "600mm", "590mm", "13" }[k]);
-                eq.EvaluateAll();
-                Update(m, f, a);
+                foreach (var target in new[] {
+                    new[] { 580, 580, 12 }, new[] { 600, 580, 12 },
+                    new[] { 580, 590, 12 }, new[] { 580, 580, 13 },
+                    new[] { 600, 590, 13 } })
+                {
+                    Activate(m);
+                    eq = m.GetEquationMgr();
+                    for (int k = 0; k < 3; k++)
+                        eq.set_Equation(ids[k], old[k].Split('=')[0] + "= " + target[k] + (k < 2 ? "mm" : ""));
+                    eq.EvaluateAll();
+                    Update(m, f, a);
+                    CheckCoreSize(f, a, target[0], target[1], target[2]);
+                }
             }
             finally
             {
@@ -570,6 +711,7 @@ partial class Rack
                     eq.set_Equation(ids[k], old[k]);
                 eq.EvaluateAll();
                 Update(m, f, a);
+                CheckCoreSize(f, a, 580, 580, 12);
             }
         }
 
@@ -620,7 +762,7 @@ partial class Rack
             foreach (string p in new[]
             {
                 web,
-                strip,
+                faceV2,
                 leg,
                 clamp
             }
@@ -632,7 +774,7 @@ partial class Rack
             Insert(web, X(-.25, .1, .09), true);
             Bank(side, true);
             Bank(side, false);
-            Audit(d);
+            Audit(d, 58);
             d.ShowNamedView2("", 7);
             Save("02_mounting/MR-2202-CARRIERS.SLDASM");
         }
@@ -1138,6 +1280,7 @@ partial class Rack
             foreach (string p in new[]
             {
                 frame,
+                faceV2,
                 banks,
                 core,
                 rack3
@@ -1174,7 +1317,8 @@ partial class Rack
             {
                 d = Open((n.StartsWith("MR-5") ? I : H) + n + ".SLDPRT");
                 Activate(d);
-                Save("exports/stl/" + n + ".STL");
+                bool placeholder = n.StartsWith("MR-5302-") || n.StartsWith("MR-5303-") || n.StartsWith("MR-5304-");
+                Save((placeholder ? "exports/study/" : "exports/stl/") + n + ".STL");
             }
         }
 
