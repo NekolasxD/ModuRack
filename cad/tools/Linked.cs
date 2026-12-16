@@ -692,7 +692,7 @@ partial class Rack
                 foreach (var target in new[] {
                     new[] { 580, 580, 12 }, new[] { 600, 580, 12 },
                     new[] { 580, 590, 12 }, new[] { 580, 580, 13 },
-                    new[] { 600, 590, 13 } })
+                    new[] { 600, 590, 13 }, new[] { 580, 450, 4 }, new[] { 580, 580, 8 }, new[] { 600, 800, 12 } })
                 {
                     Activate(m);
                     eq = m.GetEquationMgr();

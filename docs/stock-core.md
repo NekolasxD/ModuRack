@@ -62,3 +62,15 @@ Run `python cad/tools/stock_modules.py 0011` after 0008, 0009 and 0010. This sep
 **Rail selection remains open.** The [61535B16 product data](https://www.adamhall.com/shop/de/rack-rail-16-black-61535b16) give 20 x 710 x 30 mm, 2 mm material and 9.5 mm squares. Only the envelope is vendor-based. The 48 square positions per rail are interface targets. The three 6.6 mm side holes per return are required locations, not confirmed factory holes. The model omits bend radii. Do not drill or order from this file.
 
 At outer X +/-247 the 454 mm opening leaves 0.8 mm between each inner face edge and the square holes. End ligaments are only 1 mm. Verify the actual offsets, bend, cage retention and side holes against [drawing D000987](https://portal.adamhall.com/en/customer-support/product-service/4049521103926) or a sample. If they differ, adjust support heights and spacers or reject the candidate. Keep 465.1 mm between hole axes. Neither the rail nor any structural substitution is released for service.
+
+## Phase 1 - MR-1300 size regression
+
+SolidWorks 2026 SP0.0, isolated main checkout, linked-trial. All three added sizes rebuilt with 17 resolved components, 16 constrained blind bolts and zero interference hits. The original 580 x 580 x 16U frame was restored in memory. Width and depth refer to the outside of the core. Height includes both 40 mm beams but excludes feet. The legacy master reserves four units, so the input is physical U minus four.
+
+| Physical U | Master usable U | Width | Depth | Frame height | Z top |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 4 | 580 | 450 | 435.6 | 485.6 |
+| 12 | 8 | 580 | 580 | 613.4 | 663.4 |
+| 16 | 12 | 600 | 800 | 791.2 | 841.2 |
+
+This test covers the weldment and concealed fasteners only. It does not qualify engagement, tool clearances, stiffness, loads or enclosure fit.
