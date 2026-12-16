@@ -14,6 +14,6 @@ for name in paths:
         header, sep, _ = data.partition(b'ENDSEC;')
         if not sep or b'FILE_NAME' not in header or private.search(data):
             raise SystemExit('STEP metadata requires private review')
-        if 'MR-141' in name and re.search(r'MR-141[4567]-',name):
+        if re.search(r'MR-14(?:1[4-9]|2[0-9])-',name):
             if not re.search(rb"FILE_NAME\s*\(\s*'[^']+',\s*'[^']+',\s*\(\s*''\s*\),\s*\(\s*''\s*\)",header):
                 raise SystemExit('Review STEP author and organisation privately')

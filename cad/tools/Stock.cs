@@ -414,12 +414,47 @@ partial class Rack
         Audit(d,152);
     }
 
+    static void WideSeat(bool verify)
+    {
+        const string model="RATRACK-MR-1420-SEAT";
+        const string sleeve="stock/MR-1420-HPS16";
+        const string shim="stock/MR-1420-624305106";
+        Open(tm);Open(tf);Open(target);
+        if(verify){ Audit(Open("assemblies/"+model+".SLDASM"),164);return; }
+        Disk(sleeve,16,4.3,14);
+        Disk(shim,10,5,1);
+        Open(sleeve+".SLDPRT");Open(shim+".SLDPRT");
+        var source=Open("assemblies/RATRACK-MR-1417-COMPACT.SLDASM");
+        New(true);
+        int replaced=0;
+        foreach(Component2 c in (object[])((AssemblyDoc)source).GetComponents(true)){
+            if(c.IsSuppressed())continue;
+            string file=c.GetPathName();
+            if(!file.StartsWith(root,StringComparison.OrdinalIgnoreCase))throw new Exception("External dependency");
+            double[] pose=(double[])c.Transform2.ArrayData;
+            if(file.EndsWith("MR-1415-SLEEVE.SLDPRT",StringComparison.OrdinalIgnoreCase)){
+                bool right=pose[9]>0;
+                pose[9]=right?.246:-.260;
+                Insert(sleeve+".SLDPRT",pose,true);
+                pose[9]=right?.245:-.246;
+                Insert(shim+".SLDPRT",pose,true);
+                replaced++;
+            } else Insert(file.Substring(root.Length),pose,true);
+        }
+        if(replaced!=12)throw new Exception("Sleeves "+replaced);
+        Audit(d,164);
+        d.ShowNamedView2("",7);
+        Save("assemblies/"+model+".SLDASM");
+        Save("exports/step/"+model+".step");
+    }
+
     static void Stock(string mode)
     {
 
         if(mode=="stock-compact" || mode=="stock-compact-check"){CompactRear(mode=="stock-compact-check");return;}
         if(mode=="stock-ipc" || mode=="stock-ipc-check"){IpcLayout(mode=="stock-ipc-check");return;}
         if(mode=="stock-kit" || mode=="stock-kit-check"){FrameKit(mode=="stock-kit-check");return;}
+        if(mode=="stock-wide" || mode=="stock-wide-check"){WideSeat(mode=="stock-wide-check");return;}
         if(mode=="stock-full") {
             Disk("stock/MR-1415-SHIM20",10,5,.20);
             Disk("stock/MR-1415-SHIM25",10,5,.25);

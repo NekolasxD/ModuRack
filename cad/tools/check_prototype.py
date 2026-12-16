@@ -15,7 +15,7 @@ STATIONS = [(160,560),(160,600),(160,620),(150,620),(180,620),(220,620)]
 
 def inspect(model, front, rear):
     parts=read(model)
-    require(len(parts)==162 and all(BRepCheck_Analyzer(s).IsValid() for s in parts),'Core solids')
+    require(len(parts)==(174 if model=='1420' else 162) and all(BRepCheck_Analyzer(s).IsValid() for s in parts),'Core solids')
     rails=[]
     stacks=[]
     for part in parts:
@@ -56,7 +56,7 @@ def inspect(model, front, rear):
         require(len(a)==len(b)==44,'Moving groups')
         for f,r in STATIONS:
             check([move(p,f-180) for p in a]+[move(p,r-610) for p in b],fixed)
-    print(model, '162 valid solids, 192 squares, 64 side bores and 12 aligned screws')
+    print(model, len(parts), 'valid solids, 192 squares, 64 side bores and 12 aligned screws')
 
 
 def envelopes():

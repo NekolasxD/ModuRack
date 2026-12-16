@@ -28,3 +28,17 @@ Run `python cad/tools/check_frame_kit.py` from the root. Optionally append the p
 **Motedis hold.** In the 300 long manufacturer STEP the nominal 13 x 5 head centred in the slot overlaps by 14.07 mm3 at the old 4 deep seating plane. Depths 4.5, 5 and 6 clear the solid, and 6.5 clashes again. Clearance is insufficient evidence of proper bearing. Check the actual fillet and flat seat, low-head edges, insertion, thread engagement and tightening. Rectangular nut bounds intersect the curved slot. Obtain the actual relieved nut shape before approval.
 
 The 8 throat flares to 11 at the face. A centred 12 OD sleeve has about 3.58 mm2 of flat support, versus 18.37 at 14 and 40.98 at 16. These estimates use a 0.001 deep face slice. They exclude finish, tolerances and elastic deformation. Reject the previous 12 OD assumption for purchasing pending a bearing review.
+
+## MR-1420 | Wider rail support seat
+
+[Study STEP](../cad/exports/step/RATRACK-MR-1420-SEAT.step) | [Apply these changes once to core.csv](../cad/preparation/seat-changes.csv)
+
+Retain the compact rear angle trial. For each of the 12 rail joints place the 0.20 and 0.25 shims, a [1 mm DIN 988 shim](https://www.maedler.de/article/624305106) and a [14 long steel spacer with 16 OD and 4.3 bore](https://accu-components.com/de/zylindrische-abstandshalter/1038153-HPS-16-4-3-14-EN1A) between rail and profile, in that order. The broad end must contact the slot face. Total nominal length remains 15.45. Keep the 3 mm head seat on the opposite side. Confirm pack minimum, corrosion protection, shim concentricity and compression before ordering.
+
+Run stock-wide then stock-wide-check in SolidWorks and `python cad/tools/check_wide.py` from the root. The assembly reopened with 164 instances. The STEP contains 174 valid solids including 150 unchanged fingerprints. Only the rail support seat changed from MR-1417. The blind joints, simplified slots and nut placeholders still require the checks above. No strength or ordering release.
+
+## Joint sample before committing to a frame
+
+Use one actual 500 support and one 600 member as reusable slot samples. Try the roll-in nuts and wide seat, check rocking and bottoming, and verify that the shim stack sits flat. Compare one matching tapped depth member and low-head bolt against the actual slot section before ordering access drilling. Check alignment with both orthogonal tools at the same corner. Have the supplier confirm the head bearing and fastening method.
+
+If the blind seat fails, [H208GFVS](https://www.myaluprofil.de/Gewinde-Formverbindersatz-Nut-8-I-Typ.html) is a separate slot connector candidate at EUR 2.15 including 19% VAT per set on 2026-12-16. The supplier specifies T50 installation into the slot with cutting oil and excludes Eco and 30 pitch profiles. It forms a thread in the slot. Trial it on an offcut before using finished stock. Confirm quantity per joint, insertion direction and conflicts with angle nuts. Do not mix this option into the blind-joint BOM or assume the same load rating.

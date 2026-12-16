@@ -1,0 +1,6 @@
+action,group,item,qty,part,spec,source,hold
+remove,A,rear brace,4,H208WS40,40 pitch,core.csv,retain all twelve support angles
+add,A,rear brace,4,WAD-Set 3/30,29 zinc,https://www.bso-aluminiumprofile.de/zubehoer/winkel-und-laschen/nut-8-raster-30/winkel-set-nut-8-30x30.html,verify cross-series mounting and stiffness
+remove,B,sleeve,12,TBD,12 OD x 15,core.csv,insufficient seating evidence
+add,B,sleeve,12,HPS-16-4-3-14-EN1A,steel 16 OD x 4.3 ID x 14,https://accu-components.com/de/zylindrische-abstandshalter/1038153-HPS-16-4-3-14-EN1A,check pack quantity finish and thickness
+add,B,seat shim,12,624305106,DIN 988 5 x 10 x 1,https://www.maedler.de/article/624305106,confirm tolerance and stack
