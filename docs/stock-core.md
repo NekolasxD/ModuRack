@@ -74,3 +74,13 @@ SolidWorks 2026 SP0.0, isolated main checkout, linked-trial. All three added siz
 | 16 | 12 | 600 | 800 | 791.2 | 841.2 |
 
 This test covers the weldment and concealed fasteners only. It does not qualify engagement, tool clearances, stiffness, loads or enclosure fit.
+
+## Stock support sensitivity and revised foot
+
+See [the four calculations](../cad/preparation/stock-sensitivity.csv) and [input sources and fixture precautions](validation.md). Run `python cad/tools/stock_screen.py` from the root. Optionally pass a local copy of [Ambis 6541.0010 STEP](https://cdn.shopify.com/s/files/1/0924/6362/8632/files/6541.0010.stp) to repeat the dimension check.
+
+The [Ambis product](https://shop.ambis.ch/products/6541-0010) STEP measures 69.6 mm overall with a 39 x 18 mm pad and a 4 mm locknut. This supersedes the earlier MR-0009 assumption for the native study. With the stem tip at Z 60, floor Z is -9.6. The locknut is repositioned against the washer. The nominal M8 envelope has no diametral allowance in the 8 mm slot. A sample is required before approving direct mounting.
+
+The screen uses an isolated simply supported crossmember with an illustrative 392.4 N central point load. Span L is depth minus 80 mm. Moment is PL/4, bending stress M/W and sag PL³/(48EI). The [H1084040L section](https://www.myaluprofil.de/aluminiumprofil-40x40-leicht-nut-8-i-typ.html) and [6060 modulus](https://www.hydro.com/globalassets/08-about-hydro/hydro-worldwide/germany/extrusion-germany/alloy-data-sheets/hydro-en-aw-6060.pdf#page=2) are assumptions. At 720 mm the calculated sag is about three times the 500 mm value. Treat the 13 mm offset on the 600 mm frame separately. At the same force its local moment is 5.10 Nm versus 1.18 Nm at 3 mm.
+
+The post column models a 25 N transverse tip force on an isolated cantilever of height H using FH³/(3EI). An independent 1 mrad joint rotation would add approximately H/1000 mm of movement. Neither term predicts the full frame. Measure connector compliance, slip, foot loads and twist on a restrained fixture. Recheck the plywood and four washer stacks independently of the earlier aluminium table. No allowable load follows from this screen.
