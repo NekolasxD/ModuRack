@@ -57,3 +57,11 @@ For a hypothetical uniform 20 kg, 500 long body extended 495 from Y160, centre Y
 ## Reproduction
 
 Run from the root with Python 3.12 and `pip install -r requirements.txt`. Run `python cad/tools/check_prototype.py` then `python cad/tools/core_sweep.py`. The latter tests 1,856 axial bounding sweeps including intentional failures and exact local solid intersections. Run `python cad/tools/render_studies.py` with VTK rendering support for the STEP images and `python cad/tools/prototype_drawing.py` for the schematic sheets. Review metadata before publishing. See [SolidWorks generation](../cad/tools/Stock.cs). Native references stay private. Regenerate construction sketches after dimension changes. STEP omits the slide study sketches.
+
+Use the named TRAVEL-0, TRAVEL-217, TRAVEL-440 and TRAVEL-495 configurations in MR-1416. The default configuration is an overlay. Each named configuration reopened with 152 hardware instances and one active sketch-only reference excluded from the BOM. Run stock-slide-check after stock-slide to verify translation, rebuild, dependencies and physical intersections. The sketch cannot trigger a solid collision.
+
+## After the physical core
+
+1. Preserve Mesh Front, Active Filtered Front and Dual Intake Front. In the dual layout the front and underside feed the shared cold plenum independently. Check at least 12 accessible U with the intended front. Revisit rear doors and split panels, side routing, 0U power, bottom entry, brushes, seals, hinges, castors, anti-tip restraints, optional platform and extra-low-voltage controls. Resolve restraint before extension tests.
+2. Before release, investigate trademarks, revision tracking, CHANGELOG and versioned releases. The [licensing review](licensing-review.md) remains open. Proposals only include CERN-OHL-W-2.0 for hardware and CAD, GPL-3.0-only for original scripts, CC BY-SA 4.0 for original documentation and renders, separate branding rules and upstream terms for third-party work. No licence is granted here.
+3. After fitment, consider illustrated manuals, MkDocs Material, printable gauges, print recommendations, additional qualified rack sizes and a community modification directory.

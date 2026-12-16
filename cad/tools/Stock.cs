@@ -216,9 +216,35 @@ partial class Rack
         return feature;
     }
     const string slideAsm="assemblies/RATRACK-MR-1416-SLIDE";
+    static void SetTravel(ModelDoc2 doc)
+    {
+        foreach(int pos in new[]{0,217,440,495}){
+            string label="TRAVEL-"+pos;
+            doc.ShowConfiguration2(label);
+            if(doc.ConfigurationManager.ActiveConfiguration.Name!=label) throw new Exception(label);
+            foreach(Component2 c in (object[])((AssemblyDoc)doc).GetComponents(true)){
+                if(!c.Name2.Contains("1416-REFERENCE"))continue;
+                int index=int.Parse(c.Name2.Split('-').Last())-1;
+                bool active=new[]{0,217,440,495}[index]==pos;
+                int rc=c.SetSuppression2(active?2:0);
+                Console.WriteLine(label+" "+c.Name2+" result "+rc+" "+c.GetSuppression());
+                if(c.IsSuppressed()==active) throw new Exception(label+" suppression "+rc);
+            }
+            if(!doc.ForceRebuild3(false))throw new Exception(label);
+        }
+        doc.ShowConfiguration2("TRAVEL-0");
+    }
+
     static void SlideStudy()
     {
         Open(tm);Open(tf);Open(target);
+        const string reference="stock/MR-1416-REFERENCE.SLDPRT";
+        New();
+        Layout("CHASSIS_AND_FACE_REFERENCE",delegate{
+            Zone(-215,160,312.25,430,500,88);
+            Zone(-241.3,158,312.25,482.6,2,88);
+        });
+        Save(reference);
         var source=Open(prototype+".SLDASM");
         New(true);
         int nf=0,nr=0;
@@ -258,21 +284,12 @@ partial class Rack
             }
         });
         var positions=new[]{0,217,440,495};
-        var feats=positions.Select(t=>Layout("CHASSIS_TRAVEL_"+t,delegate{
-            Zone(-215,160-t,312.25,430,500,88);
-            Zone(-241.3,158-t,312.25,482.6,2,88);
-        })).ToArray();
-        for(int i=0;i<positions.Length;i++)
-        {
-            string label="TRAVEL-"+positions[i];
-            d.AddConfiguration3(label,"","",0);
-            if(!d.ShowConfiguration2(label)&&d.ConfigurationManager.ActiveConfiguration.Name!=label)
-                throw new Exception(label);
-            for(int j=0;j<feats.Length;j++)
-                feats[j].SetSuppression2(i==j?1:0,1,null);
-            if(!d.ForceRebuild3(false))throw new Exception(label);
+        foreach(int t in positions){
+            var c=Insert(reference,new double[]{1,0,0,0,1,0,0,0,1,0,-t/1000.0,0,1,0,0,0},true);
+            c.ExcludeFromBOM=true;
         }
-        d.ShowConfiguration2("TRAVEL-0");
+        foreach(int t in positions) d.AddConfiguration3("TRAVEL-"+t,"","",0);
+        SetTravel(d);
         d.ShowNamedView2("",7);
         Save(slideAsm+".SLDASM");
         Save("exports/step/RATRACK-MR-1416-SLIDE.step");
@@ -289,6 +306,23 @@ partial class Rack
         }
         if(mode=="stock-coreonly"){PhysicalCore(false);return;}
         if(mode=="stock-reopen"){PhysicalCore(true);return;}
+        if(mode=="stock-slide-check") {
+            Open(tm); Open(tf); Open(target);
+            var doc=Open(slideAsm+".SLDASM");
+            foreach(int pos in new[]{0,217,440,495}){
+                string label="TRAVEL-"+pos;
+                doc.ShowConfiguration2(label);
+                if(doc.ConfigurationManager.ActiveConfiguration.Name!=label || !doc.ForceRebuild3(false))
+                    throw new Exception(label);
+                var part=((object[])((AssemblyDoc)doc).GetComponents(true)).Cast<Component2>()
+                    .Single(c=>!c.IsSuppressed() && c.Name2.Contains("1416-REFERENCE"));
+                if(Math.Abs(((double[])part.Transform2.ArrayData)[10]*1000+pos)>.001 ||
+                    !part.ExcludeFromBOM || ((PartDoc)part.GetModelDoc2()).GetBodies2(0,false)!=null)
+                    throw new Exception(label+" reference");
+                Audit(doc,153);
+            }
+            return;
+        }
         if(mode=="stock-slide") { SlideStudy(); return; }
         if(mode=="stock-rail") { CommercialRail(); return; }
         if(mode=="stock-penn-core") { PennCore(); return; }
