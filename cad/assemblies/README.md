@@ -43,3 +43,9 @@ Counts depend on the active configuration. Select FULL-STUDY in MR-0003 for the 
 A GitHub clone of `a0385bb` passed Git LFS verification for 118 files. The previous filename of MR-0003 still appeared in MR-0004 and SolidWorks silently suppressed the rack. After relinking, a second checkout of the native files loaded 243 active instances in each of OPEN-45, OPEN-90 and OPEN-105. All active paths resolved inside that checkout. The original source remained accessible during testing. The MR-0005 count comes from its [separate support test](../preparation/MOUNTED.md).
 
 For size changes, read the [linked core limitations](../01_core/LINKED-CORE.md) first. The surrounding modules still use the reference size.
+
+## Native stock alternative
+
+MR-0011 SolidWorks assembly (local native file) · [MR-0012 single-file STEP](../exports/step/RATRACK-MR-0012-NATIVE.step) · [Scope and checks](../../docs/stock-core.md)
+
+Open the master first in the same LFS checkout. This enclosed 580 mm comparison retains the existing panels. The 600 mm target is a separate open-core study. Do not change the master and assume fixed accessory placements follow it.

@@ -33,10 +33,36 @@ partial class Rack
         Console.WriteLine(Path.GetFileName(p) + " " + e + " " + w);
     }
 
+    [DllImport("ole32.dll")]
+    static extern int CreateBindCtx(uint reserved, out System.Runtime.InteropServices.ComTypes.IBindCtx ctx);
+    static SldWorks Session(string pid)
+    {
+        System.Runtime.InteropServices.ComTypes.IBindCtx ctx;
+        CreateBindCtx(0, out ctx);
+        System.Runtime.InteropServices.ComTypes.IRunningObjectTable rot;
+        ctx.GetRunningObjectTable(out rot);
+        System.Runtime.InteropServices.ComTypes.IEnumMoniker list;
+        rot.EnumRunning(out list);
+        var item = new System.Runtime.InteropServices.ComTypes.IMoniker[1];
+        while (list.Next(1,item,IntPtr.Zero)==0)
+        {
+            string name;
+            try { item[0].GetDisplayName(ctx,null,out name); } catch { continue; }
+            if (!name.EndsWith("SolidWorks_PID_"+pid,StringComparison.OrdinalIgnoreCase)) continue;
+            object app;
+            rot.GetObject(item[0],out app);
+            return (SldWorks)app;
+        }
+        throw new Exception("No SolidWorks session for PID "+pid);
+    }
+
     [STAThread]
     static void Main(string[] args)
     {
-        try
+        string pid = System.Environment.GetEnvironmentVariable("MR_SW_PID");
+        bool isolated = !string.IsNullOrEmpty(pid);
+        if (isolated) sw = Session(pid);
+        else try
         {
             sw = (SldWorks)Marshal.GetActiveObject("SldWorks.Application");
         }
@@ -46,18 +72,27 @@ partial class Rack
         }
 
         Console.WriteLine(sw.RevisionNumber());
-        sw.Visible = true;
+        if (!isolated) sw.Visible = true;
         if (sw.GetDocumentCount() != 0)
             throw new Exception("Start with an empty SolidWorks session.");
         if (args.Length != 1 || (args[0] != "linked-check-service" && string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("MR_TEMPLATES"))))
             throw new ArgumentException("Supply a mode and set MR_TEMPLATES.");
         Directory.CreateDirectory(root + "_scratch");
+        if(isolated) sw.CommandInProgress=true;
+        try {
         if (args[0].StartsWith("linked-")) ExecuteLinked(args[0].Substring(7));
+        else if (args[0].StartsWith("stock-")) Stock(args[0]);
         else if (args[0]=="support-parts") SupportParts();
         else if (args[0]=="supports") Supports();
         else if (args[0]=="rear-parts") RearParts();
         else if (args[0]=="mounted") Mounted();
         else if (args[0]=="support-exports") SupportExports();
         else Run(args);
+        } finally {
+            if (isolated) {
+                sw.CommandInProgress=false;
+                sw.CloseAllDocuments(true);
+            }
+        }
     }
 }

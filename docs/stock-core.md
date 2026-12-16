@@ -84,3 +84,11 @@ The [Ambis product](https://shop.ambis.ch/products/6541-0010) STEP measures 69.6
 The screen uses an isolated simply supported crossmember with an illustrative 392.4 N central point load. Span L is depth minus 80 mm. Moment is PL/4, bending stress M/W and sag PL³/(48EI). The [H1084040L section](https://www.myaluprofil.de/aluminiumprofil-40x40-leicht-nut-8-i-typ.html) and [6060 modulus](https://www.hydro.com/globalassets/08-about-hydro/hydro-worldwide/germany/extrusion-germany/alloy-data-sheets/hydro-en-aw-6060.pdf#page=2) are assumptions. At 720 mm the calculated sag is about three times the 500 mm value. Treat the 13 mm offset on the 600 mm frame separately. At the same force its local moment is 5.10 Nm versus 1.18 Nm at 3 mm.
 
 The post column models a 25 N transverse tip force on an isolated cantilever of height H using FH³/(3EI). An independent 1 mrad joint rotation would add approximately H/1000 mm of movement. Neither term predicts the full frame. Measure connector compliance, slip, foot loads and twist on a restrained fixture. Recheck the plywood and four washer stacks independently of the earlier aluminium table. No allowable load follows from this screen.
+
+## Native MR-0011 and MR-0012 export
+
+SolidWorks assembly (local native file) · [Native export](../cad/exports/step/RATRACK-MR-0012-NATIVE.step)
+
+The 580 x 580 x 16U comparison uses the linked MR-1300 frame and concealed screws with native stock extrusions, two-piece rail envelopes, revised feet and top. SolidWorks 2026 SP0.0 reported 246 active components, 16 constrained frame bolts, no missing or external active references and zero interference hits. Open CASCADE checked 252 valid solids, 192 square openings, foot and support positions and no volumetric hits. Components and solids differ because the weldment has multiple bodies and some components are assemblies.
+
+The earlier MR-0011 STEP remains the comparison before the foot correction. MR-0012 uses 40 mm L-shaped clearance models with 6 mm legs for all 16 angles. They omit ribs, holes and hardware. Check the actual H208WS40 set and driver path. The earlier MR-0008 screw trial is separate. Thread geometry, nut retention and locking are simplified. Additional placements are fixed after generation. Neither the commercial rail hole pattern nor adjustment under load has been validated.

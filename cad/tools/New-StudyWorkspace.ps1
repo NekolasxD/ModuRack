@@ -12,6 +12,7 @@ $inputs = @(
     'tools/Study.cs'
     'tools/Linked.cs'
     'tools/Supports.cs'
+    'tools/Stock.cs'
 )
 foreach ($file in $inputs) {
     $source = Get-Item -LiteralPath (Join-Path $cad $file)

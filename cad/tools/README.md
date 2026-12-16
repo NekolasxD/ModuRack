@@ -24,7 +24,7 @@ With the compiler and interop library described below, run the following from th
 
 ~~~powershell
 New-Item -ItemType Directory -Force cad/_scratch
-csc.exe /nologo /link:$env:SW_INTEROP /out:cad\_scratch\Rack.exe cad\tools\Rack.cs cad\tools\Study.cs cad\tools\Linked.cs cad\tools\Supports.cs
+csc.exe /nologo /link:$env:SW_INTEROP /out:cad\_scratch\Rack.exe cad\tools\Rack.cs cad\tools\Study.cs cad\tools\Linked.cs cad\tools\Supports.cs cad\tools\Stock.cs
 if ($LASTEXITCODE) { throw 'Compilation failed' }
 & .\cad\_scratch\Rack.exe linked-check-service
 if ($LASTEXITCODE) { throw 'Service references failed' }
@@ -39,7 +39,7 @@ $workspace = & .\cad\tools\New-StudyWorkspace.ps1
 if (-not $workspace) { throw 'Workspace creation failed' }
 Set-Location -LiteralPath $workspace
 New-Item -ItemType Directory -Force cad/_scratch
-csc.exe /nologo /link:$env:SW_INTEROP /out:cad\_scratch\Rack.exe cad\tools\Rack.cs cad\tools\Study.cs cad\tools\Linked.cs cad\tools\Supports.cs
+csc.exe /nologo /link:$env:SW_INTEROP /out:cad\_scratch\Rack.exe cad\tools\Rack.cs cad\tools\Study.cs cad\tools\Linked.cs cad\tools\Supports.cs cad\tools\Stock.cs
 if ($LASTEXITCODE) { throw 'Compilation failed' }
 foreach ($mode in 'core','mount','intake','shell','equipment','rack','options','direct','audit') {
     & .\cad\_scratch\Rack.exe $mode
@@ -67,3 +67,9 @@ Use linked-swing and linked-service after linked-air to generate the door cleara
 After linked-air, run support-parts, supports, rear-parts, mounted and support-exports in sequence, each with an empty session. These reference-size modes create the [support and rear mounting study](../preparation/MOUNTED.md). Review STEP metadata before sharing.
 
 For the 4U fixture, run linked-fixture-parts and then linked-fixture after core, linked-clamp and linked-brace. Use separate empty sessions. These two modes create MR-2301 through MR-2308 and the 48-instance MR-2300 assembly and STEP. MR-2203 is made by mount. The fixture and rail changes were exercised incrementally. A clean end-to-end generator run is still pending.
+
+## Native stock study
+
+Use an isolated, complete Git LFS checkout with the MR-0006 dependencies. Compile all five C# files as above. Run `stock-check` to open and audit MR-0011. Use a dedicated empty SolidWorks instance only. Optional MR_SW_PID selects that instance and closes all its documents on completion, including unsaved trial changes. Never use a shared working session.
+
+For regeneration, start from a disposable checkout with no generated stock outputs. Keep the master, MR-1300 and MR-0006 dependencies. Set MR_TEMPLATES and run `stock-parts`, `stock-native`, then `stock-sizes` in separate empty sessions. Sizes in Stock.cs use physical U, outer width and depth in mm. The generator updates master equations in memory for the core, computes support and hardware placements and selects matching generated parts. Each size export is a snapshot. Do not save an altered master into the reference checkout. Run `python cad/tools/check_stock.py` from the root to check the native STEP and available size exports.
