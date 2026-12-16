@@ -2,9 +2,25 @@
 
 To inspect or edit RATRACK, [open the published assemblies](../assemblies/README.md). Generation is optional.
 
+## Mechanical regression
+
+From the repository root in an isolated Python 3.12 environment:
+
+~~~sh
+python -m pip install cadquery-ocp==8.0.1.1.0 vtk==9.6.2
+python cad/tools/check_step.py
+python cad/tools/compatibility.py
+python cad/tools/sweep.py
+python cad/tools/render_studies.py
+~~~
+
+The first command after installation checks the phase and aperture in four exports, solid validity in MR-0006 and geometric exhaust area. The second rewrites the [signed fit table](../preparation/fit-screen.csv). The third checks continuous nominal sweeps including the 452 negative control and known 540 depth exclusions. The optional fourth regenerates the [views](../../docs/views/) with VTK and requires a working OpenGL renderer. Selection is based on the reference bounding boxes. Review filters, camera and colours after geometry changes.
+
+On an isolated native copy, run linked-trial to exercise five core sizes and restore the original equations in memory. Start with the unmodified reference. Run linked-adjust separately for the bank offsets. Audit failures throw exceptions. OPEN-45 expects exactly two MR-3003 to MR-2107 hits. All other audited states require zero. The reference safeguards remain active.
+
 ## Check the published service assembly
 
-With the compiler and interop library described below, run the following from the repository root in an empty SolidWorks session. This check opens the existing files, changes poses in memory and exits without saving. It checks all three configurations for the rack and door references, correct configuration names, resolved local paths and the 243-instance baseline.
+With the compiler and interop library described below, run the following from the repository root in an empty SolidWorks session. This check opens the existing files, changes poses in memory and exits without saving. It checks all three configurations for the rack and door references, correct configuration names, resolved local paths and the 243-instance baseline. It also checks the two known OPEN-45 interference pairs and requires clear 90 and 105 degree poses.
 
 ~~~powershell
 New-Item -ItemType Directory -Force cad/_scratch
@@ -49,3 +65,5 @@ The trial edits equations in memory and restores them in a finally block. Use th
 Use linked-swing and linked-service after linked-air to generate the door clearance study. OPEN-45 intentionally reports two contacts. The other tested positions should clear the faceplate volume.
 
 After linked-air, run support-parts, supports, rear-parts, mounted and support-exports in sequence, each with an empty session. These reference-size modes create the [support and rear mounting study](../preparation/MOUNTED.md). Review STEP metadata before sharing.
+
+For the 4U fixture, run linked-fixture-parts and then linked-fixture after core, linked-clamp and linked-brace. Use separate empty sessions. These two modes create MR-2301 through MR-2308 and the 48-instance MR-2300 assembly and STEP. MR-2203 is made by mount. The fixture and rail changes were exercised incrementally. A clean end-to-end generator run is still pending.
