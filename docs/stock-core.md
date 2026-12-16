@@ -14,6 +14,14 @@ Run python cad/tools/stock_core.py from the repository root with the check_step.
 
 At front/rear Y 180/610, 180/570, 220/610 and 220/570 the 90 core solids showed no positive-volume intersections above 0.0001 mm³ internally or against the 174 surrounding solids. The default 180/610 export also passed after reimport. This is a discrete check. The new core still needs actual rail and connector models, a tool access check and structural tests. No load rating follows from the geometry.
 
+## Rail purchase hold - Adam Hall 61535B16 rejected
+
+The [manufacturer drawing D000987](https://portal.adamhall.com/api/downloadcenter/article/download/6df7ffbd-59e6-45e9-8013-8f29f5feddcc) shows a 21 x 30 mm angle, a 12.5 mm square-hole datum and 6 x 9 mm mounting slots at a 15 mm transverse datum. The drawing takes precedence for screening over the 20 mm web listing. The slots do not match the assumed 6.6 mm round holes. There is zero nominal transverse clearance for an M6 shank in a 6 mm slot.
+
+At 465.1 mm hole centres and the project minimum of 450 mm, a symmetric rail may extend at most 7.55 mm inward. Checking both edge interpretations gives 440.1 mm (12.5 mm inward) and 448.1 mm (8.5 mm inward). Both fail. See [reproducible check](../cad/tools/check_61535.py). Increasing frame width cannot change this result at fixed hole centres.
+
+All MR-0011, MR-0012, MR-1410 and MR-1411 faces and side holes remain interface targets. Do not buy 61535B16 for those models. For an alternative, require a dimensioned section, slot phase relative to the first U, end allowance, cage clearance and tooling access. Recalculate the spacer and fastener stack using the actual return and repeat insertion, travel and attachment checks.
+
 ## Reference geometry for catalog comparison
 
 All dimensions in mm. Use one compatible 40 × 40 I-type slot 8 system throughout the core. The first three rows reproduce the [base BOM](../cad/preparation/braced-bom.csv). The last row replaces both MR-2003 webs in this proposal.
@@ -59,7 +67,7 @@ Run `python cad/tools/stock_modules.py 0010`. Substitute a 580 x 580 x 18 mm ply
 
 Run `python cad/tools/stock_modules.py 0011` after 0008, 0009 and 0010. This separate STEP variant combines all three modules with the revised core, MR-0006 enclosure and accessory mounts. The native reference stays unchanged. All 248 solids were checked pairwise at Y 180/570, 220/570, 220/610 and 180/610 using the MR-0007 overlap threshold. No hits. The last pose was exported, reimported, validated and checked again.
 
-**Rail selection remains open.** The [61535B16 product data](https://www.adamhall.com/shop/de/rack-rail-16-black-61535b16) give 20 x 710 x 30 mm, 2 mm material and 9.5 mm squares. Only the envelope is vendor-based. The 48 square positions per rail are interface targets. The three 6.6 mm side holes per return are required locations, not confirmed factory holes. The model omits bend radii. Do not drill or order from this file.
+**Historical envelope only. The 61535B16 candidate failed the drawing check above.** The [61535B16 product data](https://www.adamhall.com/shop/de/rack-rail-16-black-61535b16) give 20 x 710 x 30 mm, 2 mm material and 9.5 mm squares. Only the envelope is vendor-based. The 48 square positions per rail are interface targets. The three 6.6 mm side holes per return are required locations, not confirmed factory holes. The model omits bend radii. Do not drill or order from this file.
 
 At outer X +/-247 the 454 mm opening leaves 0.8 mm between each inner face edge and the square holes. End ligaments are only 1 mm. Verify the actual offsets, bend, cage retention and side holes against [drawing D000987](https://portal.adamhall.com/en/customer-support/product-service/4049521103926) or a sample. If they differ, adjust support heights and spacers or reject the candidate. Keep 465.1 mm between hole axes. Neither the rail nor any structural substitution is released for service.
 
