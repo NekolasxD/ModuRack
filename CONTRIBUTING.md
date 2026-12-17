@@ -1,4 +1,4 @@
-# Contributing to ModuRack
+# Contributing to RATRACK
 
 Start with an [open engineering issue](docs/ENGINEERING_ISSUES.md). Discuss interface changes and redistribution rights before submitting dependent designs. Licensing remains pending.
 

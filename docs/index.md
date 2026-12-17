@@ -1,10 +1,19 @@
 ---
-title: ModuRack
+title: RATRACK
 ---
 
-# ModuRack
+# Engineering documentation
 
-Start with the [platform requirements](PROJECT_SPEC.md) and [configurable reference](reference-build.md). The project is in early CAD development. Licensing and physical validation remain open.
+[Project](../README.md) / Documentation
+
+| Topic | Guides |
+| --- | --- |
+| Design goals | [Platform requirements](PROJECT_SPEC.md) · [Reference configuration](reference-build.md) |
+| Module boundaries | [Architecture](ARCHITECTURE.md) · [Interfaces](INTERFACES.md) · [Rail packaging](rail-packaging.md) |
+| Current models | [CAD downloads](../cad/exports/README.md) · [MR-0006 mounting study](../cad/preparation/MOUNTED.md) · [Earlier checks](CAD_EXECUTION.md) |
+| Design decisions | [CAD foundation](decisions/0001-cad-foundation.md) · [Front options](decisions/0002-modular-front.md) · [Extrusions](decisions/0003-extrusions.md) |
+| SolidWorks | [Workspace](../cad/README.md) · [Master trials](SOLIDWORKS_MASTER.md) · [Builder](../cad/tools/README.md) |
+| Development | [Contribution guide](../CONTRIBUTING.md) · [CAD workflow](CAD_WORKFLOW.md) · [Open issues](ENGINEERING_ISSUES.md) |
 
 ## Architecture Freeze 0.1
 
@@ -20,10 +29,6 @@ Freeze establishes a design baseline. Full issue closure, load ratings and manuf
 
 After freeze, model and check the mounting, enclosure, intake, exhaust and optional top interfaces. Prototype and test before publishing drawings, BOM, exports and assembly instructions.
 
-## Technical guides
-
-- [Architecture](ARCHITECTURE.md) and decisions on [CAD](decisions/0001-cad-foundation.md), [front options](decisions/0002-modular-front.md) and [extrusions](decisions/0003-extrusions.md)
-- [CAD inventory](../cad/README.md), [master trial log](SOLIDWORKS_MASTER.md), [core](../cad/01_core/README.md) and [corner](../cad/01_core/corner/README.md)
-- [Contributing](../CONTRIBUTING.md) and [CAD workflow](CAD_WORKFLOW.md)
+## Review terminology
 
 Proposed means under review. Accepted records a decision. Implemented means present in the model. Validated applies only to the tested scope with recorded evidence.

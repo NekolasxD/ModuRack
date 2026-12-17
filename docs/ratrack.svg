@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 320" role="img" aria-labelledby="title">
+  <title id="title">RATRACK — schematic of the twin-door rack with a removable platform and front intake</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#253746"/>
+    </pattern>
+    <pattern id="slots" width="9" height="30" patternUnits="userSpaceOnUse">
+      <rect x="1" width="4" height="30" rx="2" fill="#627c8d"/>
+    </pattern>
+    <g id="rail" stroke="#8ba6b7" stroke-width="4" stroke-dasharray="3 4">
+      <path d="M0 0v139"/>
+    </g>
+  </defs>
+  <rect width="1080" height="320" rx="14" fill="#101c27"/>
+  <path fill="url(#grid)" d="M552 0h528v320H552z"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="60" y="78" fill="#63e3cc" font-size="17" font-weight="bold" letter-spacing="3">19-INCH RACK SYSTEM</text>
+    <text x="55" y="167" fill="#f3f8fa" font-size="86" font-weight="bold" letter-spacing="-4">RAT<tspan fill="#63e3cc">RACK</tspan></text>
+    <path d="M60 204h454" stroke="#425869"/>
+    <text x="60" y="250" fill="#d2e0e9" font-size="23">MR-0006<tspan dx="22" fill="#8ca7bb">/</tspan><tspan dx="22">Mounted rack study</tspan></text>
+  </g>
+  <g transform="translate(665 55)" stroke-linejoin="round" stroke="#a9c2d2" stroke-width="1.5">
+    <path fill="#213748" d="M178 8l116-31v207l-116 31z"/>
+    <path d="M190 16l92-25v183l-92 25z" fill="#162837" stroke="#506c80"/>
+    <path d="M8 211v14h17v-14m130 0v14h17v-14m98-25v12h16v-17" fill="#101c27"/>
+    <path d="M0 8h178v207H0z" fill="#223848"/>
+    <path d="M8 16h162v147H8z" fill="#0c1822"/>
+    <use href="#rail" x="21" y="20"/><use href="#rail" x="157" y="20"/>
+    <path d="M30 50h118M30 83h118M30 116h118M30 149h118" stroke="#354d5e"/>
+    <path d="M89 16v147M0 170h178"/>
+    <path d="M82 84v17m14-17v17" stroke="#63e3cc" stroke-width="4"/>
+    <rect x="9" y="178" width="161" height="29" fill="url(#slots)" stroke="none"/>
+    <path d="M0 8l116-31h178L178 8z" fill="#3c5566"/>
+    <path d="M14-5l91-25h178L192-5z" fill="#254752" stroke="#63e3cc"/>
+    <path d="M14-5v5h178l91-25v-5L192-5z" fill="#63e3cc" stroke="#63e3cc"/>
+  </g>
+</svg>

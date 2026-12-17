@@ -1,6 +1,6 @@
 # Platform requirements
 
-ModuRack defines a family of configurable racks. The [engineering reference](reference-build.md) exercises one combination. Each build declares its own usable capacity, equipment envelopes, loads and service clearances. Private configurations stay outside this repository.
+RATRACK defines a family of configurable racks. The [engineering reference](reference-build.md) exercises one combination. Each build declares its own usable capacity, equipment envelopes, loads and service clearances. Private configurations stay outside this repository.
 
 ## Core and equipment
 
@@ -21,3 +21,5 @@ Separate mains distribution from optional low-voltage controls. Document bonding
 ## Release evidence
 
 Publish versioned native sources, parameters, toleranced interfaces, sourcing alternatives, BOM, manufacturing drawings, assembly sequence and service instructions. Record compatible CAD versions and [rebuild and export checks](CAD_WORKFLOW.md). Require reproducible manufacture, documented hazard review, calculations and physical fit, structural and thermal tests for each claimed configuration. Simulation supplements testing. Resolve licensing and redistribution rights before release.
+
+Apply the [virtual assembly and reuse principles](decisions/0004-virtual-assembly.md) across modules.

@@ -1,23 +1,29 @@
-# ModuRack
+# RATRACK
 
-ModuRack is a configurable 19-inch rack for builders who want to choose their own frame dimensions, cooling paths and service access. The idea is to keep the same structural core when changing the door, ventilation or equipment platform.
+![RATRACK MR-0006 schematic with a removable top platform, twin doors and front intake](docs/ratrack.svg)
 
-![Preliminary SolidWorks study of the bare frame and corner connections](cad/01_core/core-study.png)
+[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [Parts list](cad/preparation/MOUNTED.md) · [CAD files](cad/exports/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md)
 
-**Preliminary CAD study.** The master, frame and eight corner connections exist. Bracing, rail supports and airflow modules are still under development. The rack is not ready to build. Load and cooling targets remain untested.
+RATRACK is a modular 19-inch equipment rack. A common extrusion frame supports adjustable rails, interchangeable front panels, independent front and bottom air intakes, and an optional equipment platform. The design aims to keep sourcing independent of any one extrusion supplier.
 
-## What you can configure
+> [!IMPORTANT]
+> **CAD study in progress.** The MR-0006 static check found no volumetric overlaps across 309 component instances. Load capacity, cooling performance and physical fit remain unverified. Manufacturing release is pending.
 
-- Size the core for usable rack capacity and equipment depth. Adjustable front and rear rails are planned for removable equipment.
-- Choose a direct transparent door or add a front intake. Independent front and underside fans feed a cold plenum. A rear hot plenum routes exhaust to a grille or external duct.
-- Add cable management, rear power distribution, controls or a platform for equipment such as a 3D printer. PC and NAS chassis are separate projects.
+## Explore the design
 
-The proposed visible extrusions, matte panels and interchangeable parts take inspiration from Voron. ModuRack is independent and unaffiliated with Voron Design. The project prioritizes manufacturer-independent sourcing and aims to support community modules through published interfaces.
+| Interest | Start here |
+| --- | --- |
+| Frame and concealed joints | [Linked core and tool clearance](cad/01_core/LINKED-CORE.md) · [Core STEP](cad/exports/step/RATRACK-MR-1300-LINKED-CORE.step) |
+| Equipment fit and access | [Rail dimensions](docs/rail-packaging.md) · [Door service study](cad/exports/step/RATRACK-MR-0004-SERVICE.step) |
+| Feet, top platform and rear mounts | [Support assembly](cad/exports/step/RATRACK-MR-0005-SUPPORTS.step) · [Mounting details](cad/preparation/MOUNTED.md) |
+| Airflow and enclosure | [System architecture](docs/ARCHITECTURE.md) · [Configuration checks](docs/CAD_EXECUTION.md) |
 
-## Explore and contribute
+## Work with the model
 
-Start with the [documentation and roadmap](docs/index.md), compare the [platform requirements](docs/PROJECT_SPEC.md) with the [reference build](docs/reference-build.md), or inspect the [SolidWorks studies](cad/README.md) using Git LFS. Neutral exports are pending.
+Open the [mounted rack STEP](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) in a compatible CAD viewer to inspect the assembly. For parametric work, use Git LFS for the native files and follow the [SolidWorks 2026 workflow](cad/tools/README.md). The [reference dimensions](docs/reference-build.md) describe one configuration. Some modules still use fixed dimensions.
 
-Pick an [engineering issue](docs/ENGINEERING_ISSUES.md) and [propose a change](CONTRIBUTING.md) before developing dependent parts.
+Review the [open engineering questions](docs/ENGINEERING_ISSUES.md) before changing a shared [interface](docs/INTERFACES.md).
 
-Open-source hardware is the goal. License selection for hardware, documentation and future firmware remains a release requirement. No open-source license has been granted.
+## Attribution and licensing
+
+RATRACK is independent of Voron Design. The [component register](cad/library/third_party/README.md) records upstream sources and reuse trials. Project licensing is pending. No open-source license has been granted.
