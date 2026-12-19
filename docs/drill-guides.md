@@ -1,6 +1,6 @@
 # End-stop guides for 4040 transverse beams
 
-[Workshop sheets](../cad/exports/pdf/MR-1423-cut-drill.pdf) | [Frame](whole-core.md) | [Sample joint](blind-core.md#assembly-trial)
+[Workshop sheets](../cad/exports/pdf/MR-1434-cut-drill.pdf) | [Frame](refined-core.md) | [Sample joint](blind-core.md#assembly-trial)
 
 ![Red marking guide and blue bushing carrier, as printed](views/drill-guides.png)
 

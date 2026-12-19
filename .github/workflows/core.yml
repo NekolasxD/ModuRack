@@ -28,3 +28,4 @@ jobs:
       - run: git diff --exit-code -- cad/preparation/case-fit.csv
       - run: python cad/tools/print_guides.py
       - run: python cad/tools/check_ears.py
+      - run: python cad/tools/check_refined.py

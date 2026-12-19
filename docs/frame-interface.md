@@ -1,6 +1,6 @@
-# Open frame interface | MR-1423
+# Open frame interface | MR-1434
 
-[Current functional BOM](../cad/preparation/MR-1423.csv) | [Cut and drill sheets](../cad/exports/pdf/MR-1423-cut-drill.pdf) | [Current assembly](whole-core.md)
+[Current functional BOM](../cad/preparation/MR-1434.csv) | [Cut and drill sheets](../cad/exports/pdf/MR-1434-cut-drill.pdf) | [Current assembly](refined-core.md)
 
 Choose by measured fit. No supplier, branded connector or preconfigured extrusion kit is required. Stock lengths, local cuts and supplier-prepared members are all valid routes. Keep inventory and identifying photos outside the repository. Record anonymous section dimensions, test method and results.
 
@@ -8,7 +8,7 @@ Choose by measured fit. No supplier, branded connector or preconfigured extrusio
 
 |Interface|Reference and check|
 |---|---|
-|Frame|40 x 40 aluminium with four open, centred I-type 8 slots. Confirm square ends, straightness and matched lengths. Keep 600 x 580 x 800 and fixed 465.1 rack axes.|
+|Frame|40 x 40 aluminium with four open, centred I-type 8 slots. Confirm square ends, straightness and matched lengths. Keep 600 x 580 x 810 and fixed 465.1 rack axes.|
 |Core|Centred bore suitable for M8 x 1.25 in P and D. The reference blank has a 6.8 bore. Confirm the tap type, alloy and thread depth with the cutter and extrusion data. Never drill out the entire bore to the nominal thread diameter.|
 |Slot|An 8 shank in an 8 throat has zero nominal side allowance. Verify end insertion, undercut radii, usable width for the 13 x 5 head, driver access, bearing on both lips and full shoulder seating. Reject binding or edge-only contact.|
 |Seat depth|Measure outer face to underside of lip. Reference 4.5 gives 20.5 nominal penetration with a 25 screw. Recalculate for the actual seat. Confirm full thread, runout and no bottoming. Recheck foot nut position if the seat changes.|

@@ -450,6 +450,7 @@ partial class Rack
 
     static void Stock(string mode)
     {
+        if(mode.StartsWith("stock-refine")){Refine(mode);return;}
 
         if(mode=="stock-compact" || mode=="stock-compact-check"){CompactRear(mode=="stock-compact-check");return;}
         if(mode=="stock-ipc" || mode=="stock-ipc-check"){IpcLayout(mode=="stock-ipc-check");return;}

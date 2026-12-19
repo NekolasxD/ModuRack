@@ -1,6 +1,6 @@
 # Stock frame and adjustable rails
 
-> Current prototype: [MR-1423 cut plan and fit checks](whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+> Current prototype: [MR-1434 cut plan and fit checks](refined-core.md). Use 730 mm posts. Earlier dimensions remain revision-specific.
 
 > Native files stay local for metadata review. SolidWorks instructions require an independent native workspace. Public downloads are neutral models.
 

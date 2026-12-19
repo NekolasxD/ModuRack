@@ -1,0 +1,28 @@
+group,mark,qty,length_mm,interface,operation_or_check
+A,Q,4,600,40x40 slot 8 nominal 4.5 lip,4 radial key accesses per member
+A,P,4,720,40x40 slot 8 nominal 4.5 lip,M8 both ends
+A,D,4,500,40x40 slot 8 nominal 4.5 lip,M8 both ends
+B,S,6,500,40x40 slot 8 nominal 4.5 lip,plain square cut
+A,blind screw,16,25,DIN 7984 M8 low head 13 x 5,verify lip contact and key
+A,rear brace kit,4,,metal right angle within 29 x 29 x 29,verify 40 pitch slot key and supplied fixings
+A,foot,4,,4 metal feet on MR-1430 only including locknuts,MR-1433 replaces foot bodies and retains upper locks
+A,foot washer,4,1.6,16 OD 8.4 ID metal,check locknut seating
+A,foot nut,4,,M8 metal slot nut,confirm grip and stem projection
+B,support angle kit,12,,metal 40 x 40 for I8,include matched fixings and verify ribs
+B,vertical rail,4,714.4,16U 2 steel square 9.5 face 19 return 32.5,confirm side holes and 7 inward reach
+B,rail bolt,12,30,ISO 7380-2 M4 x 30 flange head 9.4 x 2.2,check 0.45 nominal tip margin
+B,sleeve,12,14,steel 16 OD 4.3 ID,wide end against slot
+B,seat shim,12,1,DIN 988 5 ID 10 OD,against sleeve
+B,thin shim,12,0.20,DIN 988 5 ID 10 OD,against rail
+B,thick shim,12,0.25,DIN 988 5 ID 10 OD,between other shims
+B,rail nut,12,,M4 metal slot nut,check actual roll-in or preload
+B-test,cage,4,,M6 for 2 thick rail and 9.5 square,one sample face only
+B-test,face screw,4,,M6 with matching washers,confirm installed length
+C,slide kit,1,,pair for 460 mounting depth,optional and unverified
+Option,gusset,4,100,MR-1431 100 x 100 x 40,supplement only
+Option,gusset screw,16,18,M6 probe,confirm washers and head access on sample
+Option,gusset nut,16,,M6 slot nut,test roll-in fit
+Option,rod,4,50,M8 threaded,lock at frame
+Option,coupler,4,24,M8 AF13,verify actual fit and retention
+Option,cup,4,30,MR-1432 ASA,unloaded only
+Option,sole,4,3,MR-1432 TPU,attachment unresolved

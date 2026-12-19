@@ -1,6 +1,6 @@
 # Core frame - variant B, item fit study
 
-> Current prototype: [MR-1423 cut plan and fit checks](../../docs/whole-core.md). Use 720 mm posts. Earlier dimensions remain revision-specific.
+> Current prototype: [MR-1434 cut plan and fit checks](../../docs/refined-core.md). Use 730 mm posts. Earlier dimensions remain revision-specific.
 
 Open MR-1001-CORE-FRAME.SLDPRT in SolidWorks 2026. The frame derives unabsorbed
 sketches from the master and uses SK_CORE_PATHS for one structural member

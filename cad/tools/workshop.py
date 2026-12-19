@@ -1,4 +1,4 @@
-"""Print the MR-1423 workshop sheets. Run from repository root."""
+"""Print the MR-1434 workshop sheets. Run from repository root."""
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 import sys
@@ -12,9 +12,9 @@ def fmt(n):
     return str(n).replace('.',',') if de else str(n)
 
 
-c=Canvas(sys.argv[2] if de else 'cad/exports/pdf/MR-1423-cut-drill.pdf',
+c=Canvas(sys.argv[2] if de else 'cad/exports/pdf/MR-1434-cut-drill.pdf',
          pagesize=(595,842),invariant=True)
-c.setTitle('RATRACK MR-1423 | '+tr('Cut and drill study','Zuschnitt- und Bohrplan'))
+c.setTitle('RATRACK MR-1434 | '+tr('Cut and drill study','Zuschnitt- und Bohrplan'))
 c.setAuthor('RATRACK')
 ink='#192432'
 red='#b12636'
@@ -45,7 +45,7 @@ def line(x,y,X,Y,col=gray):
 def head(page,title):
     rect(0,746,595,96,ink)
     rect(0,746,7,96,red)
-    text(32,808,'RATRACK    /    MR-1423     +     MR-1421                                    16U     /     600 x 580',10,True,'#ffffff')
+    text(32,808,'RATRACK    /    MR-1434     +     MR-1421                                    16U     /     600 x 580',10,True,'#ffffff')
     text(32,767,title,23,True,'#ffffff')
     line(32,51,563,51)
     text(32,32,tr('PROTOTYPE   /   mm   /   DO NOT SCALE   /   SAMPLE FIRST',
@@ -73,21 +73,21 @@ text(32,716,tr('40 x 40   /   four open 8 slots   /   I-type   /   18 finished m
 rows(674,[
     tr(['Mark','Member','Qty','Length','Preparation'],['ID','Bauteil','Stk.','Länge','Bearbeitung']),
     ['Q1-Q4',tr('Transverse','Querträger'),'4','600',tr('4 key access holes each, sheet 2','Je 4 Werkzeugzugänge, Blatt 2')],
-    ['P1-P4',tr('Post','Pfosten'),'4',fmt(720),tr('M8 both ends','M8 an beiden Stirnseiten')],
+    ['P1-P4',tr('Post','Pfosten'),'4',fmt(730),tr('M8 both ends','M8 an beiden Stirnseiten')],
     ['D1-D4',tr('Depth beam','Tiefenträger'),'4','500',tr('M8 both ends','M8 an beiden Stirnseiten')],
     ['S1-S6',tr('Rail support','Schienenträger'),'6','500',tr('Plain, no tapping or drilling','Unbearbeitet, keine Bohrungen')]
 ],[41,110,239,287,352])
-text(32,522,tr('Net 10,280 mm   /   16 threaded ends   /   16 tool accesses',
-               'Netto 10.280 mm   /   16 Gewindeenden   /   16 Werkzeugzugänge'),11,True,red)
+text(32,522,tr('Net 10,320 mm   /   16 threaded ends   /   16 tool accesses',
+               'Netto 10.320 mm   /   16 Gewindeenden   /   16 Werkzeugzugänge'),11,True,red)
 block(485,tr('01   Confirm before cutting','01   Vor dem Sägen prüfen'),tr([
     'Check section, slot lips, centred bore, M8 suitability and screw head fit on an offcut.',
     'Confirm the 714.4 rail fits, the 580 frame depth works and the feet clear the intended surface.',
-    'Target frame height 800 without feet. Cut square, deburr and compare equal-length groups.',
+    'Target frame height 810 without feet. Cut square, deburr and compare equal-length groups.',
     'Mark D and S separately before threading. Record actual lengths on the stock below.'
 ],[
     'Querschnitt, Nutlippen, mittiges Kernloch, M8-Eignung und Schraubenkopf am Reststück prüfen.',
     '714,4 lange Rails, 580 Rahmentiefe und Platz für die Füße vor dem endgültigen Zuschnitt prüfen.',
-    'Rahmenhöhe ohne Füße 800. Rechtwinklig sägen, entgraten und gleiche Längen paarweise prüfen.',
+    'Rahmenhöhe ohne Füße 810. Rechtwinklig sägen, entgraten und gleiche Längen paarweise prüfen.',
     'Die zehn 500er sofort mit D oder S markieren. Nur die vier D-Profile bekommen Gewinde.'
 ]))
 block(375,tr('02   Example only   /   six 2,000 mm bars','02   Beispiel   /   sechs Stangen à 2.000 mm'),tr([
@@ -99,7 +99,7 @@ block(375,tr('02   Example only   /   six 2,000 mm bars','02   Beispiel   /   se
 ]))
 rows(293,[
     tr(['Bar','Cut sequence','Used','Left'],['Stange','Schnittfolge','Bedarf','Rest']),
-    ['1-4',tr('One P + one Q + one D per bar','Je 1 P + 1 Q + 1 D'),fmt(1839),fmt(161)],
+    ['1-4',tr('One P + one Q + one D per bar','Je 1 P + 1 Q + 1 D'),fmt(1849),fmt(151)],
     ['5-6',tr('Three S per bar','Je 3 S'), '1519','481']
 ],[41,135,407,493])
 block(185,tr('03   Workshop record','03   Werkstattprotokoll'),tr([

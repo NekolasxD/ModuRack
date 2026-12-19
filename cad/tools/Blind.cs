@@ -31,7 +31,7 @@ partial class Rack
     static void BlindBeam(string mode)
     {
         if(mode=="stock-blind"){
-            Section(true,4.5);
+            Section(true,sharedLip);
             Extrude(600,"TRANSVERSE");
             DriverHoles(1);DriverHoles(2);
             Save(railBeam);
